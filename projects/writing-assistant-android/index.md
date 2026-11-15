@@ -61,8 +61,8 @@ image_alt: Wizualizacja aplikacji AI Writing Assistant na telefonach
       <p>Zobacz nagranie pokazujące dyktowanie, poprawę tekstu i powrót do rozmowy.</p>
     </div>
     <video class="hunter-demo-video" controls preload="metadata" playsinline poster="{{ '/assets/projects/writing-assistant-android/hero.webp' | relative_url }}" aria-label="Prezentacja działania AI Writing Assistant">
-      <source src="{{ '/assets/projects/writing-assistant-android/demo.mp4' | relative_url }}" type="video/mp4">
-      Twoja przeglądarka nie obsługuje odtwarzania wideo. <a href="{{ '/assets/projects/writing-assistant-android/demo.mp4' | relative_url }}">Pobierz nagranie</a>.
+      <source src="{{ '/assets/projects/writing-assistant-android/demo.mp4' | relative_url }}?v=20261115" type="video/mp4">
+      Twoja przeglądarka nie obsługuje odtwarzania wideo. <a href="{{ '/assets/projects/writing-assistant-android/demo.mp4' | relative_url }}?v=20261115">Pobierz nagranie</a>.
     </video>
   </section>
 
