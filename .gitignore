@@ -4,3 +4,5 @@ _site/
 .sass-cache/
 vendor/
 .agents/
+/AGENTS.md
+/PUBLISHING.md

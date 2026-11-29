@@ -3,6 +3,7 @@ layout: project
 title: AI Writing Assistant
 description: An Android writing assistant for editing and translating text from the keyboard in different apps.
 permalink: /en/projects/writing-assistant-android/
+redirect_from: /en/projects/writing-assistant-android/old/
 lang: en-US
 body_class: project-body writing-project
 image: /assets/projects/writing-assistant-android/list.png

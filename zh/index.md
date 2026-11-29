@@ -122,36 +122,7 @@ image_alt: VeltoWeb：解决技术问题并改进工作流程
     <a class="text-link projects-desktop-link" href="{{ '/zh/projects/' | relative_url }}">查看更多项目 <span aria-hidden="true">→</span></a>
   </div>
 
-  <div class="project-grid">
-    <article class="project-card project-card-featured project-card-hunter">
-      <div class="project-card-visual hunter-card-visual"><img class="project-card-image" decoding="async" src="{{ '/assets/projects/youtube-hunter/card.webp' | relative_url }}" alt="展示待评估视频列表的 YouTube Hunter 界面示意图" loading="lazy" width="1122" height="1402"></div>
-      <div class="project-card-body">
-        <div class="card-meta-row"><span class="status-badge status-violet">测试中</span></div>
-        <h3>YouTube Hunter</h3>
-        <p>整理视频搜索结果，提示值得查看的候选视频，并保存你自己的判断。</p>
-        <div class="tag-row" aria-label="项目类型"><span>Windows 应用</span></div>
-        <a class="card-link" href="{{ '/zh/projects/youtube-hunter/' | relative_url }}">了解运作方式 <span aria-hidden="true">→</span></a>
-      </div>
-    </article>
-
-    <article class="project-card project-card-writing">
-      <div class="project-card-visual">
-        <img class="project-card-image" decoding="async" src="{{ '/assets/projects/writing-assistant-android/box.webp' | relative_url }}" alt="展示文本编辑和翻译工具的 AI Writing Assistant 手机界面示意图" loading="lazy" width="1145" height="1374">
-      </div>
-      <div class="project-card-body">
-        <div class="card-meta-row"><span class="status-badge status-violet">测试中</span></div>
-        <h3>AI Writing Assistant</h3>
-        <p>在不同应用中通过键盘听写、修改和翻译消息。</p>
-        <div class="tag-row" aria-label="项目类型"><span>移动应用</span></div>
-        <a class="card-link" href="{{ '/zh/projects/writing-assistant-android/' | relative_url }}">了解项目 <span aria-hidden="true">→</span></a>
-      </div>
-    </article>
-
-  </div>
-  <nav class="project-carousel-nav" aria-label="选择项目">
-    <button type="button" data-project-slide="0" aria-label="YouTube Hunter" aria-pressed="true"></button>
-    <button type="button" data-project-slide="1" aria-label="AI Writing Assistant" aria-pressed="false"></button>
-  </nav>
+  {% include home-projects.html language="zh" prefix="/zh/" type_label="项目类型" nav_label="选择项目" %}
   <a class="text-link projects-mobile-link" href="{{ '/zh/projects/' | relative_url }}">查看更多项目 <span aria-hidden="true">→</span></a>
 </section>
 

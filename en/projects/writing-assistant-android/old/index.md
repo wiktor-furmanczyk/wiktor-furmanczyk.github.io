@@ -1,4 +1,5 @@
 ---
+published: false
 layout: project
 title: AI Writing Assistant
 description: An Android writing assistant for editing and translating text from the keyboard in different apps.

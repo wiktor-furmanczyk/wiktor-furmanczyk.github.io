@@ -1,4 +1,5 @@
 ---
+published: false
 layout: project
 title: AI Writing Assistant
 description: 一款 Android 写作助手，可在不同应用中通过键盘修改和翻译文本。

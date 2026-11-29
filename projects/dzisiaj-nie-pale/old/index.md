@@ -1,4 +1,5 @@
 ---
+published: false
 layout: default
 title: Dzisiaj nie palę
 description: Dzisiaj nie palę — mobilna strona z materiałami pomagającymi wytrwać bez papierosa w słabszej chwili.

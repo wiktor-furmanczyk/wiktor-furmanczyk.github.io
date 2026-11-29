@@ -123,36 +123,7 @@ image_alt: VeltoWeb - rozwiązuję problemy techniczne i usprawniam procesy
     <a class="text-link projects-desktop-link" href="{{ '/projects/' | relative_url }}">Zobacz więcej projektów <span aria-hidden="true">→</span></a>
   </div>
 
-  <div class="project-grid">
-    <article class="project-card project-card-featured project-card-hunter">
-      <div class="project-card-visual hunter-card-visual"><img class="project-card-image" decoding="async" src="{{ '/assets/projects/youtube-hunter/card.webp' | relative_url }}" alt="Wizualizacja interfejsu YouTube Hunter z listą filmów do oceny" loading="lazy" width="1122" height="1402"></div>
-      <div class="project-card-body">
-        <div class="card-meta-row"><span class="status-badge status-violet">W fazie testów</span></div>
-        <h3>YouTube Hunter</h3>
-        <p>Porządkuje poszukiwanie filmów, podpowiada kandydatów do sprawdzenia i zachowuje Twoje oceny.</p>
-        <div class="tag-row" aria-label="Typ projektu"><span>Aplikacja Windows</span></div>
-        <a class="card-link" href="{{ '/projects/youtube-hunter/' | relative_url }}">Zobacz, jak działa <span aria-hidden="true">→</span></a>
-      </div>
-    </article>
-
-    <article class="project-card project-card-writing">
-      <div class="project-card-visual">
-        <img class="project-card-image" decoding="async" src="{{ '/assets/projects/writing-assistant-android/box.webp' | relative_url }}" alt="Wizualizacja AI Writing Assistant na telefonie z narzędziami do poprawiania i tłumaczenia tekstu" loading="lazy" width="1145" height="1374">
-      </div>
-      <div class="project-card-body">
-        <div class="card-meta-row"><span class="status-badge status-violet">W fazie testów</span></div>
-        <h3>AI Writing Assistant</h3>
-        <p>Dyktuj, poprawiaj i tłumacz wiadomości przy klawiaturze w różnych aplikacjach.</p>
-        <div class="tag-row" aria-label="Typ projektu"><span>Aplikacja mobilna</span></div>
-        <a class="card-link" href="{{ '/projects/writing-assistant-android/' | relative_url }}">Poznaj projekt <span aria-hidden="true">→</span></a>
-      </div>
-    </article>
-
-  </div>
-  <nav class="project-carousel-nav" aria-label="Wybierz projekt">
-    <button type="button" data-project-slide="0" aria-label="YouTube Hunter" aria-pressed="true"></button>
-    <button type="button" data-project-slide="1" aria-label="AI Writing Assistant" aria-pressed="false"></button>
-  </nav>
+  {% include home-projects.html language="pl" prefix="/" type_label="Typ projektu" nav_label="Wybierz projekt" %}
   <a class="text-link projects-mobile-link" href="{{ '/projects/' | relative_url }}">Zobacz więcej projektów <span aria-hidden="true">→</span></a>
 </section>
 

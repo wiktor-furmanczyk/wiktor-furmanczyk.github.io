@@ -3,6 +3,7 @@ layout: project
 title: AI Writing Assistant
 description: 一款 Android 写作助手，可在不同应用中通过键盘修改和翻译文本。
 permalink: /zh/projects/writing-assistant-android/
+redirect_from: /zh/projects/writing-assistant-android/old/
 lang: zh-CN
 body_class: project-body writing-project
 image: /assets/projects/writing-assistant-android/list.png

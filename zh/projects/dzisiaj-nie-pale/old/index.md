@@ -1,4 +1,5 @@
 ---
+published: false
 layout: default
 title: Dzisiaj nie palę
 description: Dzisiaj nie palę 是一个移动网站，提供在戒烟困难时可以阅读的材料。

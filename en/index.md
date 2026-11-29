@@ -122,36 +122,7 @@ image_alt: VeltoWeb - solving technical problems and improving processes
     <a class="text-link projects-desktop-link" href="{{ '/en/projects/' | relative_url }}">Explore more projects <span aria-hidden="true">→</span></a>
   </div>
 
-  <div class="project-grid">
-    <article class="project-card project-card-featured project-card-hunter">
-      <div class="project-card-visual hunter-card-visual"><img class="project-card-image" decoding="async" src="{{ '/assets/projects/youtube-hunter/card.webp' | relative_url }}" alt="YouTube Hunter interface concept with a list of videos to review" loading="lazy" width="1122" height="1402"></div>
-      <div class="project-card-body">
-        <div class="card-meta-row"><span class="status-badge status-violet">In testing</span></div>
-        <h3>YouTube Hunter</h3>
-        <p>Organizes video searches, highlights candidates to review, and keeps your own decisions.</p>
-        <div class="tag-row" aria-label="Project type"><span>Windows app</span></div>
-        <a class="card-link" href="{{ '/en/projects/youtube-hunter/' | relative_url }}">See how it works <span aria-hidden="true">→</span></a>
-      </div>
-    </article>
-
-    <article class="project-card project-card-writing">
-      <div class="project-card-visual">
-        <img class="project-card-image" decoding="async" src="{{ '/assets/projects/writing-assistant-android/box.webp' | relative_url }}" alt="AI Writing Assistant phone concept with tools for editing and translating text" loading="lazy" width="1145" height="1374">
-      </div>
-      <div class="project-card-body">
-        <div class="card-meta-row"><span class="status-badge status-violet">In testing</span></div>
-        <h3>AI Writing Assistant</h3>
-        <p>Dictate, edit, and translate messages from the keyboard in different apps.</p>
-        <div class="tag-row" aria-label="Project type"><span>Mobile app</span></div>
-        <a class="card-link" href="{{ '/en/projects/writing-assistant-android/' | relative_url }}">Explore the project <span aria-hidden="true">→</span></a>
-      </div>
-    </article>
-
-  </div>
-  <nav class="project-carousel-nav" aria-label="Choose a project">
-    <button type="button" data-project-slide="0" aria-label="YouTube Hunter" aria-pressed="true"></button>
-    <button type="button" data-project-slide="1" aria-label="AI Writing Assistant" aria-pressed="false"></button>
-  </nav>
+  {% include home-projects.html language="en" prefix="/en/" type_label="Project type" nav_label="Choose a project" %}
   <a class="text-link projects-mobile-link" href="{{ '/en/projects/' | relative_url }}">Explore more projects <span aria-hidden="true">→</span></a>
 </section>
 

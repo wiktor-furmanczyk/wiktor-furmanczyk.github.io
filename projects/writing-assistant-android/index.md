@@ -3,6 +3,7 @@ layout: project
 title: AI Writing Assistant
 description: Asystent poprawiania i tłumaczenia tekstu na Androidzie, dostępny przy klawiaturze w różnych aplikacjach.
 permalink: /projects/writing-assistant-android/
+redirect_from: /projects/writing-assistant-android/old/
 body_class: project-body writing-project
 image: /assets/projects/writing-assistant-android/list.png
 image_alt: Wizualizacja aplikacji AI Writing Assistant na telefonach

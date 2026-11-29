@@ -1,4 +1,5 @@
 ---
+published: false
 layout: project
 title: AI Writing Assistant
 description: Asystent poprawiania i tłumaczenia tekstu na Androidzie, dostępny przy klawiaturze w różnych aplikacjach.

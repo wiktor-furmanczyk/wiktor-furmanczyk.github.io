@@ -1,0 +1,23 @@
+<div class="project-grid">
+  {% for project in site.data.home_projects %}
+  {% assign copy = project.translations[include.language] %}
+  {% assign project_url = include.prefix | append: 'projects/' | append: project.slug | append: '/' %}
+  <article class="project-card {{ project.classes }}">
+    <div class="project-card-visual{% if project.visual_class %} {{ project.visual_class }}{% endif %}">
+      <img class="project-card-image" decoding="async" src="{{ project.image | relative_url }}" alt="{{ copy.alt | escape }}" loading="lazy" width="{{ project.width }}" height="{{ project.height }}">
+    </div>
+    <div class="project-card-body">
+      <div class="card-meta-row"><span class="status-badge status-violet">{{ copy.status | escape }}</span></div>
+      <h3>{{ project.name | escape }}</h3>
+      <p>{{ copy.description | escape }}</p>
+      <div class="tag-row" aria-label="{{ include.type_label | escape }}"><span>{{ copy.type | escape }}</span></div>
+      <a class="card-link" href="{{ project_url | relative_url }}">{{ copy.cta | escape }} <span aria-hidden="true">→</span></a>
+    </div>
+  </article>
+  {% endfor %}
+</div>
+<nav class="project-carousel-nav" aria-label="{{ include.nav_label | escape }}">
+  {% for project in site.data.home_projects %}
+  <button type="button" data-project-slide="{{ forloop.index0 }}" aria-label="{{ project.name | escape }}" aria-pressed="{{ forloop.first }}"></button>
+  {% endfor %}
+</nav>
