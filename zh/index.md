@@ -15,7 +15,7 @@ image_alt: VeltoWeb：解决技术问题并改进工作流程
     <p class="hero-lead">我诊断网店和系统集成中的问题。</p>
     <p class="hero-description">自 2019 年起，我一直从事电商系统相关工作，分析数据流并协助解决同步问题。我也借助 AI 开发自己的工具。</p>
     <div class="button-row hero-actions">
-      <a class="button button-primary" href="{{ '/zh/projects/' | relative_url }}">我的项目 <span aria-hidden="true">→</span></a>
+      <a class="button button-primary" href="#projects">我的项目 <span aria-hidden="true">→</span></a>
       <a class="hero-experience" href="#experience">工作经历</a>
     </div>
   </div>
@@ -24,6 +24,8 @@ image_alt: VeltoWeb：解决技术问题并改进工作流程
     <img src="{{ '/assets/images/hero-workstation-rgb.webp' | relative_url }}" srcset="{{ '/assets/images/hero-workstation-480.webp' | relative_url }} 480w, {{ '/assets/images/hero-workstation-768.webp' | relative_url }} 768w, {{ '/assets/images/hero-workstation-1152.webp' | relative_url }} 1152w, {{ '/assets/images/hero-workstation-rgb.webp' | relative_url }} 1536w" sizes="(max-width: 760px) calc(100vw - 28px), (max-width: 1050px) min(100vw, 720px), 680px" alt="霓虹色工作台：主显示器上的皇冠图案、麦克风和座椅" width="1536" height="1024" fetchpriority="high" decoding="async">
   </figure>
 </section>
+
+{% include gallery.html language="zh" section_id="projects" %}
 
 <section class="expertise-strip section-shell" aria-label="我的工作领域">
   <div><img src="{{ '/assets/images/expertise-mobile.webp' | relative_url }}" alt="" aria-hidden="true" width="256" height="256">移动应用</div>
@@ -114,8 +116,6 @@ image_alt: VeltoWeb：解决技术问题并改进工作流程
   </div>
   <a class="text-link experience-source experience-source--desktop" href="https://www.linkedin.com/in/wiktorfurmanczyk/details/experience/" target="_blank" rel="noopener noreferrer">在 LinkedIn 查看完整经历 <span aria-hidden="true">↗</span></a>
 </section>
-
-{% include gallery.html language="zh" section_id="projects" %}
 
 <section id="blog" class="blog-section section-shell" aria-labelledby="blog-title">
   <a class="blog-art" href="https://www.facebook.com/VeltoWeb" target="_blank" rel="noopener noreferrer" aria-label="在新标签页打开 Facebook 上的 VeltoWeb 博客">

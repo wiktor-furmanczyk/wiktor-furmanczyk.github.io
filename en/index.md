@@ -15,7 +15,7 @@ image_alt: VeltoWeb - solving technical problems and improving processes
     <p class="hero-lead">I diagnose problems in online stores and integrations.</p>
     <p class="hero-description">I have worked with e-commerce systems since 2019. I trace data flows and help resolve synchronization issues. I also build my own tools with AI assistance.</p>
     <div class="button-row hero-actions">
-      <a class="button button-primary" href="{{ '/en/projects/' | relative_url }}">My projects <span aria-hidden="true">→</span></a>
+      <a class="button button-primary" href="#projects">My projects <span aria-hidden="true">→</span></a>
       <a class="hero-experience" href="#experience">Experience</a>
     </div>
   </div>
@@ -24,6 +24,8 @@ image_alt: VeltoWeb - solving technical problems and improving processes
     <img src="{{ '/assets/images/hero-workstation-rgb.webp' | relative_url }}" srcset="{{ '/assets/images/hero-workstation-480.webp' | relative_url }} 480w, {{ '/assets/images/hero-workstation-768.webp' | relative_url }} 768w, {{ '/assets/images/hero-workstation-1152.webp' | relative_url }} 1152w, {{ '/assets/images/hero-workstation-rgb.webp' | relative_url }} 1536w" sizes="(max-width: 760px) calc(100vw - 28px), (max-width: 1050px) min(100vw, 720px), 680px" alt="Neon desk setup with a crown on the main monitor, a microphone, and a chair" width="1536" height="1024" fetchpriority="high" decoding="async">
   </figure>
 </section>
+
+{% include gallery.html language="en" section_id="projects" %}
 
 <section class="expertise-strip section-shell" aria-label="What I do">
   <div><img src="{{ '/assets/images/expertise-mobile.webp' | relative_url }}" alt="" aria-hidden="true" width="256" height="256">Mobile apps</div>
@@ -114,8 +116,6 @@ image_alt: VeltoWeb - solving technical problems and improving processes
   </div>
   <a class="text-link experience-source experience-source--desktop" href="https://www.linkedin.com/in/wiktorfurmanczyk/details/experience/" target="_blank" rel="noopener noreferrer">Full experience on LinkedIn <span aria-hidden="true">↗</span></a>
 </section>
-
-{% include gallery.html language="en" section_id="projects" %}
 
 <section id="blog" class="blog-section section-shell" aria-labelledby="blog-title">
   <a class="blog-art" href="https://www.facebook.com/VeltoWeb" target="_blank" rel="noopener noreferrer" aria-label="Visit the VeltoWeb blog on Facebook, opens in a new tab">

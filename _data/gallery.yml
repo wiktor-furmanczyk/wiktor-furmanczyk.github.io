@@ -1,15 +1,21 @@
 pl:
-  label: Portfolio VeltoWeb
-  title: Projekty na
-  accent: zaproszenie
-  intro: "Wybrane narzędzia pokazuję podczas indywidualnych prezentacji. Jeśli chcesz zajrzeć do środka, napisz do mnie na LinkedIn."
-  categories: [Aplikacja desktopowa, Aplikacja mobilna, Strona mobilna]
-  hover: "Chcesz obejrzeć projekt? Napisz do mnie na LinkedIn."
-  contact: Napisz na LinkedIn
+  title: Wybrane
+  accent: projekty
+  contact: Napisz na LinkedIn, aby uzyskać kod dostępu
+  album: Galeria projektu
+  locked: Galeria jest dostępna po wpisaniu kodu.
+  nav_contact: Kontakt
+  footer_contact: Napisz do mnie na LinkedIn
+  projects:
+    - title: YouTube Hunter
+      summary: Porządkuje wyszukiwanie filmów na YouTube i zapisuje ocenę sprawdzonych materiałów.
+    - title: AI Writing Assistant
+      summary: Pomaga dyktować, poprawiać i tłumaczyć wiadomości bezpośrednio przy klawiaturze Androida.
+    - title: Dzisiaj nie palę
+      summary: Mobilna strona z materiałami na chwile, kiedy pojawia się ochota na papierosa.
   have_code: Mam kod dostępu
   code: Kod dostępu od Wiktora
   unlock: Otwórz projekty
-  opened: Prezentacje projektów
   lock: Zablokuj ponownie
   loading: Otwieram prezentacje…
   invalid: "Ten kod nie otworzył prezentacji. Skopiuj cały kod wraz ze znakami specjalnymi."
@@ -18,17 +24,23 @@ pl:
   media_loading: Wczytuję nagranie…
   unsupported: Do otwarcia prezentacji potrzebna jest przeglądarka z obsługą Web Crypto i połączenie HTTPS.
 en:
-  label: VeltoWeb portfolio
-  title: Projects by
-  accent: invitation
-  intro: "I share selected tools in private presentations. Message me on LinkedIn if you would like a closer look."
-  categories: [Desktop app, Mobile app, Mobile website]
-  hover: "Interested in this project? Message me on LinkedIn."
-  contact: Message me on LinkedIn
+  title: Selected
+  accent: projects
+  contact: Message me on LinkedIn to get an access code
+  album: Project gallery
+  locked: Enter an access code to see the gallery.
+  nav_contact: Contact
+  footer_contact: Message me on LinkedIn
+  projects:
+    - title: YouTube Hunter
+      summary: Organizes YouTube searches and keeps track of videos you have reviewed.
+    - title: AI Writing Assistant
+      summary: Helps you dictate, edit and translate messages from your Android keyboard.
+    - title: Dzisiaj nie palę
+      summary: A mobile site with motivational material for moments when you feel like smoking.
   have_code: I have an access code
   code: Access code from Wiktor
   unlock: Open projects
-  opened: Project presentations
   lock: Lock again
   loading: Opening presentations…
   invalid: "This code did not open the presentations. Copy the entire code, including special characters."
@@ -37,17 +49,23 @@ en:
   media_loading: Loading walkthrough…
   unsupported: Opening the presentations requires HTTPS and a browser that supports Web Crypto.
 zh:
-  label: VeltoWeb 作品集
-  title: 受邀查看
-  accent: 项目展示
-  intro: 我会向受邀者展示自己开发的工具。如想进一步了解，欢迎通过 LinkedIn 联系我。
-  categories: [桌面应用, 移动应用, 移动网站]
-  hover: 想了解这个项目？请通过 LinkedIn 联系我。
-  contact: 通过 LinkedIn 联系我
+  title: 精选
+  accent: 项目
+  contact: 通过 LinkedIn 联系我，获取访问码
+  album: 项目图库
+  locked: 输入访问码即可查看图库。
+  nav_contact: 联系我
+  footer_contact: 通过 LinkedIn 联系我
+  projects:
+    - title: YouTube Hunter
+      summary: 整理 YouTube 搜索结果，记录你对已看视频的评价。
+    - title: AI Writing Assistant
+      summary: 直接通过 Android 键盘听写、修改和翻译消息。
+    - title: Dzisiaj nie palę
+      summary: 一个在想抽烟时提供鼓励内容的移动网站。
   have_code: 我有访问码
   code: Wiktor 提供的访问码
   unlock: 查看项目
-  opened: 项目展示
   lock: 重新锁定
   loading: 正在打开项目展示…
   invalid: 此访问码无效。请复制完整的访问码，包括特殊字符。
