@@ -2,16 +2,20 @@
   const gallery = document.querySelector('[data-gallery]');
   if (!gallery) return;
 
-  const entries = Array.from(gallery.querySelectorAll('.gallery-entry'));
-  const lockButton = gallery.querySelector('[data-lock]');
-  const notice = gallery.querySelector('[data-notice]');
+  const locked = gallery.querySelector('[data-locked]');
+  const opened = gallery.querySelector('[data-opened]');
+  const list = gallery.querySelector('[data-projects]');
+  const codePanel = gallery.querySelector('.gallery-code');
+  const form = codePanel.querySelector('form');
+  const input = form.querySelector('input');
+  const submit = form.querySelector('button');
+  const message = gallery.querySelector('[role="status"]');
   const copy = gallery.dataset;
   const catalogUrl = new URL(copy.catalog, location.href);
   const storageKey = 'veltoweb.gallery.session.v1';
   const mediaUrls = new Set();
   let requests = new AbortController();
   let catalogKey;
-  let busy = false;
 
   function element(tag, text, className) {
     const node = document.createElement(tag);
@@ -31,27 +35,20 @@
     requests.abort();
     requests = new AbortController();
     catalogKey = null;
-    gallery.querySelectorAll('video').forEach(video => {
+    list.querySelectorAll('video').forEach(video => {
       video.pause();
       video.removeAttribute('src');
       video.load();
     });
-    for (const entry of entries) {
-      const content = entry.querySelector('[data-content]');
-      content.replaceChildren();
-      content.hidden = true;
-      entry.querySelector('[data-locked]').hidden = false;
-      entry.querySelector('.gallery-code').open = false;
-      entry.querySelector('form').reset();
-      entry.querySelector('input').removeAttribute('aria-invalid');
-      entry.querySelector('[type=submit]').disabled = false;
-      entry.querySelector('[role=status]').textContent = '';
-    }
+    list.replaceChildren();
     mediaUrls.forEach(url => URL.revokeObjectURL(url));
     mediaUrls.clear();
-    lockButton.hidden = true;
-    busy = false;
-    notice.textContent = '';
+    locked.hidden = false;
+    opened.hidden = true;
+    form.reset();
+    submit.disabled = false;
+    input.removeAttribute('aria-invalid');
+    message.textContent = '';
   }
 
   async function decrypt(url, key, signal) {
@@ -62,7 +59,7 @@
     return crypto.subtle.decrypt({ name: 'AES-GCM', iv: packet.subarray(0, 12) }, key, packet.subarray(12));
   }
 
-  function videoButton(project, message) {
+  function videoButton(project) {
     const button = element('button', copy.media, 'button button-secondary');
     button.type = 'button';
     button.addEventListener('click', async () => {
@@ -123,28 +120,31 @@
     return album;
   }
 
-  function projectContent(project, message) {
-    const body = document.createDocumentFragment();
+  function projectCard(project) {
+    const card = element('details', '', 'gallery-project');
+    const heading = element('summary');
+    heading.append(element('strong', project.title), element('span', project.category));
+    const body = element('div', '', 'gallery-project-body');
     body.append(projectAlbum(project), element('h4', project.lead), element('p', project.description));
+    card.addEventListener('toggle', () => {
+      if (!card.open) body.querySelector('video')?.pause();
+    });
     if (project.role) body.append(element('p', project.role));
-    if (project.video) body.append(videoButton(project, message));
+    if (project.video) body.append(videoButton(project));
     body.append(element('h4', project.status), element('p', project.statusText));
     for (const section of project.sections) {
       const lines = element('ul');
       for (const line of section.lines) lines.append(element('li', line));
       body.append(element('h4', section.title), lines);
     }
-    return body;
+    card.append(heading, body);
+    return card;
   }
 
-  async function unlock(code, entry) {
-    if (busy) return;
-    busy = true;
-    const message = entry ? entry.querySelector('[role=status]') : notice;
-    const input = entry?.querySelector('input');
+  async function unlock(code, manual) {
     const signal = requests.signal;
-    for (const button of gallery.querySelectorAll('[type=submit]')) button.disabled = true;
-    input?.removeAttribute('aria-invalid');
+    submit.disabled = true;
+    input.removeAttribute('aria-invalid');
     message.textContent = copy.loading;
     try {
       if (!/^[\w-]{43}$/.test(code)) throw new Error('code');
@@ -155,64 +155,49 @@
       const data = await decrypt(catalogUrl, key, signal);
       if (signal.aborted) return;
       const projects = JSON.parse(new TextDecoder().decode(data));
-      const byTitle = new Map(projects.map(project => [project.title, project]));
-      const contents = entries.map(row => projectContent(byTitle.get(row.dataset.title), row.querySelector('[role=status]')));
-      entries.forEach((row, index) => {
-        const content = row.querySelector('[data-content]');
-        content.replaceChildren(contents[index]);
-        content.hidden = false;
-        row.querySelector('[data-locked]').hidden = true;
-        row.querySelector('form').reset();
-        row.querySelector('[role=status]').textContent = '';
-      });
+      list.replaceChildren(...projects.map(projectCard));
       catalogKey = key;
       storeCode(code);
-      lockButton.hidden = false;
-      notice.textContent = '';
-      if (entry?.open) entry.querySelector('summary').focus({ preventScroll: true });
+      form.reset();
+      locked.hidden = true;
+      opened.hidden = false;
+      message.textContent = '';
+      if (manual) opened.querySelector('h3').focus();
     } catch (error) {
       if (signal.aborted) return;
       const invalid = error.message === 'code' || error.name === 'OperationError';
       if (invalid) {
         storeCode(null);
-        input?.setAttribute('aria-invalid', 'true');
-        if (entry?.open) input.focus();
+        input.setAttribute('aria-invalid', 'true');
+        if (manual) input.focus();
       }
       message.textContent = invalid ? copy.invalid : copy.failed;
     } finally {
-      if (!signal.aborted) {
-        busy = false;
-        for (const button of gallery.querySelectorAll('[type=submit]')) button.disabled = false;
-      }
+      if (!signal.aborted) submit.disabled = false;
     }
   }
 
   function restore() {
     try {
       const code = sessionStorage.getItem(storageKey);
-      if (code) unlock(code, null);
+      if (code) unlock(code, false);
     } catch { /* Session storage is optional. */ }
   }
 
   if (!window.crypto?.subtle) {
-    notice.textContent = copy.unsupported;
+    message.textContent = copy.unsupported;
     return;
   }
-  for (const entry of entries) {
-    entry.querySelector('.gallery-code').hidden = false;
-    entry.querySelector('form').addEventListener('submit', event => {
-      event.preventDefault();
-      unlock(entry.querySelector('input').value.trim(), entry);
-    });
-    entry.addEventListener('toggle', () => {
-      if (!entry.open) entry.querySelector('video')?.pause();
-    });
-  }
-  lockButton.addEventListener('click', () => {
-    const active = entries.find(entry => entry.open) || entries[0];
+  codePanel.hidden = false;
+  form.addEventListener('submit', event => {
+    event.preventDefault();
+    if (!submit.disabled) unlock(input.value.trim(), true);
+  });
+  gallery.querySelector('[data-lock]').addEventListener('click', () => {
     storeCode(null);
     reset();
-    active.querySelector('summary').focus();
+    codePanel.open = false;
+    codePanel.querySelector('summary').focus();
   });
   window.addEventListener('pagehide', reset);
   window.addEventListener('pageshow', event => { if (event.persisted) restore(); });

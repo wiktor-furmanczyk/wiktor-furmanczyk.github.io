@@ -1,6 +1,8 @@
 pl:
-  title: Wybrane
-  accent: projekty
+  label: Portfolio VeltoWeb
+  title: Projekty na
+  accent: zaproszenie
+  intro: "Wybrane narzędzia pokazuję podczas indywidualnych prezentacji. Jeśli chcesz zajrzeć do środka, napisz do mnie na LinkedIn."
   contact: Napisz na LinkedIn, aby uzyskać kod dostępu
   album: Galeria projektu
   locked: Galeria jest dostępna po wpisaniu kodu.
@@ -24,8 +26,10 @@ pl:
   media_loading: Wczytuję nagranie…
   unsupported: Do otwarcia prezentacji potrzebna jest przeglądarka z obsługą Web Crypto i połączenie HTTPS.
 en:
-  title: Selected
-  accent: projects
+  label: VeltoWeb portfolio
+  title: Projects by
+  accent: invitation
+  intro: "I share selected tools in private presentations. Message me on LinkedIn if you would like a closer look."
   contact: Message me on LinkedIn to get an access code
   album: Project gallery
   locked: Enter an access code to see the gallery.
@@ -49,8 +53,10 @@ en:
   media_loading: Loading walkthrough…
   unsupported: Opening the presentations requires HTTPS and a browser that supports Web Crypto.
 zh:
-  title: 精选
-  accent: 项目
+  label: VeltoWeb 作品集
+  title: 受邀查看
+  accent: 项目展示
+  intro: 我会向受邀者展示自己开发的工具。如想进一步了解，欢迎通过 LinkedIn 联系我。
   contact: 通过 LinkedIn 联系我，获取访问码
   album: 项目图库
   locked: 输入访问码即可查看图库。
