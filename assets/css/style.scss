@@ -1061,7 +1061,19 @@ html[lang="zh-CN"] h1, html[lang="zh-CN"] h2, html[lang="zh-CN"] h3 { letter-spa
 .gallery-hover a { display: inline-flex; min-height: 36px; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 6px; background: #071528; color: #bcf2ff; font-size: .85rem; text-decoration: none; }
 .gallery-preview:hover .gallery-hover, .gallery-hover:focus-within { opacity: 1; }
 @media (hover: none) { .gallery-hover { display: none; } }
-#gallery-extra { margin-top: var(--gallery-gap); }
+.gallery-reveal { display: grid; grid-template-rows: 1fr; }
+/* Keep the viewport steady as the focused control moves with the expanding row. */
+body:has(.gallery-more:is(:focus, :hover)) { overflow-anchor: none; }
+.gallery-reveal[inert] { grid-template-rows: 0fr; }
+.gallery-reveal-clip { min-height: 0; overflow: hidden; }
+.gallery-reveal .gallery-previews { padding-top: var(--gallery-gap); }
+@media (scripting: enabled) {
+  .gallery-reveal:has(+ .gallery-access .gallery-more[hidden]) { grid-template-rows: 0fr; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .gallery-reveal { transition: grid-template-rows 360ms ease-in-out; }
+  .gallery-more .gallery-chevron { transition: transform 360ms ease-in-out; }
+}
 .gallery-more, .gallery-code-toggle { display: flex; align-items: center; gap: 10px; min-height: 48px; color: #dbedfb; cursor: pointer; font: inherit; font-weight: 650; }
 .gallery-more { justify-self: end; justify-content: center; padding: 0 8px; background: transparent; border: 0; }
 .gallery-chevron { display: inline-block; flex: none; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }

@@ -188,11 +188,11 @@
   const moreToggle = gallery.querySelector('.gallery-more');
   if (moreToggle) {
     const extra = gallery.querySelector('#gallery-extra');
-    extra.hidden = true;
+    extra.inert = true;
     moreToggle.hidden = false;
     moreToggle.addEventListener('click', () => {
-      extra.hidden = !extra.hidden;
-      moreToggle.setAttribute('aria-expanded', String(!extra.hidden));
+      extra.inert = !extra.inert;
+      moreToggle.setAttribute('aria-expanded', String(!extra.inert));
     });
   }
 

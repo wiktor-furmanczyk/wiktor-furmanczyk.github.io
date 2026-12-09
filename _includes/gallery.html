@@ -11,6 +11,18 @@
         {% include gallery-preview.html project=project number=forloop.index contact=copy.contact %}
       {% endfor %}
     </ul>
+    {% if copy.projects.size > 3 %}
+    <div id="gallery-extra" class="gallery-reveal">
+      <div class="gallery-reveal-clip">
+        <ul class="gallery-previews">
+          {% for project in copy.projects offset:3 %}
+            {% assign preview_number = forloop.index | plus: 3 %}
+            {% include gallery-preview.html project=project number=preview_number contact=copy.contact %}
+          {% endfor %}
+        </ul>
+      </div>
+    </div>
+    {% endif %}
     <div class="gallery-access">
       <a class="gallery-contact button" href="https://www.linkedin.com/in/wiktorfurmanczyk/" target="_blank" rel="noopener noreferrer">{{ copy.contact }} <span aria-hidden="true">↗</span></a>
       <div class="gallery-code" hidden>
@@ -24,14 +36,6 @@
       <button class="gallery-more" type="button" aria-expanded="false" aria-controls="gallery-extra" hidden><span class="when-closed">{{ copy.expand }}</span><span class="when-open">{{ copy.collapse }}</span><span class="gallery-chevron" aria-hidden="true"></span></button>
       {% endif %}
     </div>
-    {% if copy.projects.size > 3 %}
-    <ul class="gallery-previews" id="gallery-extra">
-      {% for project in copy.projects offset:3 %}
-        {% assign preview_number = forloop.index | plus: 3 %}
-        {% include gallery-preview.html project=project number=preview_number contact=copy.contact %}
-      {% endfor %}
-    </ul>
-    {% endif %}
   </div>
   <div data-opened hidden>
     <div class="gallery-toolbar"><h3 tabindex="-1">{{ copy.album }}</h3><button type="button" class="button button-secondary" data-lock>{{ copy.lock }}</button></div>
@@ -39,4 +43,4 @@
   </div>
   <p id="gallery-message" class="gallery-message" role="status" aria-live="polite"></p>
 </section>
-<script src="{{ '/assets/js/gallery.js' | relative_url }}?v=5" defer></script>
+<script src="{{ '/assets/js/gallery.js' | relative_url }}?v=6" defer></script>
