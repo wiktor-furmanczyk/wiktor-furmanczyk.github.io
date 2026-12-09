@@ -1,0 +1,57 @@
+pl:
+  label: Portfolio VeltoWeb
+  title: Projekty na
+  accent: zaproszenie
+  intro: "Wybrane narzędzia pokazuję podczas indywidualnych prezentacji. Jeśli chcesz zajrzeć do środka, napisz do mnie na LinkedIn."
+  categories: [Aplikacja desktopowa, Aplikacja mobilna, Strona mobilna]
+  hover: "Chcesz obejrzeć projekt? Napisz do mnie na LinkedIn."
+  contact: Napisz na LinkedIn
+  have_code: Mam kod dostępu
+  code: Kod dostępu od Wiktora
+  unlock: Otwórz projekty
+  opened: Prezentacje projektów
+  lock: Zablokuj ponownie
+  loading: Otwieram prezentacje…
+  invalid: "Ten kod nie otworzył prezentacji. Skopiuj cały kod wraz ze znakami specjalnymi."
+  failed: "Nie udało się pobrać materiału. Sprawdź połączenie i spróbuj ponownie."
+  media: Wczytaj nagranie
+  media_loading: Wczytuję nagranie…
+  unsupported: Do otwarcia prezentacji potrzebna jest przeglądarka z obsługą Web Crypto i połączenie HTTPS.
+en:
+  label: VeltoWeb portfolio
+  title: Projects by
+  accent: invitation
+  intro: "I share selected tools in private presentations. Message me on LinkedIn if you would like a closer look."
+  categories: [Desktop app, Mobile app, Mobile website]
+  hover: "Interested in this project? Message me on LinkedIn."
+  contact: Message me on LinkedIn
+  have_code: I have an access code
+  code: Access code from Wiktor
+  unlock: Open projects
+  opened: Project presentations
+  lock: Lock again
+  loading: Opening presentations…
+  invalid: "This code did not open the presentations. Copy the entire code, including special characters."
+  failed: "The material could not be loaded. Check your connection and try again."
+  media: Load walkthrough
+  media_loading: Loading walkthrough…
+  unsupported: Opening the presentations requires HTTPS and a browser that supports Web Crypto.
+zh:
+  label: VeltoWeb 作品集
+  title: 受邀查看
+  accent: 项目展示
+  intro: 我会向受邀者展示自己开发的工具。如想进一步了解，欢迎通过 LinkedIn 联系我。
+  categories: [桌面应用, 移动应用, 移动网站]
+  hover: 想了解这个项目？请通过 LinkedIn 联系我。
+  contact: 通过 LinkedIn 联系我
+  have_code: 我有访问码
+  code: Wiktor 提供的访问码
+  unlock: 查看项目
+  opened: 项目展示
+  lock: 重新锁定
+  loading: 正在打开项目展示…
+  invalid: 此访问码无效。请复制完整的访问码，包括特殊字符。
+  failed: 无法加载内容。请检查网络连接后重试。
+  media: 加载演示视频
+  media_loading: 正在加载演示视频…
+  unsupported: 查看项目展示需要 HTTPS 连接和支持 Web Crypto 的浏览器。

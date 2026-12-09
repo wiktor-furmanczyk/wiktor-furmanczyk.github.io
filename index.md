@@ -1,6 +1,6 @@
 ---
 layout: default
-title: Portfolio
+title: Wiktor Furmańczyk – portfolio VeltoWeb
 description: Wiktor Furmańczyk. Doświadczenie techniczne w e-commerce, rozwiązywanie problemów, analiza danych, automatyzacje i własne projekty VeltoWeb.
 permalink: /
 body_class: home-page
@@ -10,14 +10,17 @@ image_alt: VeltoWeb - rozwiązuję problemy techniczne i usprawniam procesy
 
 <section class="hero section-shell" aria-labelledby="hero-title">
   <div class="hero-copy">
-    <p class="eyebrow"><span></span> Witam w moim portfolio</p>
     <h1 id="hero-title">Wiktor <span class="text-gradient">Furmańczyk</span></h1>
-    <p class="hero-lead">E-commerce, AI i praktyczne rozwiązania</p>
-    <p class="hero-description">To moje portfolio, w którym pokazuję doświadczenie zawodowe i projekty rozwijane pod marką VeltoWeb. Pasjonuję się e-commerce i sztuczną inteligencją. Zapraszam do poznania mojej pracy.</p>
+    <p class="hero-lead">Diagnozuję problemy w sklepach i integracjach.</p>
+    <p class="hero-description">Od 2019 roku pracuję z systemami e-commerce. Analizuję przepływ danych i pomagam rozwiązywać problemy z synchronizacją. Z pomocą AI buduję też własne narzędzia.</p>
+    <div class="button-row hero-actions">
+      <a class="button button-primary" href="{{ '/projects/' | relative_url }}">Moje projekty <span aria-hidden="true">→</span></a>
+      <a class="hero-experience" href="#doswiadczenie">Doświadczenie</a>
+    </div>
   </div>
 
   <figure class="hero-art">
-    <img src="{{ '/assets/images/hero-workstation-rgb.webp' | relative_url }}" alt="Neonowe stanowisko pracy z koroną na monitorze, mikrofonem i fotelem" width="1536" height="1024" fetchpriority="high" decoding="async">
+    <img src="{{ '/assets/images/hero-workstation-rgb.webp' | relative_url }}" srcset="{{ '/assets/images/hero-workstation-480.webp' | relative_url }} 480w, {{ '/assets/images/hero-workstation-768.webp' | relative_url }} 768w, {{ '/assets/images/hero-workstation-1152.webp' | relative_url }} 1152w, {{ '/assets/images/hero-workstation-rgb.webp' | relative_url }} 1536w" sizes="(max-width: 760px) calc(100vw - 28px), (max-width: 1050px) min(100vw, 720px), 680px" alt="Neonowe stanowisko pracy z koroną na monitorze, mikrofonem i fotelem" width="1536" height="1024" fetchpriority="high" decoding="async">
   </figure>
 </section>
 
@@ -113,34 +116,7 @@ image_alt: VeltoWeb - rozwiązuję problemy techniczne i usprawniam procesy
   <a class="text-link experience-source experience-source--desktop" href="https://www.linkedin.com/in/wiktorfurmanczyk/details/experience/" target="_blank" rel="noopener noreferrer">Pełny przebieg doświadczenia na LinkedIn <span aria-hidden="true">↗</span></a>
 </section>
 
-<section id="projekty" class="projects-section section-shell" aria-labelledby="projects-title">
-  <div class="section-heading">
-    <div>
-      <p class="section-kicker">Realne projekty</p>
-      <h2 id="projects-title">Przykładowe <span class="text-gradient">projekty</span></h2>
-      <p>Przykłady narzędzi, które tworzę, by rozwiązywać konkretne problemy i usprawniać codzienną pracę.</p>
-    </div>
-    <a class="text-link projects-desktop-link" href="{{ '/projects/' | relative_url }}">Zobacz więcej projektów <span aria-hidden="true">→</span></a>
-  </div>
-
-  {% include home-projects.html language="pl" prefix="/" type_label="Typ projektu" nav_label="Wybierz projekt" %}
-  <a class="text-link projects-mobile-link" href="{{ '/projects/' | relative_url }}">Zobacz więcej projektów <span aria-hidden="true">→</span></a>
-</section>
-
-<section class="roadmap-banner section-shell" aria-labelledby="roadmap-banner-title">
-  <div class="roadmap-banner-copy">
-    <p class="eyebrow"><span></span> Rozwój projektów</p>
-    <h2 id="roadmap-banner-title">Plany, postępy i <span class="text-gradient">zmiany</span></h2>
-    <p>Sprawdź, nad czym obecnie pracuję, co planuję dalej i jakie najważniejsze zmiany pojawiły się w moich projektach.</p>
-    <div class="roadmap-banner-actions">
-      <a class="button button-primary" href="{{ '/roadmap/' | relative_url }}">Zobacz roadmapę <span aria-hidden="true">→</span></a>
-      <a class="roadmap-banner-secondary" href="{{ '/roadmap/#changelog' | relative_url }}">Ostatnie zmiany <span aria-hidden="true">→</span></a>
-    </div>
-  </div>
-  <figure class="roadmap-banner-art">
-    <img src="{{ '/assets/images/roadmap-dashboard.webp' | relative_url }}" alt="Neonowa ilustracja pięciu etapów rozwoju projektu: pomysł, planowanie, tworzenie, testowanie i wdrożenie" width="1664" height="945" loading="lazy" decoding="async">
-  </figure>
-</section>
+{% include gallery.html language="pl" section_id="projekty" %}
 
 <section id="blog" class="blog-section section-shell" aria-labelledby="blog-title">
   <a class="blog-art" href="https://www.facebook.com/VeltoWeb" target="_blank" rel="noopener noreferrer" aria-label="Odwiedź blog VeltoWeb na Facebooku (otwiera się w nowej karcie)">

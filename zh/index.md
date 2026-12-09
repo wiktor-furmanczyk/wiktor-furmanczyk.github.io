@@ -1,6 +1,6 @@
 ---
 layout: default
-title: 作品集
+title: Wiktor Furmańczyk – VeltoWeb 作品集
 description: Wiktor Furmańczyk 的作品集：电子商务技术经验、问题解决、数据分析、自动化和 VeltoWeb 独立项目。
 permalink: /zh/
 lang: zh-CN
@@ -11,14 +11,17 @@ image_alt: VeltoWeb：解决技术问题并改进工作流程
 
 <section class="hero section-shell" aria-labelledby="hero-title">
   <div class="hero-copy">
-    <p class="eyebrow"><span></span> 欢迎来到我的作品集</p>
     <h1 id="hero-title">Wiktor <span class="text-gradient">Furmańczyk</span></h1>
-    <p class="hero-lead">电子商务、AI 与实用解决方案</p>
-    <p class="hero-description">这是我的作品集，展示我的职业经历以及以 VeltoWeb 名义开发的项目。我热衷于电子商务和人工智能，欢迎了解我的工作与项目。</p>
+    <p class="hero-lead">我诊断网店和系统集成中的问题。</p>
+    <p class="hero-description">自 2019 年起，我一直从事电商系统相关工作，分析数据流并协助解决同步问题。我也借助 AI 开发自己的工具。</p>
+    <div class="button-row hero-actions">
+      <a class="button button-primary" href="{{ '/zh/projects/' | relative_url }}">我的项目 <span aria-hidden="true">→</span></a>
+      <a class="hero-experience" href="#experience">工作经历</a>
+    </div>
   </div>
 
   <figure class="hero-art">
-    <img src="{{ '/assets/images/hero-workstation-rgb.webp' | relative_url }}" alt="霓虹色工作台：主显示器上的皇冠图案、麦克风和座椅" width="1536" height="1024" fetchpriority="high" decoding="async">
+    <img src="{{ '/assets/images/hero-workstation-rgb.webp' | relative_url }}" srcset="{{ '/assets/images/hero-workstation-480.webp' | relative_url }} 480w, {{ '/assets/images/hero-workstation-768.webp' | relative_url }} 768w, {{ '/assets/images/hero-workstation-1152.webp' | relative_url }} 1152w, {{ '/assets/images/hero-workstation-rgb.webp' | relative_url }} 1536w" sizes="(max-width: 760px) calc(100vw - 28px), (max-width: 1050px) min(100vw, 720px), 680px" alt="霓虹色工作台：主显示器上的皇冠图案、麦克风和座椅" width="1536" height="1024" fetchpriority="high" decoding="async">
   </figure>
 </section>
 
@@ -112,34 +115,7 @@ image_alt: VeltoWeb：解决技术问题并改进工作流程
   <a class="text-link experience-source experience-source--desktop" href="https://www.linkedin.com/in/wiktorfurmanczyk/details/experience/" target="_blank" rel="noopener noreferrer">在 LinkedIn 查看完整经历 <span aria-hidden="true">↗</span></a>
 </section>
 
-<section id="projects" class="projects-section section-shell" aria-labelledby="projects-title">
-  <div class="section-heading">
-    <div>
-      <p class="section-kicker">精选项目</p>
-      <h2 id="projects-title">精选<span class="text-gradient">项目</span></h2>
-      <p>这些工具针对具体问题而设计，帮助改善日常工作。</p>
-    </div>
-    <a class="text-link projects-desktop-link" href="{{ '/zh/projects/' | relative_url }}">查看更多项目 <span aria-hidden="true">→</span></a>
-  </div>
-
-  {% include home-projects.html language="zh" prefix="/zh/" type_label="项目类型" nav_label="选择项目" %}
-  <a class="text-link projects-mobile-link" href="{{ '/zh/projects/' | relative_url }}">查看更多项目 <span aria-hidden="true">→</span></a>
-</section>
-
-<section class="roadmap-banner section-shell" aria-labelledby="roadmap-banner-title">
-  <div class="roadmap-banner-copy">
-    <p class="eyebrow"><span></span> 项目开发</p>
-    <h2 id="roadmap-banner-title">计划、进展与<span class="text-gradient">动态</span></h2>
-    <p>查看我当前的工作、下一步计划及各项目的重要变化。</p>
-    <div class="roadmap-banner-actions">
-      <a class="button button-primary" href="{{ '/zh/roadmap/' | relative_url }}">查看路线图 <span aria-hidden="true">→</span></a>
-      <a class="roadmap-banner-secondary" href="{{ '/zh/roadmap/#changelog' | relative_url }}">最新动态 <span aria-hidden="true">→</span></a>
-    </div>
-  </div>
-  <figure class="roadmap-banner-art">
-    <img src="{{ '/assets/images/roadmap-dashboard.webp' | relative_url }}" alt="霓虹风格的项目五阶段插图：构思、规划、开发、测试和发布" width="1664" height="945" loading="lazy" decoding="async">
-  </figure>
-</section>
+{% include gallery.html language="zh" section_id="projects" %}
 
 <section id="blog" class="blog-section section-shell" aria-labelledby="blog-title">
   <a class="blog-art" href="https://www.facebook.com/VeltoWeb" target="_blank" rel="noopener noreferrer" aria-label="在新标签页打开 Facebook 上的 VeltoWeb 博客">
