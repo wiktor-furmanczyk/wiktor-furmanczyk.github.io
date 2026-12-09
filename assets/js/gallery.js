@@ -185,6 +185,17 @@
     } catch { /* Session storage is optional. */ }
   }
 
+  const moreToggle = gallery.querySelector('.gallery-more');
+  if (moreToggle) {
+    const extra = gallery.querySelector('#gallery-extra');
+    extra.hidden = true;
+    moreToggle.hidden = false;
+    moreToggle.addEventListener('click', () => {
+      extra.hidden = !extra.hidden;
+      moreToggle.setAttribute('aria-expanded', String(!extra.hidden));
+    });
+  }
+
   if (!window.crypto?.subtle) {
     message.textContent = copy.unsupported;
     return;
