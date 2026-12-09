@@ -100,7 +100,6 @@ image_alt: VeltoWeb：解决技术问题并改进工作流程
         <p class="experience-summary">设计辅助日常工作的应用、扩展程序与工作流程，并借助 AI 工具创建和改进它们。</p>
       </li>
     </ol>
-    {% include track-controls.html language="zh" track="experience-track" %}
     </div>
     <aside class="experience-contact" aria-label="通过 LinkedIn 联系我">
       <span class="experience-contact-icon" aria-hidden="true">in</span>
@@ -126,9 +125,9 @@ image_alt: VeltoWeb：解决技术问题并改进工作流程
   <div class="blog-details">
     <p>我会分享项目进展、想法、实验和经验，展示目前正在做的工作，以及各项解决方案如何逐步成形。</p>
     <div class="blog-topics" aria-label="博客主题">
-      <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 16l5-5 4 3 8-9m-6 0h6v6"/></svg>成长</span>
-      <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9H3z M9 11l-2 2 2 2m6-4 2 2-2 2"/></svg>项目</span>
-      <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h18v11H3z M3 9V5l17-3 1 4z M7 4l3 3m4-4 3 3 M10 12l5 2-5 3z"/></svg>幕后故事</span>
+      <span><img src="{{ '/assets/images/blog-growth.svg' | relative_url }}" width="64" height="64" alt="" loading="lazy" decoding="async">成长</span>
+      <span><img src="{{ '/assets/images/work-implementation.svg' | relative_url }}" width="64" height="64" alt="" loading="lazy" decoding="async">项目</span>
+      <span><img src="{{ '/assets/images/blog-process.svg' | relative_url }}" width="64" height="64" alt="" loading="lazy" decoding="async">幕后故事</span>
     </div>
   </div>
   <a class="button button-primary blog-cta" href="https://www.facebook.com/VeltoWeb" target="_blank" rel="noopener noreferrer">在 Facebook 访问 VeltoWeb <span aria-hidden="true">↗</span></a>

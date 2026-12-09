@@ -10,7 +10,7 @@
   const form = codePanel.querySelector('form');
   const input = form.querySelector('input');
   const submit = form.querySelector('button');
-  const message = gallery.querySelector('[role="status"]');
+  const message = gallery.querySelector('#gallery-message');
   const copy = gallery.dataset;
   const catalogUrl = new URL(copy.catalog, location.href);
   const storageKey = 'veltoweb.gallery.session.v1';

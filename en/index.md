@@ -100,7 +100,6 @@ image_alt: VeltoWeb - solving technical problems and improving processes
         <p class="experience-summary">I design apps, extensions, and workflows for everyday work, using AI tools to create and develop them.</p>
       </li>
     </ol>
-    {% include track-controls.html language="en" track="experience-track" %}
     </div>
     <aside class="experience-contact" aria-label="Connect on LinkedIn">
       <span class="experience-contact-icon" aria-hidden="true">in</span>
@@ -126,9 +125,9 @@ image_alt: VeltoWeb - solving technical problems and improving processes
   <div class="blog-details">
     <p>I share progress, ideas, experiments, and lessons from building my own projects. Follow what I am working on and see how each solution takes shape.</p>
     <div class="blog-topics" aria-label="Blog topics">
-      <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 16l5-5 4 3 8-9m-6 0h6v6"/></svg>Growth</span>
-      <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9H3z M9 11l-2 2 2 2m6-4 2 2-2 2"/></svg>Projects</span>
-      <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h18v11H3z M3 9V5l17-3 1 4z M7 4l3 3m4-4 3 3 M10 12l5 2-5 3z"/></svg>Behind the scenes</span>
+      <span><img src="{{ '/assets/images/blog-growth.svg' | relative_url }}" width="64" height="64" alt="" loading="lazy" decoding="async">Growth</span>
+      <span><img src="{{ '/assets/images/work-implementation.svg' | relative_url }}" width="64" height="64" alt="" loading="lazy" decoding="async">Projects</span>
+      <span><img src="{{ '/assets/images/blog-process.svg' | relative_url }}" width="64" height="64" alt="" loading="lazy" decoding="async">Behind the scenes</span>
     </div>
   </div>
   <a class="button button-primary blog-cta" href="https://www.facebook.com/VeltoWeb" target="_blank" rel="noopener noreferrer">Visit VeltoWeb on Facebook <span aria-hidden="true">↗</span></a>

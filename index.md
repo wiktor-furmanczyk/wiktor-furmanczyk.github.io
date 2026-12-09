@@ -101,7 +101,6 @@ image_alt: VeltoWeb - rozwiązuję problemy techniczne i usprawniam procesy
         <p class="experience-summary">Projektuję aplikacje, rozszerzenia i workflow wspierające codzienną pracę. Przy ich tworzeniu i rozwijaniu korzystam z narzędzi AI.</p>
       </li>
     </ol>
-    {% include track-controls.html language="pl" track="experience-track" %}
     </div>
     <aside class="experience-contact" aria-label="Skontaktuj się na LinkedIn">
       <span class="experience-contact-icon" aria-hidden="true">in</span>
@@ -127,9 +126,9 @@ image_alt: VeltoWeb - rozwiązuję problemy techniczne i usprawniam procesy
   <div class="blog-details">
     <p>Na VeltoWeb dzielę się postępami prac, pomysłami, eksperymentami i krótkimi wnioskami z rozwijania własnych projektów. Pokazuję, nad czym aktualnie pracuję i jak moje rozwiązania powstają krok po kroku.</p>
     <div class="blog-topics" aria-label="Tematy bloga">
-      <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 16l5-5 4 3 8-9m-6 0h6v6"/></svg>Rozwój</span>
-      <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9H3z M9 11l-2 2 2 2m6-4 2 2-2 2"/></svg>Projekty</span>
-      <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h18v11H3z M3 9V5l17-3 1 4z M7 4l3 3m4-4 3 3 M10 12l5 2-5 3z"/></svg>Kulisy pracy</span>
+      <span><img src="{{ '/assets/images/blog-growth.svg' | relative_url }}" width="64" height="64" alt="" loading="lazy" decoding="async">Rozwój</span>
+      <span><img src="{{ '/assets/images/work-implementation.svg' | relative_url }}" width="64" height="64" alt="" loading="lazy" decoding="async">Projekty</span>
+      <span><img src="{{ '/assets/images/blog-process.svg' | relative_url }}" width="64" height="64" alt="" loading="lazy" decoding="async">Kulisy pracy</span>
     </div>
   </div>
   <a class="button button-primary blog-cta" href="https://www.facebook.com/VeltoWeb" target="_blank" rel="noopener noreferrer">Odwiedź VeltoWeb na Facebooku <span aria-hidden="true">↗</span></a>
