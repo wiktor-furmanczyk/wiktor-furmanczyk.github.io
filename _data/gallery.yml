@@ -15,6 +15,13 @@ pl:
       summary: Pomaga dyktować, poprawiać i tłumaczyć wiadomości bezpośrednio przy klawiaturze Androida.
     - title: Dzisiaj nie palę
       summary: Mobilna strona z materiałami na chwile, kiedy pojawia się ochota na papierosa.
+    - title: LinguaPilot
+      summary: Pomaga uczyć się języków w krótkich sesjach z własnymi zestawami fiszek.
+    - title: Finance Manager
+      summary: Zestawia transakcje, budżety i oszczędności oraz pomaga ocenić opłacalność zleceń.
+  expand: Pokaż wszystkie projekty
+  collapse: Zwiń galerię
+  placeholder: Kod dostępu
   have_code: Mam kod dostępu
   code: Kod dostępu od Wiktora
   unlock: Otwórz projekty
@@ -42,6 +49,13 @@ en:
       summary: Helps you dictate, edit and translate messages from your Android keyboard.
     - title: Dzisiaj nie palę
       summary: A mobile site with motivational material for moments when you feel like smoking.
+    - title: LinguaPilot
+      summary: Practice languages in short sessions with your own flashcard sets.
+    - title: Finance Manager
+      summary: Track transactions, budgets and savings, and see how profitable your jobs are.
+  expand: Show all projects
+  collapse: Collapse gallery
+  placeholder: Access code
   have_code: I have an access code
   code: Access code from Wiktor
   unlock: Open projects
@@ -69,6 +83,13 @@ zh:
       summary: 直接通过 Android 键盘听写、修改和翻译消息。
     - title: Dzisiaj nie palę
       summary: 一个在想抽烟时提供鼓励内容的移动网站。
+    - title: LinguaPilot
+      summary: 自建单词卡片，利用零碎时间练习外语。
+    - title: Finance Manager
+      summary: 管理收支、预算和储蓄，了解每项接单工作的收益。
+  expand: 查看所有项目
+  collapse: 收起图库
+  placeholder: 访问码
   have_code: 我有访问码
   code: Wiktor 提供的访问码
   unlock: 查看项目

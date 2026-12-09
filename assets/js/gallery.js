@@ -6,6 +6,7 @@
   const opened = gallery.querySelector('[data-opened]');
   const list = gallery.querySelector('[data-projects]');
   const codePanel = gallery.querySelector('.gallery-code');
+  const codeToggle = codePanel.querySelector('.gallery-code-toggle');
   const form = codePanel.querySelector('form');
   const input = form.querySelector('input');
   const submit = form.querySelector('button');
@@ -189,6 +190,19 @@
     return;
   }
   codePanel.hidden = false;
+  function showForm(show) {
+    form.hidden = !show;
+    codeToggle.setAttribute('aria-expanded', String(show));
+    if (show) input.focus();
+    else {
+      message.textContent = '';
+      codeToggle.focus();
+    }
+  }
+  codeToggle.addEventListener('click', () => showForm(form.hidden));
+  form.addEventListener('keydown', event => {
+    if (event.key === 'Escape') showForm(false);
+  });
   form.addEventListener('submit', event => {
     event.preventDefault();
     if (!submit.disabled) unlock(input.value.trim(), true);
@@ -196,8 +210,7 @@
   gallery.querySelector('[data-lock]').addEventListener('click', () => {
     storeCode(null);
     reset();
-    codePanel.open = false;
-    codePanel.querySelector('summary').focus();
+    showForm(false);
   });
   window.addEventListener('pagehide', reset);
   window.addEventListener('pageshow', event => { if (event.persisted) restore(); });

@@ -1060,20 +1060,30 @@ html[lang="zh-CN"] h1, html[lang="zh-CN"] h2, html[lang="zh-CN"] h3 { letter-spa
 .gallery-hover a { display: inline-flex; min-height: 36px; align-items: center; gap: 4px; padding: 2px 8px; border-radius: 6px; background: #071528; color: #bcf2ff; font-size: .85rem; text-decoration: none; }
 .gallery-preview:hover .gallery-hover, .gallery-hover:focus-within { opacity: 1; }
 @media (hover: none) { .gallery-hover { display: none; } }
-.gallery-access, .gallery-toolbar { display: flex; align-items: baseline; flex-wrap: wrap; gap: 14px 26px; margin-top: 24px; }
+.gallery-more { margin-top: 6px; }
+.gallery-more summary, .gallery-code-toggle { display: flex; align-items: center; gap: 10px; min-height: 48px; color: #dbedfb; cursor: pointer; font: inherit; font-weight: 650; }
+.gallery-more summary { width: fit-content; margin-inline-start: auto; padding: 4px 12px; list-style: none; }
+.gallery-more summary::-webkit-details-marker { display: none; }
+.gallery-chevron { display: inline-block; flex: none; width: 8px; height: 8px; border: solid currentColor; border-width: 0 2px 2px 0; transform: rotate(45deg); }
+.gallery-more[open] .gallery-chevron { transform: rotate(225deg); }
+.gallery-more .when-open, .gallery-more[open] .when-closed { display: none; }
+.gallery-more[open] .when-open { display: inline; }
+.gallery-more summary:hover, .gallery-code-toggle:hover { color: #a4efff; }
+.gallery-access, .gallery-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 12px 18px; margin-top: 24px; }
 .gallery-contact { background: #b6efff; border-color: #b6efff; color: #06243a; }
 .gallery-contact:hover { background: #def8ff; }
-.gallery-code { max-width: 100%; }
-.gallery-code summary { width: fit-content; min-height: 44px; padding: 9px 0; color: #dbedfb; cursor: pointer; font-weight: 650; }
-.gallery-code form { margin-top: 6px; }
-.gallery-code label { display: block; margin: 0 0 6px; font-size: .88rem; color: #c4d5e5; }
-.gallery-input-row { display: flex; align-items: stretch; flex-wrap: wrap; gap: 8px; }
-.gallery-input-row input { min-width: 0; max-width: 100%; width: 20ch; background: #071528; border: 1px solid #718da6; border-radius: 9px; color: white; padding: 10px 12px; font: inherit; }
+.gallery-code { display: flex; flex: 1; align-items: center; min-width: 0; gap: 12px; }
+.gallery-code-toggle { flex: none; padding: 0 6px; background: transparent; border: 0; }
+.gallery-code-toggle .gallery-chevron { transform: rotate(-45deg); }
+.gallery-code-toggle[aria-expanded=true] .gallery-chevron { transform: rotate(135deg); }
+.gallery-code form { min-width: 0; }
+.gallery-input-row { display: flex; align-items: stretch; gap: 6px; }
+.gallery-input-row input { min-width: 0; max-width: 100%; width: 15ch; height: 48px; background: #071528; border: 1px solid #718da6; border-radius: 9px; color: white; padding: 10px 12px; font: inherit; }
 .invited-gallery summary:focus-visible, .gallery-input-row input:focus-visible { outline: 3px solid #8bebff; outline-offset: 3px; }
 .invited-gallery button { cursor: pointer; font-family: inherit; }
 .invited-gallery button:disabled { cursor: wait; opacity: .75; }
-.gallery-message { color: #e9f4ff; margin: 14px 0 0; }
-.gallery-message:empty { margin: 0; }
+.gallery-message { min-height: 2lh; color: #e9f4ff; margin: 8px 0 0; }
+
 .gallery-toolbar { justify-content: space-between; align-items: center; margin-bottom: 18px; }
 .gallery-toolbar h3 { margin: 0; }
 .gallery-project { margin: 12px 0; border: 1px solid var(--border); border-radius: var(--radius); background: #071529; }
@@ -1095,10 +1105,20 @@ html[lang="zh-CN"] h1, html[lang="zh-CN"] h2, html[lang="zh-CN"] h3 { letter-spa
   .gallery-preview { min-height: 110px; aspect-ratio: auto; padding: 18px 20px; flex-direction: row; align-items: center; justify-content: flex-start; gap: 12px; }
   .gallery-preview .gallery-caption { flex: 1; }
   .gallery-lock { width: 18px; }
-  .gallery-access { align-items: center; }
-  .gallery-code[open] { flex-basis: 100%; }
-  .gallery-input-row input { width: 100%; }
   .home-page .expertise-strip div { min-height: 64px; }
   .header-contact { margin-inline-end: 132px; }
 }
 @media (max-width: 355px) { .header-contact { display: none; } }
+
+@media (max-width: 1050px) {
+  .gallery-code { flex-basis: 100%; }
+}
+@media (max-width: 600px) {
+  .gallery-code { gap: 6px; }
+  .gallery-code-toggle[aria-expanded=true] { min-width: 44px; justify-content: center; }
+  .gallery-code-toggle[aria-expanded=true] .toggle-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .gallery-code form { flex: 1; }
+  .gallery-input-row input { flex: 1; width: 0; }
+  .gallery-input-row button { padding-inline: 12px; white-space: nowrap; }
+  .gallery-message { min-height: 3lh; }
+}

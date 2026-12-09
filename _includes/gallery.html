@@ -1,5 +1,5 @@
 {% assign copy = site.data.gallery[include.language] %}
-<section class="invited-gallery section-shell" id="{{ include.section_id }}" aria-labelledby="gallery-title" data-gallery data-catalog="{{ '/assets/gallery/' | relative_url }}{{ include.language }}.bin?v=2" data-album="{{ copy.album }}" data-loading="{{ copy.loading }}" data-invalid="{{ copy.invalid }}" data-failed="{{ copy.failed }}" data-media="{{ copy.media }}" data-media-loading="{{ copy.media_loading }}" data-unsupported="{{ copy.unsupported }}">
+<section class="invited-gallery section-shell" id="{{ include.section_id }}" aria-labelledby="gallery-title" data-gallery data-catalog="{{ '/assets/gallery/' | relative_url }}{{ include.language }}.bin?v=3" data-album="{{ copy.album }}" data-loading="{{ copy.loading }}" data-invalid="{{ copy.invalid }}" data-failed="{{ copy.failed }}" data-media="{{ copy.media }}" data-media-loading="{{ copy.media_loading }}" data-unsupported="{{ copy.unsupported }}">
   <header class="gallery-heading">
     <p class="section-kicker">{{ copy.label }}</p>
     {% if include.standalone %}<h1 id="gallery-title">{{ copy.title }} <span class="text-gradient">{{ copy.accent }}</span></h1>{% else %}<h2 id="gallery-title">{{ copy.title }} <span class="text-gradient">{{ copy.accent }}</span></h2>{% endif %}
@@ -7,24 +7,30 @@
   <div data-locked>
     <p class="gallery-intro">{{ copy.intro }}</p>
     <ul class="gallery-previews">
-      {% for project in copy.projects %}
-      <li class="gallery-preview">
-        <img src="{{ '/assets/gallery/preview-' | relative_url }}{{ forloop.index }}.webp" width="600" height="400" loading="lazy" decoding="async" alt="">
-        <svg class="gallery-lock" aria-hidden="true" viewBox="0 0 24 24"><path d="M8 10V7a4 4 0 0 1 8 0v3M6 10h12v10H6zM12 14v3"/></svg>
-        <div class="gallery-caption"><h3>{{ project.title | escape }}</h3><p>{{ project.summary | escape }}</p></div>
-        <div class="gallery-hover"><a href="https://www.linkedin.com/in/wiktorfurmanczyk/" target="_blank" rel="noopener noreferrer" aria-label="{{ project.title | escape }} · {{ copy.contact | escape }}" title="{{ copy.contact | escape }}">LinkedIn <span aria-hidden="true">↗</span></a></div>
-      </li>
+      {% for project in copy.projects limit:3 %}
+        {% include gallery-preview.html project=project number=forloop.index contact=copy.contact %}
       {% endfor %}
     </ul>
+    {% if copy.projects.size > 3 %}
+    <details class="gallery-more">
+      <summary><span class="when-closed">{{ copy.expand }}</span><span class="when-open">{{ copy.collapse }}</span><span class="gallery-chevron" aria-hidden="true"></span></summary>
+      <ul class="gallery-previews">
+        {% for project in copy.projects offset:3 %}
+          {% assign preview_number = forloop.index | plus: 3 %}
+          {% include gallery-preview.html project=project number=preview_number contact=copy.contact %}
+        {% endfor %}
+      </ul>
+    </details>
+    {% endif %}
     <div class="gallery-access">
       <a class="gallery-contact button" href="https://www.linkedin.com/in/wiktorfurmanczyk/" target="_blank" rel="noopener noreferrer">{{ copy.contact }} <span aria-hidden="true">↗</span></a>
-      <details class="gallery-code" hidden>
-        <summary>{{ copy.have_code }}</summary>
-        <form method="post">
-          <label for="gallery-code">{{ copy.code }}</label>
-          <div class="gallery-input-row"><input id="gallery-code" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" required aria-describedby="gallery-message"><button type="submit" class="button button-secondary">{{ copy.unlock }}</button></div>
+      <div class="gallery-code" hidden>
+        <button type="button" class="gallery-code-toggle" aria-expanded="false" aria-controls="gallery-code-form"><span class="gallery-chevron" aria-hidden="true"></span><span class="toggle-label">{{ copy.have_code }}</span></button>
+        <form method="post" id="gallery-code-form" hidden>
+          <label class="sr-only" for="gallery-code">{{ copy.code }}</label>
+          <div class="gallery-input-row"><input id="gallery-code" type="password" placeholder="{{ copy.placeholder }}" autocomplete="off" autocapitalize="off" spellcheck="false" required aria-describedby="gallery-message"><button type="submit" class="button button-secondary">{{ copy.unlock }}</button></div>
         </form>
-      </details>
+      </div>
     </div>
   </div>
   <div data-opened hidden>
@@ -33,4 +39,4 @@
   </div>
   <p id="gallery-message" class="gallery-message" role="status" aria-live="polite"></p>
 </section>
-<script src="{{ '/assets/js/gallery.js' | relative_url }}?v=3" defer></script>
+<script src="{{ '/assets/js/gallery.js' | relative_url }}?v=4" defer></script>
