@@ -11,13 +11,9 @@ image_alt: VeltoWeb：解决技术问题并改进工作流程
 
 <section class="hero section-shell" aria-labelledby="hero-title">
   <div class="hero-copy">
-    <h1 id="hero-title">Wiktor <span class="text-gradient">Furmańczyk</span></h1>
-    <p class="hero-lead">我诊断网店和系统集成中的问题。</p>
-    <p class="hero-description">自 2019 年起，我一直从事电商系统相关工作，分析数据流并协助解决同步问题。我也借助 AI 开发自己的工具。</p>
-    <div class="button-row hero-actions">
-      <a class="button button-primary" href="#projects">我的项目 <span aria-hidden="true">→</span></a>
-      <a class="hero-experience" href="#experience">工作经历</a>
-    </div>
+    <p class="section-kicker hero-name">Wiktor Furmańczyk</p>
+    <h1 id="hero-title">我诊断网店和<span class="text-gradient">系统集成中的问题。</span></h1>
+    <p class="hero-description">自 2019 年起，我一直从事电商系统相关工作，并借助 AI 为日常工作开发工具。</p>
   </div>
 
   <figure class="hero-art">
@@ -56,11 +52,11 @@ image_alt: VeltoWeb：解决技术问题并改进工作流程
   <div class="section-heading"><div>
     <p class="section-kicker">职业经历</p>
     <h2 id="experience-title">精选<span class="text-gradient">职业经历</span></h2>
-    <p>我与客户和技术团队合作，处理网店、系统集成及数据问题。每段经历都让我能够更深入地分析问题并推动解决。</p>
+    <p>电商领域的实施、系统集成与技术支持。</p>
   </div></div>
   <div class="experience-layout">
     <div class="experience-timeline">
-    <ol class="experience-list">
+    <ol class="experience-list vertical-track" id="experience-track" aria-labelledby="experience-title">
       <li class="experience-card">
         <span class="experience-period">2026 年 6 月至今</span>
         <span class="experience-mark" aria-hidden="true"><img src="{{ '/assets/images/experience-logos/dealavo.webp' | relative_url }}" alt="" width="32" height="32" loading="lazy"></span>
@@ -104,6 +100,7 @@ image_alt: VeltoWeb：解决技术问题并改进工作流程
         <p class="experience-summary">设计辅助日常工作的应用、扩展程序与工作流程，并借助 AI 工具创建和改进它们。</p>
       </li>
     </ol>
+    {% include track-controls.html language="zh" track="experience-track" %}
     </div>
     <aside class="experience-contact" aria-label="通过 LinkedIn 联系我">
       <span class="experience-contact-icon" aria-hidden="true">in</span>
@@ -129,9 +126,9 @@ image_alt: VeltoWeb：解决技术问题并改进工作流程
   <div class="blog-details">
     <p>我会分享项目进展、想法、实验和经验，展示目前正在做的工作，以及各项解决方案如何逐步成形。</p>
     <div class="blog-topics" aria-label="博客主题">
-      <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 20V10m7 10V4m7 16v-7"/></svg>成长</span>
-      <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4M8.5 14.5a7 7 0 1 1 7 0c-.9.6-1.5 1.4-1.5 2.5h-4c0-1.1-.6-1.9-1.5-2.5Z"/></svg>项目</span>
-      <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm0-5v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>幕后故事</span>
+      <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 16l5-5 4 3 8-9m-6 0h6v6"/></svg>成长</span>
+      <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9H3z M9 11l-2 2 2 2m6-4 2 2-2 2"/></svg>项目</span>
+      <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h18v11H3z M3 9V5l17-3 1 4z M7 4l3 3m4-4 3 3 M10 12l5 2-5 3z"/></svg>幕后故事</span>
     </div>
   </div>
   <a class="button button-primary blog-cta" href="https://www.facebook.com/VeltoWeb" target="_blank" rel="noopener noreferrer">在 Facebook 访问 VeltoWeb <span aria-hidden="true">↗</span></a>

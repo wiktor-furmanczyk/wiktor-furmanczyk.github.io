@@ -1,0 +1,17 @@
+<dialog id="access-request" class="sms-dialog" aria-labelledby="request-title" data-ending="{{ copy.sms_ending | escape }}" data-copied="{{ copy.sms_copied | escape }}">
+  <form class="sms-form" method="dialog">
+    <div class="sms-top">
+      <svg class="sms-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6h22v16H13l-6 5v-5H5z"/><path d="M12 12h9m-9 5h6"/></svg>
+      <button class="sms-close" type="button" aria-label="{{ copy.close }}">×</button>
+    </div>
+    <h2 id="request-title" tabindex="-1">{{ copy.contact }}</h2>
+    <label for="sms-intro">{{ copy.request_intro }}</label>
+    <textarea id="sms-intro" rows="3" placeholder="{{ copy.sms_hint }}" maxlength="500" required></textarea>
+    <div class="sms-preview">
+      <div class="sms-preview-head"><span id="sms-label">{{ copy.sms_preview }}</span><button type="button" class="sms-copy">{{ copy.sms_copy }}</button></div>
+      <p class="sms-body" aria-labelledby="sms-label">{{ copy.sms_ending }}</p>
+    </div>
+    <button class="button sms-launch" type="submit">{{ copy.sms_open }} <span aria-hidden="true">↗</span></button>
+    <span class="sr-only sms-status" role="status"></span>
+  </form>
+</dialog>

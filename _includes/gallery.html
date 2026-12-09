@@ -6,25 +6,28 @@
   </header>
   <div data-locked>
     <p class="gallery-intro">{{ copy.intro }}</p>
-    <ul class="gallery-previews">
-      {% for project in copy.projects limit:3 %}
-        {% include gallery-preview.html project=project number=forloop.index contact=copy.contact %}
-      {% endfor %}
-    </ul>
-    {% if copy.projects.size > 3 %}
-    <div id="gallery-extra" class="gallery-reveal">
-      <div class="gallery-reveal-clip">
-        <ul class="gallery-previews">
-          {% for project in copy.projects offset:3 %}
-            {% assign preview_number = forloop.index | plus: 3 %}
-            {% include gallery-preview.html project=project number=preview_number contact=copy.contact %}
-          {% endfor %}
-        </ul>
+    <div class="gallery-track vertical-track" id="project-track" role="region" aria-labelledby="gallery-title">
+      <ul class="gallery-previews">
+        {% for project in copy.projects limit:3 %}
+          {% include gallery-preview.html project=project number=forloop.index %}
+        {% endfor %}
+      </ul>
+      {% if copy.projects.size > 3 %}
+      <div id="gallery-extra" class="gallery-reveal">
+        <div class="gallery-reveal-clip">
+          <ul class="gallery-previews">
+            {% for project in copy.projects offset:3 %}
+              {% assign preview_number = forloop.index | plus: 3 %}
+              {% include gallery-preview.html project=project number=preview_number %}
+            {% endfor %}
+          </ul>
+        </div>
       </div>
+      {% endif %}
     </div>
-    {% endif %}
+    {% include track-controls.html language=include.language track="project-track" %}
     <div class="gallery-access">
-      <a class="gallery-contact button" href="https://www.linkedin.com/in/wiktorfurmanczyk/" target="_blank" rel="noopener noreferrer">{{ copy.contact }} <span aria-hidden="true">↗</span></a>
+      <a class="gallery-contact button" href="sms:+48690531704" data-request-code aria-haspopup="dialog">{{ copy.contact }} <span aria-hidden="true">↗</span></a>
       <div class="gallery-code" hidden>
         <button type="button" class="gallery-code-toggle" aria-expanded="false" aria-controls="gallery-code-form"><span class="gallery-chevron" aria-hidden="true"></span><span class="toggle-label">{{ copy.have_code }}</span></button>
         <form method="post" id="gallery-code-form" hidden>
@@ -37,10 +40,12 @@
       {% endif %}
     </div>
   </div>
+  {% include access-request.html %}
   <div data-opened hidden>
     <div class="gallery-toolbar"><h3 tabindex="-1">{{ copy.album }}</h3><button type="button" class="button button-secondary" data-lock>{{ copy.lock }}</button></div>
     <div data-projects></div>
   </div>
   <p id="gallery-message" class="gallery-message" role="status" aria-live="polite"></p>
 </section>
-<script src="{{ '/assets/js/gallery.js' | relative_url }}?v=6" defer></script>
+<script src="{{ '/assets/js/gallery.js' | relative_url }}?v=7" defer></script>
+<script src="{{ '/assets/js/access-request.js' | relative_url }}?v=1" defer></script>

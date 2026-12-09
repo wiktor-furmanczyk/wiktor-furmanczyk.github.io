@@ -10,13 +10,9 @@ image_alt: VeltoWeb - rozwiązuję problemy techniczne i usprawniam procesy
 
 <section class="hero section-shell" aria-labelledby="hero-title">
   <div class="hero-copy">
-    <h1 id="hero-title">Wiktor <span class="text-gradient">Furmańczyk</span></h1>
-    <p class="hero-lead">Diagnozuję problemy w sklepach i integracjach.</p>
-    <p class="hero-description">Od 2019 roku pracuję z systemami e-commerce. Analizuję przepływ danych i pomagam rozwiązywać problemy z synchronizacją. Z pomocą AI buduję też własne narzędzia.</p>
-    <div class="button-row hero-actions">
-      <a class="button button-primary" href="#projekty">Moje projekty <span aria-hidden="true">→</span></a>
-      <a class="hero-experience" href="#doswiadczenie">Doświadczenie</a>
-    </div>
+    <p class="section-kicker hero-name">Wiktor Furmańczyk</p>
+    <h1 id="hero-title">Diagnozuję problemy w sklepach i <span class="text-gradient">integracjach.</span></h1>
+    <p class="hero-description">Od 2019 roku pracuję z systemami e-commerce. Z pomocą AI tworzę narzędzia do codziennej pracy.</p>
   </div>
 
   <figure class="hero-art">
@@ -56,12 +52,12 @@ image_alt: VeltoWeb - rozwiązuję problemy techniczne i usprawniam procesy
     <div>
       <p class="section-kicker">Doświadczenie zawodowe</p>
       <h2 id="experience-title">Wybrane <span class="text-gradient">doświadczenia zawodowe</span></h2>
-      <p>Pracowałem z klientami i zespołami technicznymi nad problemami sklepów, integracji i danych. Każda rola poszerzała zakres spraw, które potrafię samodzielnie rozpoznać i doprowadzić do rozwiązania.</p>
+      <p>Wdrożenia, integracje i wsparcie techniczne w e-commerce.</p>
     </div>
   </div>
   <div class="experience-layout">
     <div class="experience-timeline">
-    <ol class="experience-list">
+    <ol class="experience-list vertical-track" id="experience-track" aria-labelledby="experience-title">
       <li class="experience-card">
         <span class="experience-period">cze 2026 – obecnie</span>
         <span class="experience-mark" aria-hidden="true"><img src="{{ '/assets/images/experience-logos/dealavo.webp' | relative_url }}" alt="" width="32" height="32" loading="lazy"></span>
@@ -105,6 +101,7 @@ image_alt: VeltoWeb - rozwiązuję problemy techniczne i usprawniam procesy
         <p class="experience-summary">Projektuję aplikacje, rozszerzenia i workflow wspierające codzienną pracę. Przy ich tworzeniu i rozwijaniu korzystam z narzędzi AI.</p>
       </li>
     </ol>
+    {% include track-controls.html language="pl" track="experience-track" %}
     </div>
     <aside class="experience-contact" aria-label="Skontaktuj się na LinkedIn">
       <span class="experience-contact-icon" aria-hidden="true">in</span>
@@ -130,9 +127,9 @@ image_alt: VeltoWeb - rozwiązuję problemy techniczne i usprawniam procesy
   <div class="blog-details">
     <p>Na VeltoWeb dzielę się postępami prac, pomysłami, eksperymentami i krótkimi wnioskami z rozwijania własnych projektów. Pokazuję, nad czym aktualnie pracuję i jak moje rozwiązania powstają krok po kroku.</p>
     <div class="blog-topics" aria-label="Tematy bloga">
-      <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 20V10m7 10V4m7 16v-7"/></svg>Rozwój</span>
-      <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4M8.5 14.5a7 7 0 1 1 7 0c-.9.6-1.5 1.4-1.5 2.5h-4c0-1.1-.6-1.9-1.5-2.5Z"/></svg>Projekty</span>
-      <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm0-5v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>Kulisy pracy</span>
+      <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 16l5-5 4 3 8-9m-6 0h6v6"/></svg>Rozwój</span>
+      <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9H3z M9 11l-2 2 2 2m6-4 2 2-2 2"/></svg>Projekty</span>
+      <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h18v11H3z M3 9V5l17-3 1 4z M7 4l3 3m4-4 3 3 M10 12l5 2-5 3z"/></svg>Kulisy pracy</span>
     </div>
   </div>
   <a class="button button-primary blog-cta" href="https://www.facebook.com/VeltoWeb" target="_blank" rel="noopener noreferrer">Odwiedź VeltoWeb na Facebooku <span aria-hidden="true">↗</span></a>

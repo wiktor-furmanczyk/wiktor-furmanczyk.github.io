@@ -1,0 +1,6 @@
+{% assign track_copy = site.data.gallery[include.language] %}
+<div class="track-controls" data-track-controls="{{ include.track }}" hidden>
+  <span class="track-position" aria-live="off"></span>
+  <button type="button" data-step="-1" aria-controls="{{ include.track }}" aria-label="{{ track_copy.previous_card }}">↑</button>
+  <button type="button" data-step="1" aria-controls="{{ include.track }}" aria-label="{{ track_copy.next_card }}">↓</button>
+</div>

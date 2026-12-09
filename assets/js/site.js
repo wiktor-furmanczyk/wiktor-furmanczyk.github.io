@@ -201,3 +201,52 @@ if (projectGrid && projectDots.length) {
   window.addEventListener('resize', updateProjectDots);
   updateProjectDots();
 }
+
+document.querySelectorAll('[data-track-controls]').forEach(controls => {
+  const track = document.getElementById(controls.dataset.trackControls);
+  const cards = [...track.querySelectorAll('li')];
+  if (cards.length < 2) return;
+  const [previous, next] = controls.querySelectorAll('button');
+  const position = controls.querySelector('.track-position');
+  const mobile = matchMedia('(max-width: 760px)');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+  let active = 0;
+  function offset(card) {
+    return card.getBoundingClientRect().top - track.getBoundingClientRect().top + track.scrollTop;
+  }
+  function update() {
+    if (!mobile.matches || !track.clientHeight) return;
+    active = cards.reduce((nearest, card, index) =>
+      Math.abs(offset(card) - track.scrollTop) < Math.abs(offset(cards[nearest]) - track.scrollTop) ? index : nearest, 0);
+    position.textContent = (active + 1) + ' / ' + cards.length;
+    previous.disabled = active === 0;
+    next.disabled = active === cards.length - 1;
+  }
+  function fit() {
+    controls.hidden = !mobile.matches;
+    if (mobile.matches) {
+      track.tabIndex = 0;
+      if (track.classList.contains('gallery-track')) {
+        const height = [...track.querySelectorAll('ul')].reduce((sum, list) => sum + list.offsetHeight, 0);
+        track.style.setProperty('--expanded-size', height + 'px');
+      }
+      track.style.setProperty('--track-tail', Math.max(0, track.clientHeight - cards[cards.length - 1].offsetHeight) + 'px');
+      update();
+    } else {
+      track.removeAttribute('tabindex');
+      track.style.removeProperty('--track-tail');
+    }
+  }
+  controls.addEventListener('click', event => {
+    const button = event.target.closest('[data-step]');
+    if (!button) return;
+    const target = cards[active + Number(button.dataset.step)];
+    if (target) track.scrollTo({top: offset(target), behavior: reduced.matches ? 'instant' : 'smooth'});
+  });
+  track.addEventListener('scroll', update, {passive:true});
+  mobile.addEventListener('change', fit);
+  const observer = new ResizeObserver(fit);
+  observer.observe(track);
+  observer.observe(cards[cards.length - 1]);
+  fit();
+});

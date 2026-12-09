@@ -11,13 +11,9 @@ image_alt: VeltoWeb - solving technical problems and improving processes
 
 <section class="hero section-shell" aria-labelledby="hero-title">
   <div class="hero-copy">
-    <h1 id="hero-title">Wiktor <span class="text-gradient">Furmańczyk</span></h1>
-    <p class="hero-lead">I diagnose problems in online stores and integrations.</p>
-    <p class="hero-description">I have worked with e-commerce systems since 2019. I trace data flows and help resolve synchronization issues. I also build my own tools with AI assistance.</p>
-    <div class="button-row hero-actions">
-      <a class="button button-primary" href="#projects">My projects <span aria-hidden="true">→</span></a>
-      <a class="hero-experience" href="#experience">Experience</a>
-    </div>
+    <p class="section-kicker hero-name">Wiktor Furmańczyk</p>
+    <h1 id="hero-title">I diagnose issues with online stores and <span class="text-gradient">integrations.</span></h1>
+    <p class="hero-description">I’ve worked with e-commerce systems since 2019. I use AI to build tools for everyday work.</p>
   </div>
 
   <figure class="hero-art">
@@ -56,11 +52,11 @@ image_alt: VeltoWeb - solving technical problems and improving processes
   <div class="section-heading"><div>
     <p class="section-kicker">Professional experience</p>
     <h2 id="experience-title">Selected <span class="text-gradient">professional experience</span></h2>
-    <p>I have worked with clients and technical teams on issues involving online stores, integrations, and data. Each role expanded the range of problems I can investigate and help resolve.</p>
+    <p>Implementation, integrations and technical support in e-commerce.</p>
   </div></div>
   <div class="experience-layout">
     <div class="experience-timeline">
-    <ol class="experience-list">
+    <ol class="experience-list vertical-track" id="experience-track" aria-labelledby="experience-title">
       <li class="experience-card">
         <span class="experience-period">Jun 2026 – present</span>
         <span class="experience-mark" aria-hidden="true"><img src="{{ '/assets/images/experience-logos/dealavo.webp' | relative_url }}" alt="" width="32" height="32" loading="lazy"></span>
@@ -104,6 +100,7 @@ image_alt: VeltoWeb - solving technical problems and improving processes
         <p class="experience-summary">I design apps, extensions, and workflows for everyday work, using AI tools to create and develop them.</p>
       </li>
     </ol>
+    {% include track-controls.html language="en" track="experience-track" %}
     </div>
     <aside class="experience-contact" aria-label="Connect on LinkedIn">
       <span class="experience-contact-icon" aria-hidden="true">in</span>
@@ -129,9 +126,9 @@ image_alt: VeltoWeb - solving technical problems and improving processes
   <div class="blog-details">
     <p>I share progress, ideas, experiments, and lessons from building my own projects. Follow what I am working on and see how each solution takes shape.</p>
     <div class="blog-topics" aria-label="Blog topics">
-      <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 20V10m7 10V4m7 16v-7"/></svg>Growth</span>
-      <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M9 18h6m-5 3h4M8.5 14.5a7 7 0 1 1 7 0c-.9.6-1.5 1.4-1.5 2.5h-4c0-1.1-.6-1.9-1.5-2.5Z"/></svg>Projects</span>
-      <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm0-5v2m0 14v2M3 12h2m14 0h2M5.6 5.6 7 7m10 10 1.4 1.4M18.4 5.6 17 7M7 17l-1.4 1.4"/></svg>Behind the scenes</span>
+      <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 16l5-5 4 3 8-9m-6 0h6v6"/></svg>Growth</span>
+      <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h5l2 2h7a2 2 0 0 1 2 2v9H3z M9 11l-2 2 2 2m6-4 2 2-2 2"/></svg>Projects</span>
+      <span><svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 9h18v11H3z M3 9V5l17-3 1 4z M7 4l3 3m4-4 3 3 M10 12l5 2-5 3z"/></svg>Behind the scenes</span>
     </div>
   </div>
   <a class="button button-primary blog-cta" href="https://www.facebook.com/VeltoWeb" target="_blank" rel="noopener noreferrer">Visit VeltoWeb on Facebook <span aria-hidden="true">↗</span></a>

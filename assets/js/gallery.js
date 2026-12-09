@@ -188,11 +188,16 @@
   const moreToggle = gallery.querySelector('.gallery-more');
   if (moreToggle) {
     const extra = gallery.querySelector('#gallery-extra');
-    extra.inert = true;
+    const mobile = matchMedia('(max-width: 760px)');
+    function syncDisclosure() {
+      extra.inert = !mobile.matches && moreToggle.getAttribute('aria-expanded') !== 'true';
+    }
+    syncDisclosure();
+    mobile.addEventListener('change', syncDisclosure);
     moreToggle.hidden = false;
     moreToggle.addEventListener('click', () => {
-      extra.inert = !extra.inert;
-      moreToggle.setAttribute('aria-expanded', String(!extra.inert));
+      moreToggle.setAttribute('aria-expanded', String(moreToggle.getAttribute('aria-expanded') !== 'true'));
+      syncDisclosure();
     });
   }
 

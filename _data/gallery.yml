@@ -2,8 +2,18 @@ pl:
   label: Portfolio VeltoWeb
   title: Projekty na
   accent: zaproszenie
-  intro: "Wybrane narzędzia pokazuję podczas indywidualnych prezentacji. Jeśli chcesz zajrzeć do środka, napisz do mnie na LinkedIn."
-  contact: Napisz na LinkedIn, aby uzyskać kod dostępu
+  intro: Zobacz, do czego służą moje aplikacje. Ich pełne prezentacje otworzysz kodem.
+  contact: Poproś o kod
+  request_intro: Przedstaw się i napisz krótko, po co Ci kod.
+  sms_hint: Hej, mam na imię…
+  sms_preview: Treść SMS-a
+  sms_ending: Poproszę o kod dostępu do portfolio.
+  sms_open: Otwórz SMS
+  sms_copy: Kopiuj treść
+  sms_copied: Skopiowano treść SMS-a.
+  close: Zamknij
+  previous_card: Poprzednia karta
+  next_card: Następna karta
   album: Galeria projektu
   locked: Galeria jest dostępna po wpisaniu kodu.
   nav_contact: Kontakt
@@ -22,9 +32,9 @@ pl:
   expand: Pokaż wszystkie projekty
   collapse: Zwiń galerię
   placeholder: Kod dostępu
-  have_code: Mam kod dostępu
+  have_code: Mam kod
   code: Kod dostępu od Wiktora
-  unlock: Otwórz projekty
+  unlock: Otwórz
   lock: Zablokuj ponownie
   loading: Otwieram prezentacje…
   invalid: "Ten kod nie otworzył prezentacji. Skopiuj cały kod wraz ze znakami specjalnymi."
@@ -36,8 +46,18 @@ en:
   label: VeltoWeb portfolio
   title: Projects by
   accent: invitation
-  intro: "I share selected tools in private presentations. Message me on LinkedIn if you would like a closer look."
-  contact: Message me on LinkedIn to get an access code
+  intro: Explore what my apps do. Use an access code to open their full presentations.
+  contact: Request a code
+  request_intro: Introduce yourself and briefly say why you would like a code.
+  sms_hint: Hi, my name is…
+  sms_preview: Text message
+  sms_ending: I would like an access code for the portfolio.
+  sms_open: Open messages
+  sms_copy: Copy message
+  sms_copied: Message copied.
+  close: Close
+  previous_card: Previous card
+  next_card: Next card
   album: Project gallery
   locked: Enter an access code to see the gallery.
   nav_contact: Contact
@@ -56,9 +76,9 @@ en:
   expand: Show all projects
   collapse: Collapse gallery
   placeholder: Access code
-  have_code: I have an access code
+  have_code: I have a code
   code: Access code from Wiktor
-  unlock: Open projects
+  unlock: Open
   lock: Lock again
   loading: Opening presentations…
   invalid: "This code did not open the presentations. Copy the entire code, including special characters."
@@ -70,8 +90,18 @@ zh:
   label: VeltoWeb 作品集
   title: 受邀查看
   accent: 项目展示
-  intro: 我会向受邀者展示自己开发的工具。如想进一步了解，欢迎通过 LinkedIn 联系我。
-  contact: 通过 LinkedIn 联系我，获取访问码
+  intro: 了解这些应用的用途。输入访问码即可查看完整的项目展示。
+  contact: 申请访问码
+  request_intro: 请简单介绍自己，并说明申请访问码的原因。
+  sms_hint: 你好，我叫……
+  sms_preview: 短信内容
+  sms_ending: 我想申请作品集的访问码。
+  sms_open: 打开短信
+  sms_copy: 复制内容
+  sms_copied: 已复制短信内容。
+  close: 关闭
+  previous_card: 上一张
+  next_card: 下一张
   album: 项目图库
   locked: 输入访问码即可查看图库。
   nav_contact: 联系我
@@ -92,7 +122,7 @@ zh:
   placeholder: 访问码
   have_code: 我有访问码
   code: Wiktor 提供的访问码
-  unlock: 查看项目
+  unlock: 打开
   lock: 重新锁定
   loading: 正在打开项目展示…
   invalid: 此访问码无效。请复制完整的访问码，包括特殊字符。
