@@ -11,7 +11,7 @@ image_alt: VeltoWeb - rozwiązuję problemy techniczne i usprawniam procesy
 <section class="hero section-shell" aria-labelledby="hero-title">
   <div class="hero-copy">
     <p class="section-kicker hero-name">Wiktor Furmańczyk</p>
-    <h1 id="hero-title">Diagnozuję problemy w sklepach i <span class="text-gradient">integracjach.</span></h1>
+    <h1 id="hero-title">Diagnozuję problemy w&nbsp;sklepach i&nbsp;<span class="text-gradient">integracjach.</span></h1>
     <p class="hero-description">Od 2019 roku pracuję z systemami e-commerce. Z pomocą AI tworzę narzędzia do codziennej pracy.</p>
   </div>
 
@@ -23,12 +23,12 @@ image_alt: VeltoWeb - rozwiązuję problemy techniczne i usprawniam procesy
 {% include gallery.html language="pl" section_id="projekty" %}
 
 <section class="expertise-strip section-shell" aria-label="Obszary działania">
-  <div><img src="{{ '/assets/images/expertise-mobile.webp' | relative_url }}" alt="" aria-hidden="true" width="256" height="256">Aplikacje mobilne</div>
-  <div><img src="{{ '/assets/images/expertise-desktop.webp' | relative_url }}" alt="" aria-hidden="true" width="256" height="256">Aplikacje desktopowe</div>
-  <div><img src="{{ '/assets/images/expertise-extension.webp' | relative_url }}" alt="" aria-hidden="true" width="256" height="256">Rozszerzenia Chrome</div>
-  <div><img src="{{ '/assets/images/expertise-web.webp' | relative_url }}" alt="" aria-hidden="true" width="256" height="256">Narzędzia webowe</div>
-  <div><img src="{{ '/assets/images/expertise-automation.webp' | relative_url }}" alt="" aria-hidden="true" width="256" height="256">Automatyzacje</div>
-  <div><img src="{{ '/assets/images/expertise-ai.webp' | relative_url }}" alt="" aria-hidden="true" width="256" height="256">AI i integracje</div>
+  <div>{% include portfolio-icon.html name='mobile' %}Aplikacje mobilne</div>
+  <div>{% include portfolio-icon.html name='desktop' %}Aplikacje desktopowe</div>
+  <div>{% include portfolio-icon.html name='extension' %}Rozszerzenia Chrome</div>
+  <div>{% include portfolio-icon.html name='web' %}Narzędzia webowe</div>
+  <div>{% include portfolio-icon.html name='automation' %}Automatyzacje</div>
+  <div>{% include portfolio-icon.html name='ai' %}AI i integracje</div>
 </section>
 
 <section class="about-section section-shell" aria-labelledby="about-title">
@@ -40,10 +40,10 @@ image_alt: VeltoWeb - rozwiązuję problemy techniczne i usprawniam procesy
     <p>Od 2019 roku pracuję przy systemach e-commerce, integracjach i danych. Analizuję problemy, wdrażam rozwiązania i usprawniam procesy. Doświadczenie z obsługi klientów wykorzystuję także przy tworzeniu własnych narzędzi z pomocą AI.</p>
   </div>
   <div class="about-strengths" aria-label="Moje obszary doświadczenia">
-    <div class="about-strength"><img src="{{ '/assets/images/work-analysis.svg' | relative_url }}" alt="" aria-hidden="true" width="64" height="64" loading="lazy" decoding="async"><h3>Analiza i diagnostyka</h3><p>Identyfikacja problemów, logi, dane i integracje.</p></div>
-    <div class="about-strength"><img src="{{ '/assets/images/work-implementation.svg' | relative_url }}" alt="" aria-hidden="true" width="64" height="64" loading="lazy" decoding="async"><h3>Wdrożenia i konfiguracje</h3><p>Sklepy, integracje, płatności, feedy produktowe.</p></div>
-    <div class="about-strength"><img src="{{ '/assets/images/work-automation.svg' | relative_url }}" alt="" aria-hidden="true" width="64" height="64" loading="lazy" decoding="async"><h3>Automatyzacja procesów</h3><p>Usprawnienia pracy, redukcja błędów i tworzenie narzędzi.</p></div>
-    <div class="about-strength"><img src="{{ '/assets/images/work-ai.svg' | relative_url }}" alt="" aria-hidden="true" width="64" height="64" loading="lazy" decoding="async"><h3>Wykorzystanie AI</h3><p>Tworzenie własnych narzędzi i rozwiązań z pomocą AI.</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='analysis' %}<h3>Analiza i diagnostyka</h3><p>Identyfikacja problemów, logi, dane i integracje.</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='layers' %}<h3>Wdrożenia i konfiguracje</h3><p>Sklepy, integracje, płatności, feedy produktowe.</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='automation' %}<h3>Automatyzacja procesów</h3><p>Usprawnienia pracy, redukcja błędów i tworzenie narzędzi.</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='ai' %}<h3>Wykorzystanie AI</h3><p>Tworzenie własnych narzędzi i rozwiązań z pomocą AI.</p></div>
   </div>
 </section>
 
@@ -126,9 +126,9 @@ image_alt: VeltoWeb - rozwiązuję problemy techniczne i usprawniam procesy
   <div class="blog-details">
     <p>Na VeltoWeb dzielę się postępami prac, pomysłami, eksperymentami i krótkimi wnioskami z rozwijania własnych projektów. Pokazuję, nad czym aktualnie pracuję i jak moje rozwiązania powstają krok po kroku.</p>
     <div class="blog-topics" aria-label="Tematy bloga">
-      <span><img src="{{ '/assets/images/blog-growth.svg' | relative_url }}" width="64" height="64" alt="" loading="lazy" decoding="async">Rozwój</span>
-      <span><img src="{{ '/assets/images/work-implementation.svg' | relative_url }}" width="64" height="64" alt="" loading="lazy" decoding="async">Projekty</span>
-      <span><img src="{{ '/assets/images/blog-process.svg' | relative_url }}" width="64" height="64" alt="" loading="lazy" decoding="async">Kulisy pracy</span>
+      <span>{% include portfolio-icon.html name='growth' %}Rozwój</span>
+      <span>{% include portfolio-icon.html name='layers' %}Projekty</span>
+      <span>{% include portfolio-icon.html name='process' %}Kulisy pracy</span>
     </div>
   </div>
   <a class="button button-primary blog-cta" href="https://www.facebook.com/VeltoWeb" target="_blank" rel="noopener noreferrer">Odwiedź VeltoWeb na Facebooku <span aria-hidden="true">↗</span></a>

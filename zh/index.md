@@ -24,12 +24,12 @@ image_alt: VeltoWeb：解决技术问题并改进工作流程
 {% include gallery.html language="zh" section_id="projects" %}
 
 <section class="expertise-strip section-shell" aria-label="我的工作领域">
-  <div><img src="{{ '/assets/images/expertise-mobile.webp' | relative_url }}" alt="" aria-hidden="true" width="256" height="256">移动应用</div>
-  <div><img src="{{ '/assets/images/expertise-desktop.webp' | relative_url }}" alt="" aria-hidden="true" width="256" height="256">桌面应用</div>
-  <div><img src="{{ '/assets/images/expertise-extension.webp' | relative_url }}" alt="" aria-hidden="true" width="256" height="256">Chrome 扩展程序</div>
-  <div><img src="{{ '/assets/images/expertise-web.webp' | relative_url }}" alt="" aria-hidden="true" width="256" height="256">网页工具</div>
-  <div><img src="{{ '/assets/images/expertise-automation.webp' | relative_url }}" alt="" aria-hidden="true" width="256" height="256">自动化</div>
-  <div><img src="{{ '/assets/images/expertise-ai.webp' | relative_url }}" alt="" aria-hidden="true" width="256" height="256">AI 集成</div>
+  <div>{% include portfolio-icon.html name='mobile' %}移动应用</div>
+  <div>{% include portfolio-icon.html name='desktop' %}桌面应用</div>
+  <div>{% include portfolio-icon.html name='extension' %}Chrome 扩展程序</div>
+  <div>{% include portfolio-icon.html name='web' %}网页工具</div>
+  <div>{% include portfolio-icon.html name='automation' %}自动化</div>
+  <div>{% include portfolio-icon.html name='ai' %}AI 集成</div>
 </section>
 
 <section class="about-section section-shell" aria-labelledby="about-title">
@@ -41,10 +41,10 @@ image_alt: VeltoWeb：解决技术问题并改进工作流程
     <p>自 2019 年起，我一直从事电商系统、集成和数据相关工作。我分析问题、实施解决方案并改进流程，也借助 AI 创建自己的实用工具。</p>
   </div>
   <div class="about-strengths" aria-label="我的经验领域">
-    <div class="about-strength"><img src="{{ '/assets/images/work-analysis.svg' | relative_url }}" alt="" aria-hidden="true" width="64" height="64" loading="lazy" decoding="async"><h3>分析与诊断</h3><p>通过日志、数据和系统集成定位问题。</p></div>
-    <div class="about-strength"><img src="{{ '/assets/images/work-implementation.svg' | relative_url }}" alt="" aria-hidden="true" width="64" height="64" loading="lazy" decoding="async"><h3>实施与配置</h3><p>网店、系统集成、支付及商品数据源。</p></div>
-    <div class="about-strength"><img src="{{ '/assets/images/work-automation.svg' | relative_url }}" alt="" aria-hidden="true" width="64" height="64" loading="lazy" decoding="async"><h3>流程自动化</h3><p>改进工作流程、减少错误并创建工具。</p></div>
-    <div class="about-strength"><img src="{{ '/assets/images/work-ai.svg' | relative_url }}" alt="" aria-hidden="true" width="64" height="64" loading="lazy" decoding="async"><h3>AI 实践</h3><p>借助 AI 创建自己的工具和解决方案。</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='analysis' %}<h3>分析与诊断</h3><p>通过日志、数据和系统集成定位问题。</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='layers' %}<h3>实施与配置</h3><p>网店、系统集成、支付及商品数据源。</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='automation' %}<h3>流程自动化</h3><p>改进工作流程、减少错误并创建工具。</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='ai' %}<h3>AI 实践</h3><p>借助 AI 创建自己的工具和解决方案。</p></div>
   </div>
 </section>
 
@@ -125,9 +125,9 @@ image_alt: VeltoWeb：解决技术问题并改进工作流程
   <div class="blog-details">
     <p>我会分享项目进展、想法、实验和经验，展示目前正在做的工作，以及各项解决方案如何逐步成形。</p>
     <div class="blog-topics" aria-label="博客主题">
-      <span><img src="{{ '/assets/images/blog-growth.svg' | relative_url }}" width="64" height="64" alt="" loading="lazy" decoding="async">成长</span>
-      <span><img src="{{ '/assets/images/work-implementation.svg' | relative_url }}" width="64" height="64" alt="" loading="lazy" decoding="async">项目</span>
-      <span><img src="{{ '/assets/images/blog-process.svg' | relative_url }}" width="64" height="64" alt="" loading="lazy" decoding="async">幕后故事</span>
+      <span>{% include portfolio-icon.html name='growth' %}成长</span>
+      <span>{% include portfolio-icon.html name='layers' %}项目</span>
+      <span>{% include portfolio-icon.html name='process' %}幕后故事</span>
     </div>
   </div>
   <a class="button button-primary blog-cta" href="https://www.facebook.com/VeltoWeb" target="_blank" rel="noopener noreferrer">在 Facebook 访问 VeltoWeb <span aria-hidden="true">↗</span></a>

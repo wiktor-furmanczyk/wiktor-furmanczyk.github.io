@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <meta name="theme-color" content="#020817">
+    <meta name="theme-color" content="#111512">
     {% assign page_title = page.title | default: site.title %}
     {% assign page_description = page.description | default: site.description %}
     {% assign social_image = page.image | default: '/assets/images/veltoweb-og.jpg' %}
@@ -80,11 +80,6 @@
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   </head>
   <body class="{{ page.body_class | default: 'standard-page' }}">
-    <div class="site-background" aria-hidden="true">
-      <div class="background-art"></div>
-      <div class="background-glow"></div>
-      <div class="background-vignette"></div>
-    </div>
 
     <a class="skip-link" href="#content">{{ skip_label }}</a>
 

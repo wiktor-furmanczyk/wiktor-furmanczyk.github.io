@@ -3,9 +3,9 @@
   <header class="gallery-heading">
     <p class="section-kicker">{{ copy.label }}</p>
     {% if include.standalone %}<h1 id="gallery-title">{{ copy.title }} <span class="text-gradient">{{ copy.accent }}</span></h1>{% else %}<h2 id="gallery-title">{{ copy.title }} <span class="text-gradient">{{ copy.accent }}</span></h2>{% endif %}
+    <p class="gallery-intro">{{ copy.intro }}</p>
   </header>
   <div data-locked>
-    <p class="gallery-intro">{{ copy.intro }}</p>
     <div class="gallery-track vertical-track" id="project-track" role="region" aria-labelledby="gallery-title">
       <ul class="gallery-previews">
         {% for project in copy.projects limit:3 %}

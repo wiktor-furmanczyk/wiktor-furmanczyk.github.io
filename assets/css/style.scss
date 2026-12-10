@@ -60,11 +60,6 @@ h3 { margin: 0; font-size: 1.06rem; letter-spacing: -0.025em; }
 .back-to-top svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-linecap: round; stroke-linejoin: round; stroke-width: 1.65; }
 .text-gradient { color: var(--cyan); background: linear-gradient(115deg, #dffaff 0%, #35dcff 45%, #1386ff 100%); background-clip: text; -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
 
-.site-background { position: fixed; z-index: -2; inset: 0; overflow: hidden; pointer-events: none; background: #010713; }
-.site-background > div { position: absolute; inset: -5%; }
-.background-art { opacity: .88; background: url("../images/portfolio-background-2.jpg") center center / cover no-repeat; filter: saturate(1.04) contrast(1.03); transform: scale(1.07); }
-.background-glow { inset: 0 !important; background: radial-gradient(ellipse 58% 48% at 50% 38%, rgba(1,8,20,.08), rgba(1,8,20,.5) 74%), linear-gradient(180deg, rgba(1,7,18,.12), rgba(1,7,18,.38) 68%, rgba(1,5,13,.72)); }
-.background-vignette { inset: 0 !important; background: linear-gradient(90deg, rgba(0,4,13,.28), transparent 24%, transparent 76%, rgba(0,4,13,.28)), linear-gradient(180deg, rgba(0,4,13,.08), transparent 24%, rgba(0,4,13,.3)); }
 
 /* Keep the header and its top shade in one animated layer. */
 .site-header { position: fixed; z-index: 100; width: 100%; top: 0; padding: 0; background: rgba(7,19,35,.46); border-bottom: 1px solid rgba(83, 190, 239, .24); box-shadow: 0 8px 22px rgba(0,0,0,.08), inset 0 -1px rgba(122,223,255,.04); -webkit-backdrop-filter: blur(7px) saturate(1.04); backdrop-filter: blur(7px) saturate(1.04); pointer-events: none; transform: translate3d(0, 0, 0); transition: transform .22s ease; will-change: transform; }
@@ -686,7 +681,7 @@ html[lang="zh-CN"] h1, html[lang="zh-CN"] h2, html[lang="zh-CN"] h3 { letter-spa
 }
 
 @media (max-width: 480px) {
-  body { font-size: 16px; }.site-background > div { inset: -4%; }.background-art { opacity: .74; background-position: 50% center; transform: scale(1.08); }
+  body { font-size: 16px; }
   h1, .product-copy h1 { font-size: clamp(2.75rem, 13.8vw, 4rem); }.eyebrow { font-size: .65rem; letter-spacing: .13em; }
   .button-row { display: grid; grid-template-columns: 1fr; }.button { width: 100%; }
   .hero { padding-top: 76px; }.hero-art { min-height: 260px; margin-top: 4px; }.hero-art img { width: 100%; max-width: 100%; transform: none; }
@@ -720,11 +715,6 @@ html[lang="zh-CN"] h1, html[lang="zh-CN"] h2, html[lang="zh-CN"] h3 { letter-spa
 @media (hover: none) { .button:hover { transform: none; } }
 @media (max-width: 760px) {
   html, body { overscroll-behavior-y: none; }
-  .site-background { display: block; width: 100%; height: 100vh; height: 100lvh; inset: auto 0 0; contain: strict; transform: translateZ(0); }
-  .site-background > div { inset: 0; }
-  .background-art { opacity: .58; background-image: url("../images/mobile-background.webp"); background-position: center bottom; background-size: cover; filter: none; transform: none; will-change: auto; }
-  .background-glow { background: linear-gradient(180deg, rgba(1,7,18,.34), rgba(1,7,18,.48) 42%, rgba(1,5,13,.54)); }
-  .background-vignette { background: linear-gradient(90deg, rgba(0,4,13,.3), transparent 24%, transparent 76%, rgba(0,4,13,.3)), linear-gradient(180deg, rgba(0,4,13,.12), rgba(0,4,13,.18) 52%, rgba(0,4,13,.32)); }
   .site-header::after { height: 60px; }
   .hero-art::before { display: none; }
   .blog-section::before, .phones-showcase::before, .writing-hero-visual::before { filter: none; }
@@ -1228,3 +1218,5 @@ body:has(.gallery-more:is(:focus, :hover)) { overflow-anchor: none; }
   .gallery-contact { width: 100%; }
   .gallery-code-toggle, .gallery-more { font-size: .88rem; }
 }
+
+@import 'portfolio';

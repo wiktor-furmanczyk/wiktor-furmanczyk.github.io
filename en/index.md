@@ -24,12 +24,12 @@ image_alt: VeltoWeb - solving technical problems and improving processes
 {% include gallery.html language="en" section_id="projects" %}
 
 <section class="expertise-strip section-shell" aria-label="What I do">
-  <div><img src="{{ '/assets/images/expertise-mobile.webp' | relative_url }}" alt="" aria-hidden="true" width="256" height="256">Mobile apps</div>
-  <div><img src="{{ '/assets/images/expertise-desktop.webp' | relative_url }}" alt="" aria-hidden="true" width="256" height="256">Desktop apps</div>
-  <div><img src="{{ '/assets/images/expertise-extension.webp' | relative_url }}" alt="" aria-hidden="true" width="256" height="256">Chrome extensions</div>
-  <div><img src="{{ '/assets/images/expertise-web.webp' | relative_url }}" alt="" aria-hidden="true" width="256" height="256">Web tools</div>
-  <div><img src="{{ '/assets/images/expertise-automation.webp' | relative_url }}" alt="" aria-hidden="true" width="256" height="256">Automation</div>
-  <div><img src="{{ '/assets/images/expertise-ai.webp' | relative_url }}" alt="" aria-hidden="true" width="256" height="256">AI integrations</div>
+  <div>{% include portfolio-icon.html name='mobile' %}Mobile apps</div>
+  <div>{% include portfolio-icon.html name='desktop' %}Desktop apps</div>
+  <div>{% include portfolio-icon.html name='extension' %}Chrome extensions</div>
+  <div>{% include portfolio-icon.html name='web' %}Web tools</div>
+  <div>{% include portfolio-icon.html name='automation' %}Automation</div>
+  <div>{% include portfolio-icon.html name='ai' %}AI integrations</div>
 </section>
 
 <section class="about-section section-shell" aria-labelledby="about-title">
@@ -41,10 +41,10 @@ image_alt: VeltoWeb - solving technical problems and improving processes
     <p>Since 2019, I have worked with e-commerce systems, integrations, and data. I diagnose issues, implement solutions, and improve processes. My customer support experience also informs the tools I build with AI assistance.</p>
   </div>
   <div class="about-strengths" aria-label="My areas of experience">
-    <div class="about-strength"><img src="{{ '/assets/images/work-analysis.svg' | relative_url }}" alt="" aria-hidden="true" width="64" height="64" loading="lazy" decoding="async"><h3>Analysis and diagnosis</h3><p>Tracing issues through logs, data, and integrations.</p></div>
-    <div class="about-strength"><img src="{{ '/assets/images/work-implementation.svg' | relative_url }}" alt="" aria-hidden="true" width="64" height="64" loading="lazy" decoding="async"><h3>Implementation and setup</h3><p>Stores, integrations, payments, and product feeds.</p></div>
-    <div class="about-strength"><img src="{{ '/assets/images/work-automation.svg' | relative_url }}" alt="" aria-hidden="true" width="64" height="64" loading="lazy" decoding="async"><h3>Process automation</h3><p>Improving workflows, reducing errors, and building tools.</p></div>
-    <div class="about-strength"><img src="{{ '/assets/images/work-ai.svg' | relative_url }}" alt="" aria-hidden="true" width="64" height="64" loading="lazy" decoding="async"><h3>AI in practice</h3><p>Building my own tools and solutions with AI assistance.</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='analysis' %}<h3>Analysis and diagnosis</h3><p>Tracing issues through logs, data, and integrations.</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='layers' %}<h3>Implementation and setup</h3><p>Stores, integrations, payments, and product feeds.</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='automation' %}<h3>Process automation</h3><p>Improving workflows, reducing errors, and building tools.</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='ai' %}<h3>AI in practice</h3><p>Building my own tools and solutions with AI assistance.</p></div>
   </div>
 </section>
 
@@ -125,9 +125,9 @@ image_alt: VeltoWeb - solving technical problems and improving processes
   <div class="blog-details">
     <p>I share progress, ideas, experiments, and lessons from building my own projects. Follow what I am working on and see how each solution takes shape.</p>
     <div class="blog-topics" aria-label="Blog topics">
-      <span><img src="{{ '/assets/images/blog-growth.svg' | relative_url }}" width="64" height="64" alt="" loading="lazy" decoding="async">Growth</span>
-      <span><img src="{{ '/assets/images/work-implementation.svg' | relative_url }}" width="64" height="64" alt="" loading="lazy" decoding="async">Projects</span>
-      <span><img src="{{ '/assets/images/blog-process.svg' | relative_url }}" width="64" height="64" alt="" loading="lazy" decoding="async">Behind the scenes</span>
+      <span>{% include portfolio-icon.html name='growth' %}Growth</span>
+      <span>{% include portfolio-icon.html name='layers' %}Projects</span>
+      <span>{% include portfolio-icon.html name='process' %}Behind the scenes</span>
     </div>
   </div>
   <a class="button button-primary blog-cta" href="https://www.facebook.com/VeltoWeb" target="_blank" rel="noopener noreferrer">Visit VeltoWeb on Facebook <span aria-hidden="true">↗</span></a>
