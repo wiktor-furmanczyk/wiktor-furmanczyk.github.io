@@ -69,8 +69,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, .sms-form textarea
 }
 .home-page .hero + .invited-gallery { margin-top: 0; }
 .gallery-heading { margin: 0 0 18px; }
-.gallery-intro { margin: 10px 0 0; color: var(--muted); }
-.invited-gallery:has([data-locked][hidden]) .gallery-intro { display: none; }
 .gallery-preview, .gallery-preview:nth-child(n), .gallery-preview:not(:has(> img)) {
   --glint: var(--sage); background: linear-gradient(135deg, #26352b, #1a201b);
   border-color: var(--line); border-radius: 14px; box-shadow: none;
@@ -123,11 +121,6 @@ a:focus-visible, button:focus-visible, summary:focus-visible, .sms-form textarea
 .blog-topics > span { color: var(--muted); }
 .blog-topics .portfolio-icon { filter: none; width: 48px; height: 48px; padding: 10px; }
 .site-footer { background: var(--surface-soft); border-top: 1px solid var(--line); }
-@media (min-width: 761px) {
-  .gallery-heading { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, .75fr); align-items: end; gap: 2px 32px; }
-  .gallery-heading .section-kicker { grid-column: 1 / -1; }
-  .gallery-heading .gallery-intro { margin: 0; }
-}
 @media (max-width: 760px) {
   .home-page { --home-section-gap: 32px; }
   .home-page .hero { display: grid; grid-template-columns: 1fr; gap: 16px; margin-top: calc(var(--header-height) + 12px); padding: 0; background: transparent; border: 0; }

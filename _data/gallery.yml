@@ -2,7 +2,6 @@ pl:
   label: Portfolio VeltoWeb
   title: Projekty na
   accent: zaproszenie
-  intro: Zobacz, do czego służą moje aplikacje. Ich pełne prezentacje otworzysz kodem.
   contact: Dostęp do portfolio
   request_intro: Napisz, kim jesteś i co chcesz zobaczyć w portfolio.
   sms_hint: Hej, mam na imię…
@@ -54,7 +53,6 @@ en:
   label: VeltoWeb portfolio
   title: Projects by
   accent: invitation
-  intro: Explore what my apps do. Use an access code to open their full presentations.
   contact: Portfolio access
   request_intro: Introduce yourself and say what you’d like to explore.
   sms_hint: Hi, my name is…
@@ -106,7 +104,6 @@ zh:
   label: VeltoWeb 作品集
   title: 受邀查看
   accent: 项目展示
-  intro: 了解这些应用的用途。输入访问码即可查看完整的项目展示。
   contact: 作品集访问
   request_intro: 请介绍一下自己，以及你想了解哪些项目。
   sms_hint: 你好，我叫……

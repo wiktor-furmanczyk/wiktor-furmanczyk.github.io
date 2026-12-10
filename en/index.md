@@ -38,7 +38,7 @@ image_alt: VeltoWeb - solving technical problems and improving processes
       <p class="section-kicker">How I work</p>
       <h2 id="about-title">Which tasks can <span class="text-gradient">an app take on?</span></h2>
     </div>
-    <p>I start with a task that takes up time. I work out which steps a tool can handle on its own, what it needs to remember and where I want to make the decision myself. That’s how my projects begin.</p>
+    <p>I start with a task that takes up time. I work out which steps a tool can handle on its own, what it needs to remember and where I want to make the decision myself. Here are a few examples from my work.</p>
   </div>
   <div class="about-strengths" aria-label="My areas of experience">
     <div class="about-strength">{% include portfolio-icon.html name='process' %}<h3>Customer conversations and bookings</h3><p>My booking assistant talks with customers and arranges a time for their appointment.</p></div>

@@ -37,7 +37,7 @@ image_alt: VeltoWeb - rozwiązuję problemy techniczne i usprawniam procesy
       <p class="section-kicker">Jak pracuję</p>
       <h2 id="about-title">Co warto oddać <span class="text-gradient">aplikacji?</span></h2>
     </div>
-    <p>Zaczynam od zadania, które zabiera czas. Rozpisuję, co narzędzie może zrobić samodzielnie, jakie informacje powinno zapamiętać i w którym momencie chcę sam podjąć decyzję. Tak powstają moje projekty.</p>
+    <p>Zaczynam od zadania, które zabiera czas. Rozpisuję, co narzędzie może zrobić samodzielnie, jakie informacje powinno zapamiętać i w którym momencie chcę sam podjąć decyzję. Poniżej pokazuję kilka przykładów z mojej pracy.</p>
   </div>
   <div class="about-strengths" aria-label="Moje obszary doświadczenia">
     <div class="about-strength">{% include portfolio-icon.html name='process' %}<h3>Rozmowy i rezerwacje</h3><p>Asystent rezerwacji prowadzi rozmowę z klientem i ustala z nim termin usługi.</p></div>

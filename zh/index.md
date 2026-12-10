@@ -38,7 +38,7 @@ image_alt: VeltoWeb：解决技术问题并改进工作流程
       <p class="section-kicker">我的工作方式</p>
       <h2 id="about-title">哪些步骤适合<span class="text-gradient">交给应用？</span></h2>
     </div>
-    <p>我先找出一件耗时的事，再梳理哪些步骤可以由工具自动完成、哪些信息需要保存，以及哪一步该由我自己决定。我的项目就是这样开始的。</p>
+    <p>我先找出一件耗时的事，再梳理哪些步骤可以由工具自动完成、哪些信息需要保存，以及哪一步该由我自己决定。下面是我工作中的几个例子。</p>
   </div>
   <div class="about-strengths" aria-label="我的经验领域">
     <div class="about-strength">{% include portfolio-icon.html name='process' %}<h3>客户沟通与预约</h3><p>预约助手负责与客户交谈，并与客户约定服务时间。</p></div>
