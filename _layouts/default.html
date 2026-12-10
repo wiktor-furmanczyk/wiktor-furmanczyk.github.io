@@ -4,6 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#111512">
+    <script src="{{ '/assets/js/theme.js' | relative_url }}"></script>
     {% assign page_title = page.title | default: site.title %}
     {% assign page_description = page.description | default: site.description %}
     {% assign social_image = page.image | default: '/assets/images/veltoweb-og.jpg' %}
@@ -12,6 +13,8 @@
       {% assign home_url = '/en/' %}
       {% assign home_aria = 'VeltoWeb home page' %}
       {% assign language_aria = 'Choose language' %}
+      {% assign light_label = 'Switch to light theme' %}
+      {% assign dark_label = 'Switch to dark theme' %}
       {% assign social_image_alt = 'VeltoWeb portfolio of Wiktor Furmańczyk' %}
       {% assign footer_description = 'I solve technical problems, analyze data, and improve processes.' %}
       {% assign linkedin_aria = 'LinkedIn profile of Wiktor Furmańczyk, opens in a new tab' %}
@@ -22,6 +25,8 @@
       {% assign home_url = '/zh/' %}
       {% assign home_aria = 'VeltoWeb 首页' %}
       {% assign language_aria = '选择语言' %}
+      {% assign light_label = '切换到浅色主题' %}
+      {% assign dark_label = '切换到深色主题' %}
       {% assign social_image_alt = 'Wiktor Furmańczyk 的 VeltoWeb 作品集' %}
       {% assign footer_description = '我解决技术问题、分析数据并改进工作流程。' %}
       {% assign linkedin_aria = 'Wiktor Furmańczyk 的 LinkedIn 个人资料，在新标签页中打开' %}
@@ -32,6 +37,8 @@
       {% assign home_url = '/' %}
       {% assign home_aria = 'VeltoWeb, strona główna' %}
       {% assign language_aria = 'Wybierz język' %}
+      {% assign light_label = 'Włącz jasny motyw' %}
+      {% assign dark_label = 'Włącz ciemny motyw' %}
       {% assign social_image_alt = 'Portfolio VeltoWeb Wiktora Furmańczyka' %}
       {% assign footer_description = 'Rozwiązuję problemy techniczne, analizuję dane i usprawniam procesy.' %}
       {% assign linkedin_aria = 'Profil Wiktora Furmańczyka na LinkedIn, otwiera się w nowej karcie' %}
@@ -87,6 +94,10 @@
       <div class="shell header-inner">
         <a class="brand" href="{{ home_url | relative_url }}" aria-label="{{ home_aria }}">Velto<span>Web</span></a>
         <a class="header-contact" href="https://www.linkedin.com/in/wiktorfurmanczyk/" target="_blank" rel="noopener noreferrer">{{ ui.nav_contact }} <span aria-hidden="true">↗</span></a>
+        <button class="theme-toggle" type="button" hidden data-light-label="{{ light_label }}" data-dark-label="{{ dark_label }}">
+          <svg class="theme-sun" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></svg>
+          <svg class="theme-moon" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 14a8.8 8.8 0 0 1-10.6-10.5A9 9 0 1 0 20.5 14Z"/></svg>
+        </button>
         <nav class="language-switcher" aria-label="{{ language_aria }}">
           {% capture language_links %}
           <a class="language-switch{% if current_lang == 'pl-PL' %} is-active{% endif %}" href="{{ polish_url | relative_url }}" lang="pl" hreflang="pl"{% if current_lang == 'pl-PL' %} aria-current="page"{% endif %}>PL</a>
