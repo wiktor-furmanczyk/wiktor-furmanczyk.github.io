@@ -47,13 +47,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible, .sms-form textarea
 .hero-name::before { content: ""; width: 27px; height: 2px; background: var(--sage); }
 .home-page #hero-title { font-size: clamp(2.5rem, 4.4vw, 4rem); line-height: 1.02; letter-spacing: -.055em; text-wrap: balance; }
 .home-page .hero-description { max-width: 46ch; margin-top: 20px; color: var(--muted); }
-.home-page .hero-art {
-  display: grid; width: 100%; margin: 0; aspect-ratio: 3 / 2; border-radius: 14px;
+.home-page .hero-art { display: grid; align-items: center; width: 100%; margin: 0; aspect-ratio: 3 / 2; }
+.home-page .hero-art, .home-page .blog-art {
+  border-radius: 14px; padding: clamp(4px, .7vw, 10px);
   background-color: #151c17;
   background-image: linear-gradient(rgba(157, 189, 161, .065) 1px, transparent 1px), linear-gradient(90deg, rgba(157, 189, 161, .065) 1px, transparent 1px);
   background-size: 32px 32px; box-shadow: inset 0 0 0 1px rgba(205, 223, 204, .12);
 }
-.home-page .hero-art img, .home-page .blog-art img { display: block; width: 100%; height: auto; max-height: none; object-fit: contain; transform: none; mask-image: none; -webkit-mask-image: none; }
+.home-page .hero-art img, .home-page .blog-art img { display: block; width: 100%; height: auto; max-height: none; object-fit: contain; transform: none; mask-image: none; -webkit-mask-image: none; filter: saturate(.78) sepia(.08); }
 .home-page .hero + .invited-gallery { margin-top: 0; }
 .gallery-heading { margin: 0 0 18px; }
 .gallery-intro { margin: 10px 0 0; color: var(--muted); }
@@ -106,7 +107,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible, .sms-form textarea
 .experience-summary { border-color: var(--line); }
 .experience-list::before, .experience-list.vertical-track .experience-card::after { background: #576c5a; }
 .experience-card::before { background: var(--sage); box-shadow: none; }
-.blog-art { border-radius: 14px; filter: none; transform: none; background: var(--surface-soft); }
+.home-page .blog-art { display: grid; align-items: center; filter: none; transform: none; }
 .blog-topics > span { color: var(--muted); }
 .blog-topics .portfolio-icon { filter: none; width: 48px; height: 48px; padding: 10px; }
 .site-footer { background: var(--surface-soft); border-top: 1px solid var(--line); }
