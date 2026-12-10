@@ -1,5 +1,5 @@
 {% assign copy = site.data.gallery[include.language] %}
-<section class="invited-gallery section-shell" id="{{ include.section_id }}" aria-labelledby="gallery-title" data-gallery data-catalog="{{ '/assets/gallery/' | relative_url }}{{ include.language }}.bin?v=5" data-album="{{ copy.album }}" data-loading="{{ copy.loading }}" data-invalid="{{ copy.invalid }}" data-failed="{{ copy.failed }}" data-media="{{ copy.media }}" data-media-loading="{{ copy.media_loading }}" data-unsupported="{{ copy.unsupported }}">
+<section class="invited-gallery section-shell" id="{{ include.section_id }}" aria-labelledby="gallery-title" data-gallery data-catalog="{{ '/assets/gallery/' | relative_url }}{{ include.language }}.bin?v=6" data-album="{{ copy.album }}" data-loading="{{ copy.loading }}" data-invalid="{{ copy.invalid }}" data-failed="{{ copy.failed }}" data-media="{{ copy.media }}" data-media-loading="{{ copy.media_loading }}" data-unsupported="{{ copy.unsupported }}">
   <header class="gallery-heading">
     <p class="section-kicker">{{ copy.label }}</p>
     {% if include.standalone %}<h1 id="gallery-title">{{ copy.title }} <span class="text-gradient">{{ copy.accent }}</span></h1>{% else %}<h2 id="gallery-title">{{ copy.title }} <span class="text-gradient">{{ copy.accent }}</span></h2>{% endif %}

@@ -16,7 +16,7 @@ pl:
   footer_contact: Napisz do mnie na LinkedIn
   projects:
     - title: YouTube Hunter
-      summary: Porządkuje wyszukiwanie filmów na YouTube i zapisuje ocenę sprawdzonych materiałów.
+      summary: Wyszukuje filmy przez API YouTube i ocenia, jak dobrze pasują do wybranego tematu.
     - title: AI Writing Assistant
       summary: Własna klawiatura AI na Androida. Pozwala dyktować, poprawiać i tłumaczyć tekst oraz wybrać styl wiadomości.
     - title: Dzisiaj nie palę
@@ -24,15 +24,15 @@ pl:
     - title: LinguaPilot
       summary: Pomaga uczyć się języków w krótkich sesjach z własnymi zestawami fiszek.
     - title: Finance Manager
-      summary: Zestawia transakcje, budżety i oszczędności oraz pomaga ocenić opłacalność zleceń.
+      summary: Pomaga planować budżet i oszczędności, rozliczać koszty firmy i sprawdzać opłacalność zleceń.
     - title: Asystent rezerwacji
       summary: Prowadzi rozmowy z klientami i umawia terminy usług.
       abstract_preview: true
     - title: Monitoring konkurencji usługowej
-      summary: Pomaga śledzić firmy, które oferują podobne usługi.
+      summary: Śledzi oferty konkurencyjnych firm usługowych i pomaga opracować strategię marketingową i strategię marki.
       abstract_preview: true
     - title: Dating Support
-      summary: Wspiera przeglądanie profili na Tinderze i prowadzenie rozmów po dopasowaniu.
+      summary: Na Tinderze automatycznie oznacza profile polubieniem lub je odrzuca według Twoich filtrów. Po dopasowaniu pomaga w rozmowie.
       abstract_preview: true
     - title: Asystent rozmów między językami
       summary: Pomaga rozmawiać z osobami mówiącymi w innym języku dzięki wsparciu AI.
@@ -68,7 +68,7 @@ en:
   footer_contact: Message me on LinkedIn
   projects:
     - title: YouTube Hunter
-      summary: Organizes YouTube searches and keeps track of videos you have reviewed.
+      summary: Searches via the YouTube API and evaluates how well each video matches your topic.
     - title: AI Writing Assistant
       summary: A custom AI keyboard for Android with dictation, editing, translation and a choice of writing styles.
     - title: Dzisiaj nie palę
@@ -76,15 +76,15 @@ en:
     - title: LinguaPilot
       summary: Practice languages in short sessions with your own flashcard sets.
     - title: Finance Manager
-      summary: Track transactions, budgets and savings, and see how profitable your jobs are.
+      summary: Plan a budget, set savings goals, track business costs and check which jobs are profitable.
     - title: Booking Assistant
       summary: Handles customer conversations and schedules service appointments.
       abstract_preview: true
     - title: Service Competitor Monitor
-      summary: Helps service providers follow businesses that offer similar services.
+      summary: Tracks competing service providers’ offers and helps shape marketing and brand strategy.
       abstract_preview: true
     - title: Dating Support
-      summary: Helps users browse Tinder profiles and carry on conversations after a match.
+      summary: Automatically likes or passes on Tinder profiles using your filters and helps with conversations after a match.
       abstract_preview: true
     - title: Cross-language Conversation Assistant
       summary: Uses AI to help people who speak different languages talk to each other.
@@ -120,7 +120,7 @@ zh:
   footer_contact: 通过 LinkedIn 联系我
   projects:
     - title: YouTube Hunter
-      summary: 整理 YouTube 搜索结果，记录你对已看视频的评价。
+      summary: 通过 YouTube API 搜索视频，自动评估每个视频与所选主题的相关度。
     - title: AI Writing Assistant
       summary: 自制 Android AI 键盘，支持语音输入、润色和翻译，也可选择消息风格。
     - title: Dzisiaj nie palę
@@ -128,15 +128,15 @@ zh:
     - title: LinguaPilot
       summary: 自建单词卡片，利用零碎时间练习外语。
     - title: Finance Manager
-      summary: 管理收支、预算和储蓄，了解每项接单工作的收益。
+      summary: 规划预算和储蓄，记录经营成本，并核算每单业务的收益。
     - title: 预约助手
       summary: 自动与客户沟通，安排服务预约。
       abstract_preview: true
     - title: 服务业竞品跟踪
-      summary: 帮助服务提供者跟踪提供同类服务的商家。
+      summary: 跟踪同行的服务项目，帮助制定营销和品牌策略。
       abstract_preview: true
     - title: Dating Support
-      summary: 辅助浏览 Tinder 个人资料，并在配对后提供对话支持。
+      summary: 根据筛选条件自动在 Tinder 上喜欢或跳过个人资料，并在配对后辅助对话。
       abstract_preview: true
     - title: 跨语言对话助手
       summary: 借助 AI，帮助使用不同语言的人交流。

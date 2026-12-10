@@ -41,7 +41,7 @@
     {% endif %}
     {% assign ui_language = current_lang | slice: 0, 2 %}
     {% assign ui = site.data.gallery[ui_language] %}
-    <title>{{ page_title | escape }}{% if page.title and page.title != site.title and page.body_class != 'home-page' %} · VeltoWeb{% endif %}</title>
+    <title>{% if page.body_class == 'home-page' %}{{ site.title | escape }}{% else %}{{ page_title | escape }}{% if page.title and page.title != site.title %} · {{ site.title | escape }}{% endif %}{% endif %}</title>
     <meta name="description" content="{{ page_description | strip_html | normalize_whitespace | escape }}">
     <meta name="author" content="{{ site.author | escape }}">
     <meta property="og:locale" content="{{ og_locale }}">
@@ -73,10 +73,10 @@
       <link rel="alternate" hreflang="zh-Hans" href="{{ chinese_url | absolute_url }}">
       <link rel="alternate" hreflang="x-default" href="{{ polish_url | absolute_url }}">
     {% endunless %}
-    <link rel="icon" href="{{ '/favicon.ico' | relative_url }}?v=2" sizes="any">
-    <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/favicon.svg' | relative_url }}?v=2">
-    <link rel="icon" type="image/png" sizes="48x48" href="{{ '/assets/images/favicon.png' | relative_url }}?v=2">
-    <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}?v=2">
+    <link rel="icon" href="{{ '/favicon.ico' | relative_url }}?v=3" sizes="any">
+    <link rel="icon" type="image/svg+xml" href="{{ '/assets/images/favicon.svg' | relative_url }}?v=3">
+    <link rel="icon" type="image/png" sizes="48x48" href="{{ '/assets/images/favicon.png' | relative_url }}?v=3">
+    <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}?v=3">
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
   </head>
   <body class="{{ page.body_class | default: 'standard-page' }}">
