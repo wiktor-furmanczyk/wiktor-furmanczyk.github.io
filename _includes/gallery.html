@@ -1,5 +1,5 @@
 {% assign copy = site.data.gallery[include.language] %}
-<section class="invited-gallery section-shell" id="{{ include.section_id }}" aria-labelledby="gallery-title" data-gallery data-catalog="{{ '/assets/gallery/' | relative_url }}{{ include.language }}.bin?v=3" data-album="{{ copy.album }}" data-loading="{{ copy.loading }}" data-invalid="{{ copy.invalid }}" data-failed="{{ copy.failed }}" data-media="{{ copy.media }}" data-media-loading="{{ copy.media_loading }}" data-unsupported="{{ copy.unsupported }}">
+<section class="invited-gallery section-shell" id="{{ include.section_id }}" aria-labelledby="gallery-title" data-gallery data-catalog="{{ '/assets/gallery/' | relative_url }}{{ include.language }}.bin?v=4" data-album="{{ copy.album }}" data-loading="{{ copy.loading }}" data-invalid="{{ copy.invalid }}" data-failed="{{ copy.failed }}" data-media="{{ copy.media }}" data-media-loading="{{ copy.media_loading }}" data-unsupported="{{ copy.unsupported }}">
   <header class="gallery-heading">
     <p class="section-kicker">{{ copy.label }}</p>
     {% if include.standalone %}<h1 id="gallery-title">{{ copy.title }} <span class="text-gradient">{{ copy.accent }}</span></h1>{% else %}<h2 id="gallery-title">{{ copy.title }} <span class="text-gradient">{{ copy.accent }}</span></h2>{% endif %}
@@ -46,5 +46,5 @@
   </div>
   <p id="gallery-message" class="gallery-message" role="status" aria-live="polite"></p>
 </section>
-<script src="{{ '/assets/js/gallery.js' | relative_url }}?v=8" defer></script>
-<script src="{{ '/assets/js/access-request.js' | relative_url }}?v=1" defer></script>
+<script src="{{ '/assets/js/gallery.js' | relative_url }}?v=9" defer></script>
+<script src="{{ '/assets/js/access-request.js' | relative_url }}?v=2" defer></script>

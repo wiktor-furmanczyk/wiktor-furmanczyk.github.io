@@ -9,8 +9,6 @@ pl:
   sms_preview: Treść SMS-a
   sms_ending: Chcę zobaczyć pełne prezentacje projektów.
   sms_open: Otwórz SMS
-  sms_copy: Kopiuj treść
-  sms_copied: Skopiowano treść SMS-a.
   close: Zamknij
   album: Galeria projektu
   locked: Galeria jest dostępna po wpisaniu kodu.
@@ -20,13 +18,22 @@ pl:
     - title: YouTube Hunter
       summary: Porządkuje wyszukiwanie filmów na YouTube i zapisuje ocenę sprawdzonych materiałów.
     - title: AI Writing Assistant
-      summary: Pomaga dyktować, poprawiać i tłumaczyć wiadomości bezpośrednio przy klawiaturze Androida.
+      summary: Własna klawiatura AI na Androida. Pozwala dyktować, poprawiać i tłumaczyć tekst oraz wybrać styl wiadomości.
     - title: Dzisiaj nie palę
       summary: Mobilna strona z materiałami na chwile, kiedy pojawia się ochota na papierosa.
     - title: LinguaPilot
       summary: Pomaga uczyć się języków w krótkich sesjach z własnymi zestawami fiszek.
     - title: Finance Manager
       summary: Zestawia transakcje, budżety i oszczędności oraz pomaga ocenić opłacalność zleceń.
+    - title: Asystent rezerwacji
+      summary: Prowadzi rozmowy z klientami i umawia terminy usług.
+      abstract_preview: true
+    - title: Monitoring konkurencji usługowej
+      summary: Pomaga śledzić firmy, które oferują podobne usługi.
+      abstract_preview: true
+    - title: Dating Support
+      summary: Wspiera przeglądanie profili na Tinderze i prowadzenie rozmów po dopasowaniu.
+      abstract_preview: true
   expand: Pokaż wszystkie projekty
   collapse: Zwiń galerię
   placeholder: Kod dostępu
@@ -51,8 +58,6 @@ en:
   sms_preview: Text message
   sms_ending: I’m interested in the full project presentations.
   sms_open: Open messages
-  sms_copy: Copy message
-  sms_copied: Message copied.
   close: Close
   album: Project gallery
   locked: Enter an access code to see the gallery.
@@ -62,13 +67,22 @@ en:
     - title: YouTube Hunter
       summary: Organizes YouTube searches and keeps track of videos you have reviewed.
     - title: AI Writing Assistant
-      summary: Helps you dictate, edit and translate messages from your Android keyboard.
+      summary: A custom AI keyboard for Android with dictation, editing, translation and a choice of writing styles.
     - title: Dzisiaj nie palę
       summary: A mobile site with motivational material for moments when you feel like smoking.
     - title: LinguaPilot
       summary: Practice languages in short sessions with your own flashcard sets.
     - title: Finance Manager
       summary: Track transactions, budgets and savings, and see how profitable your jobs are.
+    - title: Booking Assistant
+      summary: Handles customer conversations and schedules service appointments.
+      abstract_preview: true
+    - title: Service Competitor Monitor
+      summary: Helps service providers follow businesses that offer similar services.
+      abstract_preview: true
+    - title: Dating Support
+      summary: Helps users browse Tinder profiles and carry on conversations after a match.
+      abstract_preview: true
   expand: Show all projects
   collapse: Collapse gallery
   placeholder: Access code
@@ -93,8 +107,6 @@ zh:
   sms_preview: 短信内容
   sms_ending: 我想查看完整的项目展示。
   sms_open: 打开短信
-  sms_copy: 复制内容
-  sms_copied: 已复制短信内容。
   close: 关闭
   album: 项目图库
   locked: 输入访问码即可查看图库。
@@ -104,13 +116,22 @@ zh:
     - title: YouTube Hunter
       summary: 整理 YouTube 搜索结果，记录你对已看视频的评价。
     - title: AI Writing Assistant
-      summary: 直接通过 Android 键盘听写、修改和翻译消息。
+      summary: 自制 Android AI 键盘，支持语音输入、润色和翻译，也可选择消息风格。
     - title: Dzisiaj nie palę
       summary: 一个在想抽烟时提供鼓励内容的移动网站。
     - title: LinguaPilot
       summary: 自建单词卡片，利用零碎时间练习外语。
     - title: Finance Manager
       summary: 管理收支、预算和储蓄，了解每项接单工作的收益。
+    - title: 预约助手
+      summary: 自动与客户沟通，安排服务预约。
+      abstract_preview: true
+    - title: 服务业竞品跟踪
+      summary: 帮助服务提供者跟踪提供同类服务的商家。
+      abstract_preview: true
+    - title: Dating Support
+      summary: 辅助浏览 Tinder 个人资料，并在配对后提供对话支持。
+      abstract_preview: true
   expand: 查看所有项目
   collapse: 收起图库
   placeholder: 访问码

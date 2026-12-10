@@ -126,13 +126,14 @@
     const heading = element('summary');
     heading.append(element('strong', project.title), element('span', project.category));
     const body = element('div', '', 'gallery-project-body');
-    body.append(projectAlbum(project), element('h4', project.lead), element('p', project.description));
+    if (project.poster) body.append(projectAlbum(project));
+    body.append(element('h4', project.lead), element('p', project.description));
     card.addEventListener('toggle', () => {
       if (!card.open) body.querySelector('video')?.pause();
     });
     if (project.role) body.append(element('p', project.role));
     if (project.video) body.append(videoButton(project));
-    body.append(element('h4', project.status), element('p', project.statusText));
+    if (project.statusText) body.append(element('h4', project.status), element('p', project.statusText));
     for (const section of project.sections) {
       const lines = element('ul');
       for (const line of section.lines) lines.append(element('li', line));
