@@ -212,3 +212,18 @@ function syncTrackFocus() {
 }
 syncTrackFocus();
 mobileTracks.addEventListener('change', syncTrackFocus);
+
+const experienceTrack = document.querySelector('.experience-list.vertical-track');
+if (experienceTrack && experienceTrack.children.length >= 2 && 'ResizeObserver' in window) {
+  const [first, second] = experienceTrack.children;
+  function sizeExperienceTrack() {
+    if (!mobileTracks.matches) return;
+    const height = second.getBoundingClientRect().bottom - first.getBoundingClientRect().top;
+    experienceTrack.style.setProperty('--two-entry-height', Math.ceil(height) + 'px');
+  }
+  const entryObserver = new ResizeObserver(sizeExperienceTrack);
+  entryObserver.observe(first);
+  entryObserver.observe(second);
+  mobileTracks.addEventListener('change', sizeExperienceTrack);
+  sizeExperienceTrack();
+}

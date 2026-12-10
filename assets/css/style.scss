@@ -1210,7 +1210,10 @@ body:has(.gallery-more:is(:focus, :hover)) { overflow-anchor: none; }
   .gallery-previews { grid-template-columns: 1fr; }
   .gallery-track, .experience-list.vertical-track { overflow-y: auto; scroll-snap-type: y proximity; scrollbar-width: thin; scrollbar-color: #37576c transparent; }
   .gallery-track { height: min(230px,36svh); }
-  .experience-list.vertical-track { --entry-gap: 10px; height: min(330px,49svh); display: block; margin-left: 0; padding-left: 26px; }
+  .experience-section .section-heading { margin-bottom: 16px; }
+  .experience-layout { gap: 20px; }
+  .experience-list.vertical-track { --entry-gap: 8px; height: var(--two-entry-height, auto); display: block; margin-left: 0; padding-left: 26px; }
+  .experience-list.vertical-track .experience-card { row-gap: 8px; padding-block: 12px; }
   .experience-list.vertical-track::before { content: none; }
   .experience-list.vertical-track .experience-card::before { left: -18px; z-index: 1; }
   .experience-list.vertical-track .experience-card::after { content: ""; position: absolute; left: -14px; width: 1px; top: 0; bottom: calc(0px - var(--entry-gap)); background: rgba(32,217,255,.52); }

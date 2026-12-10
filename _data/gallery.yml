@@ -34,6 +34,9 @@ pl:
     - title: Dating Support
       summary: Wspiera przeglądanie profili na Tinderze i prowadzenie rozmów po dopasowaniu.
       abstract_preview: true
+    - title: Asystent rozmów między językami
+      summary: Pomaga rozmawiać z osobami mówiącymi w innym języku dzięki wsparciu AI.
+      abstract_preview: true
   expand: Pokaż wszystkie projekty
   collapse: Zwiń galerię
   placeholder: Kod dostępu
@@ -83,6 +86,9 @@ en:
     - title: Dating Support
       summary: Helps users browse Tinder profiles and carry on conversations after a match.
       abstract_preview: true
+    - title: Cross-language Conversation Assistant
+      summary: Uses AI to help people who speak different languages talk to each other.
+      abstract_preview: true
   expand: Show all projects
   collapse: Collapse gallery
   placeholder: Access code
@@ -131,6 +137,9 @@ zh:
       abstract_preview: true
     - title: Dating Support
       summary: 辅助浏览 Tinder 个人资料，并在配对后提供对话支持。
+      abstract_preview: true
+    - title: 跨语言对话助手
+      summary: 借助 AI，帮助使用不同语言的人交流。
       abstract_preview: true
   expand: 查看所有项目
   collapse: 收起图库
