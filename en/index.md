@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Wiktor Furmańczyk – VeltoWeb portfolio
-description: Wiktor Furmańczyk’s portfolio. Price monitoring implementations at Dealavo, e-commerce experience and VeltoWeb tools built with AI.
+description: Wiktor Furmańczyk and VeltoWeb. AI-assisted tools for customer conversations, content discovery and data management, mobile apps and technical implementations for online stores.
 permalink: /en/
 lang: en-US
 body_class: home-page
@@ -12,8 +12,8 @@ image_alt: VeltoWeb - solving technical problems and improving processes
 <section class="hero section-shell" aria-labelledby="hero-title">
   <div class="hero-copy">
     <p class="section-kicker hero-name">Wiktor Furmańczyk</p>
-    <h1 id="hero-title">I make <span class="text-gradient">e-commerce work better.</span></h1>
-    <p class="hero-description">At Dealavo, I help online stores set up price monitoring. Automation is both my work and a personal passion. Through VeltoWeb, I use AI to build mobile apps, desktop tools and browser extensions.</p>
+    <h1 id="hero-title">I automate the things <span class="text-gradient">we do by hand.</span></h1>
+    <p class="hero-description">At Dealavo, I set up price monitoring for a range of online stores. Building tools with AI is both part of my work and a personal passion. Through VeltoWeb, I create mobile apps, desktop software and browser extensions.</p>
   </div>
 
   <figure class="hero-art">
@@ -36,15 +36,15 @@ image_alt: VeltoWeb - solving technical problems and improving processes
   <div class="about-intro">
     <div>
       <p class="section-kicker">How I work</p>
-      <h2 id="about-title">What does the seller see, <span class="text-gradient">and what does the data show?</span></h2>
+      <h2 id="about-title">Which tasks can <span class="text-gradient">an app take on?</span></h2>
     </div>
-    <p>I’ve sold on Allegro and run my own online store. When an order never reaches the system, I know what that means for the person waiting to ship it. I first trace where the order stopped, then check the data and integration settings.</p>
+    <p>I start with a task that takes up time. I work out which steps a tool can handle on its own, what it needs to remember and where I want to make the decision myself. That’s how my projects begin.</p>
   </div>
   <div class="about-strengths" aria-label="My areas of experience">
-    <div class="about-strength">{% include portfolio-icon.html name='analysis' %}<h3>Analysis and diagnosis</h3><p>I compare what the store sent with the API response, then check the logs to find where the records diverged.</p></div>
-    <div class="about-strength">{% include portfolio-icon.html name='layers' %}<h3>Implementation and setup</h3><p>After setup, I check that products, prices and orders reach the right systems.</p></div>
-    <div class="about-strength">{% include portfolio-icon.html name='automation' %}<h3>Process automation</h3><p>In YouTube Hunter, I set my criteria once. The tool finds videos and helps me decide which ones to watch.</p></div>
-    <div class="about-strength">{% include portfolio-icon.html name='ai' %}<h3>AI in practice</h3><p>With my Android keyboard, I can dictate a message, edit a single sentence or translate the whole thing.</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='process' %}<h3>Customer conversations and bookings</h3><p>My booking assistant talks with customers and arranges a time for their appointment.</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='analysis' %}<h3>Finding content</h3><p>In YouTube Hunter, I set a topic and filters. The app searches for videos through the API and helps me choose which ones to watch.</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='layers' %}<h3>Data and finances</h3><p>Finance Manager brings my jobs, costs and payments together. I can see what I earn on a job and which documents I still need to send to my accountant.</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='mobile' %}<h3>Mobile apps</h3><p>On Android, I use my own keyboard to dictate or edit a message. I’m building a separate app for conversations with people who speak another language.</p></div>
   </div>
 </section>
 
@@ -102,7 +102,7 @@ image_alt: VeltoWeb - solving technical problems and improving processes
     <aside class="experience-contact" aria-label="Connect on LinkedIn">
       <span class="experience-contact-icon" aria-hidden="true">in</span>
       <h3>Connect on LinkedIn</h3>
-      <p>If your team needs help rolling out a tool or integrating an online store, get in touch.</p>
+      <p>Do you have a process that involves clicking through the same screens or copying data by hand? I’d like to hear about it.</p>
       <a class="button button-primary" href="https://www.linkedin.com/in/wiktorfurmanczyk/" target="_blank" rel="noopener noreferrer">Open profile <span aria-hidden="true">↗</span></a>
       <a class="text-link experience-source experience-source--mobile" href="https://www.linkedin.com/in/wiktorfurmanczyk/details/experience/" target="_blank" rel="noopener noreferrer">Full experience on LinkedIn <span aria-hidden="true">↗</span></a>
     </aside>

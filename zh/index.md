@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Wiktor Furmańczyk – VeltoWeb 作品集
-description: Wiktor Furmańczyk 的作品集：在 Dealavo 部署价格监测系统的经历、电商技术经验，以及借助 AI 开发的 VeltoWeb 工具。
+description: Wiktor Furmańczyk 的 VeltoWeb 作品集：借助 AI 开发客户沟通、内容搜索、数据管理工具和移动应用，以及为多家网店部署系统的工作经历。
 permalink: /zh/
 lang: zh-CN
 body_class: home-page
@@ -12,8 +12,8 @@ image_alt: VeltoWeb：解决技术问题并改进工作流程
 <section class="hero section-shell" aria-labelledby="hero-title">
   <div class="hero-copy">
     <p class="section-kicker hero-name">Wiktor Furmańczyk</p>
-    <h1 id="hero-title">我让<span class="text-gradient">电商工作更顺畅。</span></h1>
-    <p class="hero-description">在 Dealavo，我帮助网店部署价格监测系统。自动化既是我的工作，也是我的爱好。在 VeltoWeb，我借助 AI 开发手机应用、桌面工具和浏览器扩展。</p>
+    <h1 id="hero-title">我把重复的手工操作<span class="text-gradient">交给工具。</span></h1>
+    <p class="hero-description">在 Dealavo，我为多家网店部署价格监测系统。借助 AI 开发实用工具，既是我的工作，也是我的爱好。在 VeltoWeb，我开发手机应用、桌面软件和浏览器扩展。</p>
   </div>
 
   <figure class="hero-art">
@@ -36,15 +36,15 @@ image_alt: VeltoWeb：解决技术问题并改进工作流程
   <div class="about-intro">
     <div>
       <p class="section-kicker">我的工作方式</p>
-      <h2 id="about-title">卖家看到了什么？<span class="text-gradient">数据又说明了什么？</span></h2>
+      <h2 id="about-title">哪些步骤适合<span class="text-gradient">交给应用？</span></h2>
     </div>
-    <p>我在 Allegro 上卖过商品，也经营过自己的网店。订单没有传到系统时，我知道这对等着发货的人意味着什么。我先找出订单卡在哪个环节，再核对数据和集成配置。</p>
+    <p>我先找出一件耗时的事，再梳理哪些步骤可以由工具自动完成、哪些信息需要保存，以及哪一步该由我自己决定。我的项目就是这样开始的。</p>
   </div>
   <div class="about-strengths" aria-label="我的经验领域">
-    <div class="about-strength">{% include portfolio-icon.html name='analysis' %}<h3>分析与诊断</h3><p>我对照网店发出的数据和 API 返回的内容，再查看日志，找出两边的数据从哪里开始不一致。</p></div>
-    <div class="about-strength">{% include portfolio-icon.html name='layers' %}<h3>实施与配置</h3><p>配置完成后，我会确认商品、价格和订单是否都已传到对应的系统。</p></div>
-    <div class="about-strength">{% include portfolio-icon.html name='automation' %}<h3>流程自动化</h3><p>在 YouTube Hunter 中设好筛选条件后，工具会自动查找视频，帮我挑出值得看的内容。</p></div>
-    <div class="about-strength">{% include portfolio-icon.html name='ai' %}<h3>AI 实践</h3><p>用自己开发的 Android 键盘，我可以口述消息、修改其中一句话，或翻译整段内容。</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='process' %}<h3>客户沟通与预约</h3><p>预约助手负责与客户交谈，并与客户约定服务时间。</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='analysis' %}<h3>查找内容</h3><p>在 YouTube Hunter 中设好主题和筛选条件后，应用会通过 API 搜索视频，帮我挑出值得看的内容。</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='layers' %}<h3>数据与财务</h3><p>我用 Finance Manager 汇总每单业务的成本和收付款记录，查看这单业务赚了多少，以及哪些凭证还需要交给会计。</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='mobile' %}<h3>移动应用</h3><p>在 Android 上，我用自己开发的键盘口述或修改消息。我还在开发另一款应用，用于和说不同语言的人交流。</p></div>
   </div>
 </section>
 
@@ -102,7 +102,7 @@ image_alt: VeltoWeb：解决技术问题并改进工作流程
     <aside class="experience-contact" aria-label="通过 LinkedIn 联系我">
       <span class="experience-contact-icon" aria-hidden="true">in</span>
       <h3>通过 LinkedIn 联系我</h3>
-      <p>如果你的团队正在部署工具或对接网店系统，欢迎联系我。</p>
+      <p>如果你的工作需要反复点击相同的页面，或手动抄录数据，欢迎和我聊聊具体情况。</p>
       <a class="button button-primary" href="https://www.linkedin.com/in/wiktorfurmanczyk/" target="_blank" rel="noopener noreferrer">打开个人资料 <span aria-hidden="true">↗</span></a>
       <a class="text-link experience-source experience-source--mobile" href="https://www.linkedin.com/in/wiktorfurmanczyk/details/experience/" target="_blank" rel="noopener noreferrer">在 LinkedIn 查看完整经历 <span aria-hidden="true">↗</span></a>
     </aside>

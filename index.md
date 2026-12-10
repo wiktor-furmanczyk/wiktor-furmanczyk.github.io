@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Wiktor Furmańczyk – portfolio VeltoWeb
-description: Portfolio Wiktora Furmańczyka. Wdrożenia monitoringu cen w Dealavo, doświadczenie w e-commerce i narzędzia VeltoWeb tworzone z pomocą AI.
+description: Wiktor Furmańczyk i VeltoWeb. Automatyzacja obsługi klientów, wyszukiwanie treści, zarządzanie danymi i aplikacje mobilne tworzone z pomocą AI. Doświadczenie we wdrożeniach dla sklepów internetowych.
 permalink: /
 body_class: home-page
 image: /assets/images/veltoweb-social-2026-10-26.png
@@ -11,8 +11,8 @@ image_alt: VeltoWeb - rozwiązuję problemy techniczne i usprawniam procesy
 <section class="hero section-shell" aria-labelledby="hero-title">
   <div class="hero-copy">
     <p class="section-kicker hero-name">Wiktor Furmańczyk</p>
-    <h1 id="hero-title">Usprawniam pracę <span class="text-gradient">w&nbsp;e-commerce.</span></h1>
-    <p class="hero-description">W Dealavo pomagam sklepom wdrożyć monitoring cen. Automatyzacja to moja praca i pasja. W ramach VeltoWeb buduję z pomocą AI aplikacje mobilne, programy na komputer i rozszerzenia przeglądarki.</p>
+    <h1 id="hero-title">Automatyzuję to, co <span class="text-gradient">robimy ręcznie.</span></h1>
+    <p class="hero-description">W Dealavo wdrażam monitoring cen dla wielu sklepów internetowych. Moją pracą i pasją jest też budowanie narzędzi z pomocą AI. W VeltoWeb tworzę aplikacje na telefon i komputer oraz rozszerzenia przeglądarki.</p>
   </div>
 
   <figure class="hero-art">
@@ -35,15 +35,15 @@ image_alt: VeltoWeb - rozwiązuję problemy techniczne i usprawniam procesy
   <div class="about-intro">
     <div>
       <p class="section-kicker">Jak pracuję</p>
-      <h2 id="about-title">Co widzi sprzedawca, <span class="text-gradient">a&nbsp;co pokazują dane?</span></h2>
+      <h2 id="about-title">Co warto oddać <span class="text-gradient">aplikacji?</span></h2>
     </div>
-    <p>Prowadziłem sprzedaż na Allegro i we własnym sklepie. Kiedy zamówienie nie trafia do systemu, wiem, co to oznacza dla osoby, która ma wysłać paczkę. Najpierw ustalam, na którym etapie utknęło zamówienie. Potem sprawdzam dane i konfigurację integracji.</p>
+    <p>Zaczynam od zadania, które zabiera czas. Rozpisuję, co narzędzie może zrobić samodzielnie, jakie informacje powinno zapamiętać i w którym momencie chcę sam podjąć decyzję. Tak powstają moje projekty.</p>
   </div>
   <div class="about-strengths" aria-label="Moje obszary doświadczenia">
-    <div class="about-strength">{% include portfolio-icon.html name='analysis' %}<h3>Analiza i diagnostyka</h3><p>Porównuję to, co wysłał sklep, z odpowiedzią API. W logach szukam miejsca, w którym dane przestały się zgadzać.</p></div>
-    <div class="about-strength">{% include portfolio-icon.html name='layers' %}<h3>Wdrożenia i konfiguracje</h3><p>Sprawdzam, czy po konfiguracji produkty, ceny i zamówienia trafiają tam, gdzie powinny.</p></div>
-    <div class="about-strength">{% include portfolio-icon.html name='automation' %}<h3>Automatyzacja procesów</h3><p>W YouTube Hunter ustalam kryteria raz. Narzędzie wyszukuje filmy i pomaga mi wybrać te warte obejrzenia.</p></div>
-    <div class="about-strength">{% include portfolio-icon.html name='ai' %}<h3>Wykorzystanie AI</h3><p>W mojej klawiaturze na Androida mogę podyktować wiadomość, poprawić jedno zdanie albo przetłumaczyć całość.</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='process' %}<h3>Rozmowy i rezerwacje</h3><p>Asystent rezerwacji prowadzi rozmowę z klientem i ustala z nim termin usługi.</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='analysis' %}<h3>Wyszukiwanie treści</h3><p>W YouTube Hunter określam temat i filtry. Aplikacja wyszukuje filmy przez API i pomaga mi wybrać te warte obejrzenia.</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='layers' %}<h3>Dane i finanse</h3><p>W Finance Managerze łączę dane o zleceniach, kosztach i płatnościach. Widzę, ile zarabiam na zleceniu i które dokumenty czekają na przekazanie księgowej.</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='mobile' %}<h3>Aplikacje mobilne</h3><p>Na Androidzie używam własnej klawiatury, żeby podyktować lub poprawić wiadomość. Osobną aplikację tworzę do rozmów z osobami mówiącymi w innym języku.</p></div>
   </div>
 </section>
 
@@ -103,7 +103,7 @@ image_alt: VeltoWeb - rozwiązuję problemy techniczne i usprawniam procesy
     <aside class="experience-contact" aria-label="Skontaktuj się na LinkedIn">
       <span class="experience-contact-icon" aria-hidden="true">in</span>
       <h3>Skontaktuj się na LinkedIn</h3>
-      <p>Jeśli Twój zespół szuka wsparcia przy wdrożeniu lub integracji sklepu, napisz do mnie.</p>
+      <p>Masz proces, który wymaga ciągłego przeklikiwania albo przepisywania danych? Chętnie poznam szczegóły.</p>
       <a class="button button-primary" href="https://www.linkedin.com/in/wiktorfurmanczyk/" target="_blank" rel="noopener noreferrer">Otwórz profil <span aria-hidden="true">↗</span></a>
       <a class="text-link experience-source experience-source--mobile" href="https://www.linkedin.com/in/wiktorfurmanczyk/details/experience/" target="_blank" rel="noopener noreferrer">Pełny przebieg doświadczenia na LinkedIn <span aria-hidden="true">↗</span></a>
     </aside>
