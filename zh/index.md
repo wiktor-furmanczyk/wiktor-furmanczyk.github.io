@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Wiktor Furmańczyk – VeltoWeb 作品集
-description: Wiktor Furmańczyk 的作品集：电子商务技术经验、问题解决、数据分析、自动化和 VeltoWeb 独立项目。
+description: Wiktor Furmańczyk 的作品集：在 Dealavo 部署价格监测系统的经历、电商技术经验，以及借助 AI 开发的 VeltoWeb 工具。
 permalink: /zh/
 lang: zh-CN
 body_class: home-page
@@ -12,8 +12,8 @@ image_alt: VeltoWeb：解决技术问题并改进工作流程
 <section class="hero section-shell" aria-labelledby="hero-title">
   <div class="hero-copy">
     <p class="section-kicker hero-name">Wiktor Furmańczyk</p>
-    <h1 id="hero-title">我诊断网店和<span class="text-gradient">系统集成中的问题。</span></h1>
-    <p class="hero-description">自 2019 年起，我一直从事电商系统相关工作，并借助 AI 为日常工作开发工具。</p>
+    <h1 id="hero-title">我让<span class="text-gradient">电商工作更顺畅。</span></h1>
+    <p class="hero-description">在 Dealavo，我帮助网店部署价格监测系统。自动化既是我的工作，也是我的爱好。在 VeltoWeb，我借助 AI 开发手机应用、桌面工具和浏览器扩展。</p>
   </div>
 
   <figure class="hero-art">
@@ -35,24 +35,22 @@ image_alt: VeltoWeb：解决技术问题并改进工作流程
 <section class="about-section section-shell" aria-labelledby="about-title">
   <div class="about-intro">
     <div>
-      <p class="section-kicker">经验与工作方式</p>
-      <h2 id="about-title">电商与系统集成中的<br><span class="text-gradient">实践经验</span></h2>
+      <p class="section-kicker">我的工作方式</p>
+      <h2 id="about-title">卖家看到了什么？<span class="text-gradient">数据又说明了什么？</span></h2>
     </div>
-    <p>自 2019 年起，我一直从事电商系统、集成和数据相关工作。我分析问题、实施解决方案并改进流程，也借助 AI 创建自己的实用工具。</p>
+    <p>我在 Allegro 上卖过商品，也经营过自己的网店。订单没有传到系统时，我知道这对等着发货的人意味着什么。我先找出订单卡在哪个环节，再核对数据和集成配置。</p>
   </div>
   <div class="about-strengths" aria-label="我的经验领域">
-    <div class="about-strength">{% include portfolio-icon.html name='analysis' %}<h3>分析与诊断</h3><p>通过日志、数据和系统集成定位问题。</p></div>
-    <div class="about-strength">{% include portfolio-icon.html name='layers' %}<h3>实施与配置</h3><p>网店、系统集成、支付及商品数据源。</p></div>
-    <div class="about-strength">{% include portfolio-icon.html name='automation' %}<h3>流程自动化</h3><p>改进工作流程、减少错误并创建工具。</p></div>
-    <div class="about-strength">{% include portfolio-icon.html name='ai' %}<h3>AI 实践</h3><p>借助 AI 创建自己的工具和解决方案。</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='analysis' %}<h3>分析与诊断</h3><p>我对照网店发出的数据和 API 返回的内容，再查看日志，找出两边的数据从哪里开始不一致。</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='layers' %}<h3>实施与配置</h3><p>配置完成后，我会确认商品、价格和订单是否都已传到对应的系统。</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='automation' %}<h3>流程自动化</h3><p>在 YouTube Hunter 中设好筛选条件后，工具会自动查找视频，帮我挑出值得看的内容。</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='ai' %}<h3>AI 实践</h3><p>用自己开发的 Android 键盘，我可以口述消息、修改其中一句话，或翻译整段内容。</p></div>
   </div>
 </section>
 
 <section id="experience" class="experience-section section-shell" aria-labelledby="experience-title">
   <div class="section-heading"><div>
-    <p class="section-kicker">职业经历</p>
-    <h2 id="experience-title">精选<span class="text-gradient">职业经历</span></h2>
-    <p>电商领域的实施、系统集成与技术支持。</p>
+    <h2 id="experience-title">我的<span class="text-gradient">职业经历</span></h2>
   </div></div>
   <div class="experience-layout">
     <div class="experience-timeline">
@@ -97,15 +95,14 @@ image_alt: VeltoWeb：解决技术问题并改进工作流程
         <span class="experience-period">2024 年 12 月至今</span>
         <span class="experience-mark experience-mark--velto" aria-hidden="true"><img src="{{ '/assets/images/favicon.svg' | relative_url }}" alt="" width="32" height="32" loading="lazy"></span>
         <div class="experience-role"><h3>自主工具与自动化项目</h3><p class="experience-company"><a href="https://www.facebook.com/VeltoWeb" target="_blank" rel="noopener noreferrer">VeltoWeb</a></p></div>
-        <p class="experience-summary">设计辅助日常工作的应用、扩展程序与工作流程，并借助 AI 工具创建和改进它们。</p>
+        <p class="experience-summary">我会根据任务选择工具的形式。我用桌面应用规划财务，用自己开发的手机键盘编写消息。</p>
       </li>
     </ol>
     </div>
     <aside class="experience-contact" aria-label="通过 LinkedIn 联系我">
       <span class="experience-contact-icon" aria-hidden="true">in</span>
-      <span class="experience-contact-label">联系与合作</span>
       <h3>通过 LinkedIn 联系我</h3>
-      <p>欢迎交流技术支持、系统实施和流程改进。</p>
+      <p>如果你的团队正在部署工具或对接网店系统，欢迎联系我。</p>
       <a class="button button-primary" href="https://www.linkedin.com/in/wiktorfurmanczyk/" target="_blank" rel="noopener noreferrer">打开个人资料 <span aria-hidden="true">↗</span></a>
       <a class="text-link experience-source experience-source--mobile" href="https://www.linkedin.com/in/wiktorfurmanczyk/details/experience/" target="_blank" rel="noopener noreferrer">在 LinkedIn 查看完整经历 <span aria-hidden="true">↗</span></a>
     </aside>
@@ -123,7 +120,7 @@ image_alt: VeltoWeb：解决技术问题并改进工作流程
   </div>
 
   <div class="blog-details">
-    <p>我会分享项目进展、想法、实验和经验，展示目前正在做的工作，以及各项解决方案如何逐步成形。</p>
+    <p>我在 Facebook 上分享正在测试的应用功能、还需要改进的地方，以及调整功能的原因。</p>
     <div class="blog-topics" aria-label="博客主题">
       <span>{% include portfolio-icon.html name='growth' %}成长</span>
       <span>{% include portfolio-icon.html name='layers' %}项目</span>

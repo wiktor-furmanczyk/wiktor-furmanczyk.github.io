@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Wiktor Furmańczyk – portfolio VeltoWeb
-description: Wiktor Furmańczyk. Doświadczenie techniczne w e-commerce, rozwiązywanie problemów, analiza danych, automatyzacje i własne projekty VeltoWeb.
+description: Portfolio Wiktora Furmańczyka. Wdrożenia monitoringu cen w Dealavo, doświadczenie w e-commerce i narzędzia VeltoWeb tworzone z pomocą AI.
 permalink: /
 body_class: home-page
 image: /assets/images/veltoweb-social-2026-10-26.png
@@ -11,8 +11,8 @@ image_alt: VeltoWeb - rozwiązuję problemy techniczne i usprawniam procesy
 <section class="hero section-shell" aria-labelledby="hero-title">
   <div class="hero-copy">
     <p class="section-kicker hero-name">Wiktor Furmańczyk</p>
-    <h1 id="hero-title">Diagnozuję problemy w&nbsp;sklepach i&nbsp;<span class="text-gradient">integracjach.</span></h1>
-    <p class="hero-description">Od 2019 roku pracuję z systemami e-commerce. Z pomocą AI tworzę narzędzia do codziennej pracy.</p>
+    <h1 id="hero-title">Usprawniam pracę <span class="text-gradient">w&nbsp;e-commerce.</span></h1>
+    <p class="hero-description">W Dealavo pomagam sklepom wdrożyć monitoring cen. Automatyzacja to moja praca i pasja. W ramach VeltoWeb buduję z pomocą AI aplikacje mobilne, programy na komputer i rozszerzenia przeglądarki.</p>
   </div>
 
   <figure class="hero-art">
@@ -34,25 +34,23 @@ image_alt: VeltoWeb - rozwiązuję problemy techniczne i usprawniam procesy
 <section class="about-section section-shell" aria-labelledby="about-title">
   <div class="about-intro">
     <div>
-      <p class="section-kicker">Doświadczenie i sposób pracy</p>
-      <h2 id="about-title">Praktyczne doświadczenie<br><span class="text-gradient">w e-commerce i integracjach</span></h2>
+      <p class="section-kicker">Jak pracuję</p>
+      <h2 id="about-title">Co widzi sprzedawca, <span class="text-gradient">a&nbsp;co pokazują dane?</span></h2>
     </div>
-    <p>Od 2019 roku pracuję przy systemach e-commerce, integracjach i danych. Analizuję problemy, wdrażam rozwiązania i usprawniam procesy. Doświadczenie z obsługi klientów wykorzystuję także przy tworzeniu własnych narzędzi z pomocą AI.</p>
+    <p>Prowadziłem sprzedaż na Allegro i we własnym sklepie. Kiedy zamówienie nie trafia do systemu, wiem, co to oznacza dla osoby, która ma wysłać paczkę. Najpierw ustalam, na którym etapie utknęło zamówienie. Potem sprawdzam dane i konfigurację integracji.</p>
   </div>
   <div class="about-strengths" aria-label="Moje obszary doświadczenia">
-    <div class="about-strength">{% include portfolio-icon.html name='analysis' %}<h3>Analiza i diagnostyka</h3><p>Identyfikacja problemów, logi, dane i integracje.</p></div>
-    <div class="about-strength">{% include portfolio-icon.html name='layers' %}<h3>Wdrożenia i konfiguracje</h3><p>Sklepy, integracje, płatności, feedy produktowe.</p></div>
-    <div class="about-strength">{% include portfolio-icon.html name='automation' %}<h3>Automatyzacja procesów</h3><p>Usprawnienia pracy, redukcja błędów i tworzenie narzędzi.</p></div>
-    <div class="about-strength">{% include portfolio-icon.html name='ai' %}<h3>Wykorzystanie AI</h3><p>Tworzenie własnych narzędzi i rozwiązań z pomocą AI.</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='analysis' %}<h3>Analiza i diagnostyka</h3><p>Porównuję to, co wysłał sklep, z odpowiedzią API. W logach szukam miejsca, w którym dane przestały się zgadzać.</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='layers' %}<h3>Wdrożenia i konfiguracje</h3><p>Sprawdzam, czy po konfiguracji produkty, ceny i zamówienia trafiają tam, gdzie powinny.</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='automation' %}<h3>Automatyzacja procesów</h3><p>W YouTube Hunter ustalam kryteria raz. Narzędzie wyszukuje filmy i pomaga mi wybrać te warte obejrzenia.</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='ai' %}<h3>Wykorzystanie AI</h3><p>W mojej klawiaturze na Androida mogę podyktować wiadomość, poprawić jedno zdanie albo przetłumaczyć całość.</p></div>
   </div>
 </section>
 
 <section id="doswiadczenie" class="experience-section section-shell" aria-labelledby="experience-title">
   <div class="section-heading">
     <div>
-      <p class="section-kicker">Doświadczenie zawodowe</p>
-      <h2 id="experience-title">Wybrane <span class="text-gradient">doświadczenia zawodowe</span></h2>
-      <p>Wdrożenia, integracje i wsparcie techniczne w e-commerce.</p>
+      <h2 id="experience-title">Moja droga <span class="text-gradient">zawodowa</span></h2>
     </div>
   </div>
   <div class="experience-layout">
@@ -98,15 +96,14 @@ image_alt: VeltoWeb - rozwiązuję problemy techniczne i usprawniam procesy
         <span class="experience-period">gru 2024 – obecnie</span>
         <span class="experience-mark experience-mark--velto" aria-hidden="true"><img src="{{ '/assets/images/favicon.svg' | relative_url }}" alt="" width="32" height="32" loading="lazy"></span>
         <div class="experience-role"><h3>Własne narzędzia i automatyzacje</h3><p class="experience-company"><a href="https://www.facebook.com/VeltoWeb" target="_blank" rel="noopener noreferrer">VeltoWeb</a></p></div>
-        <p class="experience-summary">Projektuję aplikacje, rozszerzenia i workflow wspierające codzienną pracę. Przy ich tworzeniu i rozwijaniu korzystam z narzędzi AI.</p>
+        <p class="experience-summary">Dobieram formę narzędzia do zadania. Finanse planuję w aplikacji na komputer, a wiadomości redaguję własną klawiaturą na telefonie.</p>
       </li>
     </ol>
     </div>
     <aside class="experience-contact" aria-label="Skontaktuj się na LinkedIn">
       <span class="experience-contact-icon" aria-hidden="true">in</span>
-      <span class="experience-contact-label">Porozmawiajmy</span>
       <h3>Skontaktuj się na LinkedIn</h3>
-      <p>Porozmawiajmy o wsparciu technicznym, wdrożeniach i usprawnianiu procesów.</p>
+      <p>Jeśli Twój zespół szuka wsparcia przy wdrożeniu lub integracji sklepu, napisz do mnie.</p>
       <a class="button button-primary" href="https://www.linkedin.com/in/wiktorfurmanczyk/" target="_blank" rel="noopener noreferrer">Otwórz profil <span aria-hidden="true">↗</span></a>
       <a class="text-link experience-source experience-source--mobile" href="https://www.linkedin.com/in/wiktorfurmanczyk/details/experience/" target="_blank" rel="noopener noreferrer">Pełny przebieg doświadczenia na LinkedIn <span aria-hidden="true">↗</span></a>
     </aside>
@@ -124,7 +121,7 @@ image_alt: VeltoWeb - rozwiązuję problemy techniczne i usprawniam procesy
   </div>
 
   <div class="blog-details">
-    <p>Na VeltoWeb dzielę się postępami prac, pomysłami, eksperymentami i krótkimi wnioskami z rozwijania własnych projektów. Pokazuję, nad czym aktualnie pracuję i jak moje rozwiązania powstają krok po kroku.</p>
+    <p>Na Facebooku pokazuję, co właśnie testuję w moich aplikacjach, co wymaga poprawy i dlaczego zmieniam konkretne funkcje.</p>
     <div class="blog-topics" aria-label="Tematy bloga">
       <span>{% include portfolio-icon.html name='growth' %}Rozwój</span>
       <span>{% include portfolio-icon.html name='layers' %}Projekty</span>

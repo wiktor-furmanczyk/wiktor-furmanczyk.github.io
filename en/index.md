@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Wiktor Furmańczyk – VeltoWeb portfolio
-description: Wiktor Furmańczyk. Technical e-commerce experience, problem solving, data analysis, automation, and independent VeltoWeb projects.
+description: Wiktor Furmańczyk’s portfolio. Price monitoring implementations at Dealavo, e-commerce experience and VeltoWeb tools built with AI.
 permalink: /en/
 lang: en-US
 body_class: home-page
@@ -12,8 +12,8 @@ image_alt: VeltoWeb - solving technical problems and improving processes
 <section class="hero section-shell" aria-labelledby="hero-title">
   <div class="hero-copy">
     <p class="section-kicker hero-name">Wiktor Furmańczyk</p>
-    <h1 id="hero-title">I diagnose issues with online stores and <span class="text-gradient">integrations.</span></h1>
-    <p class="hero-description">I’ve worked with e-commerce systems since 2019. I use AI to build tools for everyday work.</p>
+    <h1 id="hero-title">I make <span class="text-gradient">e-commerce work better.</span></h1>
+    <p class="hero-description">At Dealavo, I help online stores set up price monitoring. Automation is both my work and a personal passion. Through VeltoWeb, I use AI to build mobile apps, desktop tools and browser extensions.</p>
   </div>
 
   <figure class="hero-art">
@@ -35,24 +35,22 @@ image_alt: VeltoWeb - solving technical problems and improving processes
 <section class="about-section section-shell" aria-labelledby="about-title">
   <div class="about-intro">
     <div>
-      <p class="section-kicker">Experience and approach</p>
-      <h2 id="about-title">Hands-on experience<br><span class="text-gradient">in e-commerce and integrations</span></h2>
+      <p class="section-kicker">How I work</p>
+      <h2 id="about-title">What does the seller see, <span class="text-gradient">and what does the data show?</span></h2>
     </div>
-    <p>Since 2019, I have worked with e-commerce systems, integrations, and data. I diagnose issues, implement solutions, and improve processes. My customer support experience also informs the tools I build with AI assistance.</p>
+    <p>I’ve sold on Allegro and run my own online store. When an order never reaches the system, I know what that means for the person waiting to ship it. I first trace where the order stopped, then check the data and integration settings.</p>
   </div>
   <div class="about-strengths" aria-label="My areas of experience">
-    <div class="about-strength">{% include portfolio-icon.html name='analysis' %}<h3>Analysis and diagnosis</h3><p>Tracing issues through logs, data, and integrations.</p></div>
-    <div class="about-strength">{% include portfolio-icon.html name='layers' %}<h3>Implementation and setup</h3><p>Stores, integrations, payments, and product feeds.</p></div>
-    <div class="about-strength">{% include portfolio-icon.html name='automation' %}<h3>Process automation</h3><p>Improving workflows, reducing errors, and building tools.</p></div>
-    <div class="about-strength">{% include portfolio-icon.html name='ai' %}<h3>AI in practice</h3><p>Building my own tools and solutions with AI assistance.</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='analysis' %}<h3>Analysis and diagnosis</h3><p>I compare what the store sent with the API response, then check the logs to find where the records diverged.</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='layers' %}<h3>Implementation and setup</h3><p>After setup, I check that products, prices and orders reach the right systems.</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='automation' %}<h3>Process automation</h3><p>In YouTube Hunter, I set my criteria once. The tool finds videos and helps me decide which ones to watch.</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='ai' %}<h3>AI in practice</h3><p>With my Android keyboard, I can dictate a message, edit a single sentence or translate the whole thing.</p></div>
   </div>
 </section>
 
 <section id="experience" class="experience-section section-shell" aria-labelledby="experience-title">
   <div class="section-heading"><div>
-    <p class="section-kicker">Professional experience</p>
-    <h2 id="experience-title">Selected <span class="text-gradient">professional experience</span></h2>
-    <p>Implementation, integrations and technical support in e-commerce.</p>
+    <h2 id="experience-title">My <span class="text-gradient">work history</span></h2>
   </div></div>
   <div class="experience-layout">
     <div class="experience-timeline">
@@ -97,15 +95,14 @@ image_alt: VeltoWeb - solving technical problems and improving processes
         <span class="experience-period">Dec 2024 – present</span>
         <span class="experience-mark experience-mark--velto" aria-hidden="true"><img src="{{ '/assets/images/favicon.svg' | relative_url }}" alt="" width="32" height="32" loading="lazy"></span>
         <div class="experience-role"><h3>Independent tools and automation</h3><p class="experience-company"><a href="https://www.facebook.com/VeltoWeb" target="_blank" rel="noopener noreferrer">VeltoWeb</a></p></div>
-        <p class="experience-summary">I design apps, extensions, and workflows for everyday work, using AI tools to create and develop them.</p>
+        <p class="experience-summary">I choose the format to fit the task. I plan my finances in a desktop app and write messages with my own keyboard on my phone.</p>
       </li>
     </ol>
     </div>
     <aside class="experience-contact" aria-label="Connect on LinkedIn">
       <span class="experience-contact-icon" aria-hidden="true">in</span>
-      <span class="experience-contact-label">Let's talk</span>
       <h3>Connect on LinkedIn</h3>
-      <p>Let's talk about technical support, implementations, and improving processes.</p>
+      <p>If your team needs help rolling out a tool or integrating an online store, get in touch.</p>
       <a class="button button-primary" href="https://www.linkedin.com/in/wiktorfurmanczyk/" target="_blank" rel="noopener noreferrer">Open profile <span aria-hidden="true">↗</span></a>
       <a class="text-link experience-source experience-source--mobile" href="https://www.linkedin.com/in/wiktorfurmanczyk/details/experience/" target="_blank" rel="noopener noreferrer">Full experience on LinkedIn <span aria-hidden="true">↗</span></a>
     </aside>
@@ -123,7 +120,7 @@ image_alt: VeltoWeb - solving technical problems and improving processes
   </div>
 
   <div class="blog-details">
-    <p>I share progress, ideas, experiments, and lessons from building my own projects. Follow what I am working on and see how each solution takes shape.</p>
+    <p>On Facebook, I share what I’m testing in my apps, what still needs work and why I change particular features.</p>
     <div class="blog-topics" aria-label="Blog topics">
       <span>{% include portfolio-icon.html name='growth' %}Growth</span>
       <span>{% include portfolio-icon.html name='layers' %}Projects</span>
