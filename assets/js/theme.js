@@ -1,6 +1,5 @@
 (() => {
   const key = 'veltoweb.theme';
-  const system = window.matchMedia('(prefers-color-scheme: light)');
   const chromeColor = document.querySelector('meta[name="theme-color"]');
   let choice;
   let button;
@@ -10,7 +9,7 @@
   }
 
   function apply() {
-    const light = choice === 'light' || (choice !== 'dark' && system.matches);
+    const light = choice !== 'dark';
     document.documentElement.dataset.theme = light ? 'light' : 'dark';
     chromeColor.content = light ? '#edf5ff' : '#111512';
     if (button) {
@@ -22,7 +21,6 @@
 
   choice = readChoice();
   apply();
-  system.addEventListener('change', apply);
   window.addEventListener('storage', event => {
     if (event.key === key || event.key === null) {
       choice = readChoice();
