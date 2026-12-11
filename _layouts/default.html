@@ -85,6 +85,7 @@
     <link rel="icon" type="image/png" sizes="48x48" href="{{ '/assets/images/favicon.png' | relative_url }}?v=3">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}?v=3">
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
+    <script src="{{ '/assets/js/site.js' | relative_url }}?v=6" defer></script>
   </head>
   <body class="{{ page.body_class | default: 'standard-page' }}">
 
@@ -114,14 +115,16 @@
     </header>
 
     {% unless page.body_class contains 'privacy-page' %}
-      <aside class="privacy-notice" aria-labelledby="privacy-notice-title" hidden>
-        <h2 id="privacy-notice-title">{{ ui.notice_title }}</h2>
-        <p>{{ ui.notice_text }}</p>
+      <dialog class="privacy-notice" open data-pending closedby="none" aria-labelledby="privacy-notice-title" aria-describedby="privacy-notice-description">
+        <svg class="portfolio-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M12 3 4.5 6v5.5c0 4.4 3 7.7 7.5 9.5 4.5-1.8 7.5-5.1 7.5-9.5V6z"/><path d="m8.7 11.7 2.2 2.2 4.4-4.6"/></svg>
+        <h2 id="privacy-notice-title" tabindex="-1" autofocus>{{ ui.notice_title }}</h2>
+        <p id="privacy-notice-description">{{ ui.notice_text }}</p>
         <div class="notice-actions">
           <a href="{{ ui.privacy_path | relative_url }}">{{ ui.notice_read }}</a>
-          <button type="button" class="button button-primary">{{ ui.notice_dismiss }}</button>
+          <button type="button" class="button button-primary" hidden>{{ ui.notice_accept }}</button>
         </div>
-      </aside>
+        <noscript><p>{{ ui.notice_nojs }}</p></noscript>
+      </dialog>
     {% endunless %}
 
     <main id="content" class="page-content">{{ content }}</main>
@@ -137,6 +140,5 @@
     <a class="back-to-top" href="#content" aria-label="{{ back_to_top_label }}" title="{{ back_to_top_label }}">
       <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="m6 14 6-6 6 6"/></svg>
     </a>
-    <script src="{{ '/assets/js/site.js' | relative_url }}?v=5" defer></script>
   </body>
 </html>

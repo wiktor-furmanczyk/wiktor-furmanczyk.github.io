@@ -30,5 +30,9 @@
       (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     location.href = number + (appleMobile ? '&body=' : '?body=') + encodeURIComponent(body.textContent);
   });
-  if (location.hash === '#prosba-o-kod') open();
+  if (location.hash === '#prosba-o-kod') {
+    const notice = document.querySelector('.privacy-notice[open]');
+    if (notice) notice.addEventListener('close', open, { once: true });
+    else open();
+  }
 })();

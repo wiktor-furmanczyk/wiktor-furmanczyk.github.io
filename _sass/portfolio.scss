@@ -99,16 +99,20 @@ a:focus-visible, button:focus-visible, summary:focus-visible, .sms-form textarea
 .sms-preview-head { color: var(--sage); }
 .sms-privacy, .footer-privacy { color: var(--muted); font-size: .85rem; }
 .sms-privacy { margin: 12px 0 0; line-height: 1.45; }
+html:has(.privacy-notice[open]), body:has(.privacy-notice[open]) { overflow: hidden; overscroll-behavior: none; }
+body:has(.privacy-notice[data-pending]) > :not(.privacy-notice) { visibility: hidden; }
 .privacy-notice {
-  position: fixed; z-index: 110; left: max(12px, env(safe-area-inset-left)); bottom: max(12px, env(safe-area-inset-bottom));
-  width: min(390px, calc(100% - 24px)); max-height: 65vh; overflow-y: auto;
-  padding: 18px 20px; color: var(--text); background: var(--surface);
-  border: 1px solid var(--line); border-radius: 14px; box-shadow: 0 8px 28px rgba(0,0,0,.18);
-  h2 { margin: 0; font-size: 1.15rem; }
-  p { margin: 8px 0 12px; color: var(--muted); font-size: .92rem; line-height: 1.45; }
-  .notice-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 4px 12px; }
+  position: fixed; inset: 0; margin: auto; box-sizing: border-box;
+  width: min(440px, calc(100% - 32px)); max-height: calc(100dvh - 32px); overflow: auto;
+  padding: clamp(22px, 4vw, 34px); color: var(--text); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 24px 80px rgba(0,0,0,.24);
+  &::backdrop { background: rgba(15,26,34,.5); -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); }
+  h2 { margin: 18px 0 0; font-size: clamp(1.55rem, 4vw, 2rem); }
+  p { margin: 12px 0 20px; color: var(--muted); line-height: 1.5; }
+  .notice-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
   a { display: inline-flex; align-items: center; min-height: 44px; color: var(--sage); text-underline-offset: .15em; }
   button { min-height: 44px; cursor: pointer; }
+  button[hidden] { display: none; }
 }
 .sms-privacy a, .footer-privacy, .privacy-page .page-content a { color: var(--sage); text-underline-offset: .15em; }
 .privacy-page .page-content { max-width: 760px; padding-block: calc(var(--header-height) + 32px) 56px; }

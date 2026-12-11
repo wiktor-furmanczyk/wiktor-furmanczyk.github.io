@@ -204,20 +204,27 @@ if (projectGrid && projectDots.length) {
 
 const privacyNotice = document.querySelector('.privacy-notice');
 if (privacyNotice) {
-  const noticeKey = 'veltoweb.privacyNotice.v1';
-  try {
-    privacyNotice.hidden = localStorage.getItem(noticeKey) === 'dismissed';
-  } catch {
-    privacyNotice.hidden = false;
+  const noticeKey = 'veltoweb.privacyAcknowledgement.v1';
+  let acknowledged = false;
+  function syncNotice() {
+    try { acknowledged = localStorage.getItem(noticeKey) === 'accepted'; } catch { /* Use this page's choice. */ }
+    if (!acknowledged && !privacyNotice.open) privacyNotice.showModal();
+    if (acknowledged && privacyNotice.open) privacyNotice.close();
   }
-  privacyNotice.querySelector('button').addEventListener('click', () => {
-    privacyNotice.hidden = true;
-    try { localStorage.setItem(noticeKey, 'dismissed'); } catch { /* Storage is optional. */ }
+  privacyNotice.removeAttribute('open');
+  privacyNotice.removeAttribute('data-pending');
+  const accept = privacyNotice.querySelector('button');
+  accept.hidden = false;
+  privacyNotice.addEventListener('cancel', event => event.preventDefault());
+  accept.addEventListener('click', () => {
+    acknowledged = true;
+    try { localStorage.setItem(noticeKey, 'accepted'); } catch { /* Storage is optional. */ }
+    privacyNotice.close();
   });
+  syncNotice();
+  window.addEventListener('pageshow', syncNotice);
   window.addEventListener('storage', event => {
-    if (event.key === noticeKey || event.key === null) {
-      privacyNotice.hidden = event.newValue === 'dismissed';
-    }
+    if (event.key === noticeKey || event.key === null) syncNotice();
   });
 }
 const verticalTracks = document.querySelectorAll('.vertical-track');

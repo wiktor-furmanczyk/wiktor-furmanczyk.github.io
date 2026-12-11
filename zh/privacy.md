@@ -27,7 +27,7 @@ body_class: standard-page privacy-page
 
 网站由 GitHub Pages 托管。为了保障安全，GitHub 会记录访客的 IP 地址。[GitHub 关于访客数据的说明](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection)。
 
-浏览器会记住你选择的主题，以及你是否已关闭隐私提示。打开项目展示后，浏览器会在当前标签页的会话中保存访问码，并在切换语言时临时记录滚动位置。
+浏览器会记住你选择的主题，以及你是否已确认阅读隐私说明。打开项目展示后，浏览器会在当前标签页的会话中保存访问码，并在切换语言时临时记录滚动位置。
 
 ## 你的权利
 
