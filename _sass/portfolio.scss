@@ -121,6 +121,23 @@ body:has(.privacy-notice[data-pending]) > :not(.privacy-notice) { visibility: hi
   button { min-height: 44px; cursor: pointer; }
   button[hidden] { display: none; }
 }
+@media (max-width: 760px), (hover: none) and (pointer: coarse) {
+  @supports (height: 100svh) {
+    .sms-dialog, .privacy-notice {
+      // Center within the space available with the browser toolbar visible.
+      top: 50svh;
+      bottom: auto;
+      margin-block: 0;
+      transform: translateY(-50%);
+      max-height: calc(100svh - 32px);
+    }
+    .sms-dialog::backdrop, .privacy-notice::backdrop {
+      // Cover the expanded viewport throughout the toolbar animation.
+      inset: -8px -8px auto;
+      height: calc(100lvh + 16px);
+    }
+  }
+}
 .sms-privacy a, .footer-privacy, .privacy-page .page-content a { color: var(--sage); text-underline-offset: .15em; }
 .privacy-page .page-content { max-width: 760px; padding-block: calc(var(--header-height) + 32px) 56px; }
 .privacy-page .page-content h2 { margin-top: 1.4em; font-size: clamp(1.35rem, 3vw, 1.8rem); }
