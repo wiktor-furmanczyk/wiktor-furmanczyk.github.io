@@ -7,24 +7,36 @@
   const descriptions = cards.map(card => card.querySelector('p').textContent);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let selected = 0;
+  let timer;
+  let started = false;
+  const status = demo.querySelector('.demo-status');
+  const durations = [1400, 2050, 1550];
   function show(index, animate) {
+    clearTimeout(timer);
     selected = index;
     controls.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
     flows.forEach((flow, i) => { flow.hidden = i !== index; });
     demo.querySelector('.demo-description').textContent = descriptions[index];
+    demo.querySelector('.demo-title').textContent = flows[index].dataset.title;
     const steps = [...flows[index].children];
-    steps.forEach(step => step.getAnimations().forEach(animation => animation.cancel()));
-    if (!animate || reduced.matches) return;
-    steps.forEach((step, i) => {
-      step.animate([{ opacity: .35, transform: 'translateY(4px)' }, { opacity: 1, transform: 'none' }],
-        { duration: 300, delay: i * 320, fill: 'backwards', easing: 'ease-out' });
-      step.animate([{ borderColor: 'var(--sage)' }, { borderColor: 'var(--line)' }],
-        { duration: 650, delay: i * 320 });
-    });
-    const result = flows[index].querySelector('.demo-result');
-    result.getAnimations().forEach(animation => animation.cancel());
-    result.animate([{ clipPath: 'inset(0 100% 0 0)' }, { clipPath: 'inset(0)' }],
-      { duration: 460, delay: 640, fill: 'backwards', easing: 'ease-out' });
+    const instant = reduced.matches;
+    for (const step of steps) step.dataset.state = instant ? 'done' : 'waiting';
+    status.textContent = instant ? demo.dataset.ready : '';
+    if (!animate || instant) return;
+    started = true;
+    function advance(i) {
+      if (i > 0) steps[i-1].dataset.state = 'done';
+      if (i === steps.length) {
+        status.textContent = demo.dataset.ready;
+        return;
+      }
+      const step = steps[i];
+      step.dataset.state = 'working';
+      step.style.setProperty('--step-time', durations[i] + 'ms');
+      status.textContent = step.dataset.working + '…';
+      timer = setTimeout(() => advance(i+1), durations[i]);
+    }
+    advance(0);
   }
   cards.forEach((card, index) => {
     const heading = card.querySelector('h3');
@@ -42,20 +54,15 @@
   demo.hidden = false;
   demo.querySelector('.demo-replay').addEventListener('click', () => show(selected, true));
   show(0, false);
-
-  const art = document.querySelector('.hero-art');
-  const signal = document.createElement('span');
-  signal.className = 'workstation-signal';
-  signal.setAttribute('aria-hidden', 'true');
-  art.append(signal);
+  reduced.addEventListener('change', () => show(selected, true));
   const entrance = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
+      if (entry.target === demo && !started) show(selected, true);
       entry.target.classList.add('signal-arrived');
       entrance.unobserve(entry.target);
     }
   }, { threshold: .22 });
-  entrance.observe(art);
   entrance.observe(document.querySelector('.blog-art'));
   entrance.observe(demo);
 

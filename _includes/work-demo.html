@@ -1,11 +1,14 @@
 {% assign demo = site.data.work_demos[include.language] %}
-<div class="work-demo" hidden>
-  <div class="work-demo-bar"><strong>{{ demo.label }}</strong><button class="demo-replay" type="button">{{ demo.replay }} <span aria-hidden="true">↻</span></button></div>
+<div class="work-demo" data-ready="{{ demo.ready }}" data-lights="{{ demo.lights }}" hidden>
+  <div class="work-demo-bar"><h3 class="demo-title"></h3><strong>{{ demo.label }}</strong></div>
   <p class="demo-description"></p>
   {% for scene in demo.scenes %}
-  <ol class="demo-flow" data-scene="{{ forloop.index }}" hidden>
-    {% for step in scene %}<li><strong>{{ step[0] }}</strong><span>{{ step[1] }}</span>{% if forloop.last %}<i class="demo-result" aria-hidden="true"><i></i><i></i><i></i></i>{% endif %}</li>{% endfor %}
+  {% assign scene_index = forloop.index0 %}
+  <ol class="demo-flow" data-scene="{{ forloop.index }}" data-title="{{ demo.titles[scene_index] }}" hidden>
+    {% for step in scene %}{% assign phase = scene_index | times: 3 | plus: forloop.index0 %}<li data-working="{{ demo.working[phase] }}"><strong>{{ step[0] }}</strong><span>{{ step[1] }}</span>{% if forloop.last %}<i class="demo-result" aria-hidden="true"><i></i><i></i><i></i></i>{% endif %}</li>{% endfor %}
   </ol>
   {% endfor %}
+  <div class="demo-controls"><button class="demo-replay" type="button">{{ demo.replay }} <span aria-hidden="true">↻</span></button><span class="demo-status" role="status"></span></div>
 </div>
-<script src="{{ '/assets/js/home-motion.js' | relative_url }}?v=1" defer></script>
+<script src="{{ '/assets/js/grid-lights.js' | relative_url }}" defer></script>
+<script src="{{ '/assets/js/home-motion.js' | relative_url }}?v=2" defer></script>

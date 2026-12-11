@@ -1,5 +1,9 @@
 pl:
-  label: Przykładowy przebieg
+  label: Symulacja
+  titles: ["Od wiadomości do terminu", "Od tematu do listy filmów", "Ile zostaje ze zlecenia?", "Od dyktowania do wiadomości"]
+  working: ["Odczytuję wiadomość", "Sprawdzam kalendarz", "Zapisuję termin", "Odczytuję temat", "Wyszukuję filmy", "Porównuję wyniki", "Odczytuję zlecenie", "Sumuję koszty", "Obliczam wynik", "Rozpoznaję mowę", "Poprawiam pisownię", "Składam wiadomość"]
+  ready: Gotowe
+  lights: Ruch świateł na siatce
   replay: Powtórz przykład
   scenes:
     - [["Wiadomość", "„Czy jutro po 16 jest wolny termin?”"], ["Kalendarz", "Wolny termin o 16.30."], ["Rezerwacja", "Klient potwierdza. Termin zapisany."]]
@@ -7,7 +11,11 @@ pl:
     - [["Zlecenie", "Montaż mebli · 650 zł"], ["Koszty", "Materiały 140 zł + dojazd 40 zł"], ["Wynik", "Po odjęciu kosztów zostaje 470 zł."]]
     - [["Dyktowanie", "„będę jutro po 16”"], ["Tryb klawiatury", "Popraw pisownię"], ["Wiadomość", "„Będę jutro po 16.00.”"]]
 en:
-  label: Example workflow
+  label: Simulation
+  titles: ["From message to booking", "From topic to shortlist", "What’s left after costs?", "From dictation to message"]
+  working: ["Reading the message", "Checking the calendar", "Booking the slot", "Reading the topic", "Searching for videos", "Comparing matches", "Reading the job", "Adding up costs", "Calculating the result", "Recognizing speech", "Correcting spelling", "Composing the message"]
+  ready: Complete
+  lights: Moving grid lights
   replay: Replay example
   scenes:
     - [["Message", "“Any appointments after 4 tomorrow?”"], ["Calendar", "A slot is available at 4:30 pm."], ["Booking", "The customer confirms. Appointment booked."]]
@@ -15,7 +23,11 @@ en:
     - [["Job", "Furniture assembly · PLN 650"], ["Costs", "PLN 140 for materials + PLN 40 for travel"], ["Result", "PLN 470 left after costs."]]
     - [["Dictation", "“ill be there tomorrow after four”"], ["Keyboard mode", "Correct spelling"], ["Message", "“I’ll be there tomorrow after four.”"]]
 zh:
-  label: 流程示例
+  label: 流程模拟
+  titles: ["从消息到预约", "从主题到视频清单", "扣除成本后还剩多少？", "从口述到消息"]
+  working: ["正在读取消息", "正在查询日历", "正在保存预约", "正在读取主题", "正在搜索视频", "正在比较结果", "正在读取订单", "正在汇总成本", "正在计算收益", "正在识别语音", "正在校对文字", "正在生成消息"]
+  ready: 已完成
+  lights: 网格灯光动画
   replay: 重新播放
   scenes:
     - [["消息", "“明天下午四点以后有空吗？”"], ["日历", "下午四点半有空。"], ["预约", "客户确认，预约已记录。"]]
