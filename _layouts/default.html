@@ -2,6 +2,7 @@
 <html data-theme="light" lang="{{ page.lang | default: site.lang | default: 'pl-PL' }}">
   <head>
     <meta charset="utf-8">
+    <meta name="referrer" content="no-referrer">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="theme-color" content="#edf5ff">
     <script src="{{ '/assets/js/theme.js' | relative_url }}?v=2"></script>
@@ -85,7 +86,7 @@
     <link rel="icon" type="image/png" sizes="48x48" href="{{ '/assets/images/favicon.png' | relative_url }}?v=3">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}?v=3">
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-    <script src="{{ '/assets/js/analytics.js' | relative_url }}" defer></script>
+    <script src="{{ '/assets/js/analytics.js' | relative_url }}?v=2" defer></script>
     {% if page.body_class contains 'privacy-page' %}
       <script src="{{ '/assets/js/site.js' | relative_url }}?v=7" defer></script>
     {% else %}

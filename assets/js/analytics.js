@@ -28,16 +28,22 @@
       analytics_storage: 'granted', ad_storage: 'denied',
       ad_user_data: 'denied', ad_personalization: 'denied'
     });
+    const page = {
+      page_location: document.querySelector('link[rel="canonical"]').href,
+      page_referrer: ''
+    };
+    gtag('set', page);
     gtag('js', new Date());
     gtag('config', id, {
-      page_location: document.querySelector('link[rel="canonical"]').href,
-      page_referrer: '',
+      ...page,
+      send_page_view: false,
       allow_google_signals: false,
       allow_ad_personalization_signals: false,
       cookie_domain: 'none',
       cookie_expires: 60 * 60 * 24 * 90,
       cookie_update: false
     });
+    gtag('event', 'page_view', { ...page, send_to: id });
     const tag = document.createElement('script');
     tag.async = true;
     tag.referrerPolicy = 'no-referrer';
