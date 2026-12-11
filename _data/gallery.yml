@@ -8,6 +8,9 @@ pl:
   sms_preview: Treść SMS-a
   sms_ending: Poproszę o kod dostępu do portfolio.
   sms_open: Otwórz SMS
+  privacy_label: Prywatność
+  privacy_path: /privacy/
+  sms_privacy: Numer otrzymam po wysłaniu SMS-a. Użyję go tylko w sprawie dostępu do portfolio.
   close: Zamknij
   album: Galeria projektu
   locked: Galeria jest dostępna po wpisaniu kodu.
@@ -59,6 +62,9 @@ en:
   sms_preview: Text message
   sms_ending: Could you send me the access code for your portfolio?
   sms_open: Open messages
+  privacy_label: Privacy
+  privacy_path: /en/privacy/
+  sms_privacy: I receive your number when you send the text. I’ll use it only to contact you about portfolio access.
   close: Close
   album: Project gallery
   locked: Enter an access code to see the gallery.
@@ -110,6 +116,9 @@ zh:
   sms_preview: 短信内容
   sms_ending: 可以发给我作品集的访问码吗？
   sms_open: 打开短信
+  privacy_label: 隐私说明
+  privacy_path: /zh/privacy/
+  sms_privacy: 发送短信后我才会收到你的号码，仅用于与你联系作品集访问事宜。
   close: 关闭
   album: 项目图库
   locked: 输入访问码即可查看图库。

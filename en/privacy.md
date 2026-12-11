@@ -1,0 +1,34 @@
+---
+layout: default
+title: Privacy
+description: How VeltoWeb handles portfolio access requests and what is stored when you visit.
+permalink: /en/privacy/
+lang: en-US
+body_class: standard-page privacy-page
+---
+
+# Privacy
+
+I’m Wiktor Furmańczyk (VeltoWeb), the controller of personal data used to handle portfolio enquiries. You can text me about privacy at [+48 690 531 704](sms:+48690531704).
+
+## When you request an access code
+
+The form drafts a message on your device. “Open messages” takes the draft to your messaging app, where you can edit it. I receive your phone number, message and any details you share about yourself only when you send the text. Sharing these details is voluntary. If you leave without sending, I won’t receive your request.
+
+I use your number only to answer your request, send the code and follow up about your access if needed. I don’t share numbers with other people or businesses for their own purposes. Mobile operators handle delivery. I don’t use your correspondence for advertising.
+
+My legal basis is my legitimate interest in handling access requests and related correspondence (Article 6(1)(f) GDPR). How long I keep the number and messages depends on how long they are needed to handle the request and follow up about the access granted.
+
+## Visitor statistics
+
+Google Analytics 4 (GA4) is currently off. If I enable it, I’ll use it only with your consent to see whether people visit the portfolio and how many visits it receives. I won’t use these statistics for advertising or send phone numbers or text messages to GA4.
+
+## Hosting and browser storage
+
+GitHub Pages hosts the site. GitHub logs visitors’ IP addresses for security. [GitHub’s visitor data notice](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection).
+
+Your browser remembers the theme you choose. It also keeps the access code for the tab’s session after you open the gallery and briefly saves your scroll position when you change languages.
+
+## Your rights
+
+You can ask me to give you access to your data, correct it, delete it or restrict its processing. You can also object to processing on grounds relating to your situation and lodge a complaint with the [Polish data protection authority](https://uodo.gov.pl/). You can contact me in the same text conversation.

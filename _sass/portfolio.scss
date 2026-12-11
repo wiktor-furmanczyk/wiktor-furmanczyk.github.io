@@ -97,6 +97,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible, .sms-form textarea
 .sms-form label, .experience-contact p { color: var(--muted); }
 .sms-preview { background: #202b23; border-color: var(--sage); }
 .sms-preview-head { color: var(--sage); }
+.sms-privacy, .footer-privacy { color: var(--muted); font-size: .85rem; }
+.sms-privacy { margin: 12px 0 0; line-height: 1.45; }
+.sms-privacy a, .footer-privacy, .privacy-page .page-content a { color: var(--sage); text-underline-offset: .15em; }
+.privacy-page .page-content { max-width: 760px; padding-block: calc(var(--header-height) + 32px) 56px; }
+.privacy-page .page-content h2 { margin-top: 1.4em; font-size: clamp(1.35rem, 3vw, 1.8rem); }
 
 .portfolio-icon, .blog-topics .portfolio-icon {
   display: block; flex: none; width: 38px; height: 38px; padding: 7px;

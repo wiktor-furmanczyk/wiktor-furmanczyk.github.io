@@ -119,6 +119,7 @@
       <div class="shell footer-minimal">
         <a class="brand footer-brand" href="{{ home_url | relative_url }}" aria-label="{{ home_aria }}">Velto<span>Web</span></a>
         <p>{{ footer_description }}</p>
+        <a class="footer-privacy" href="{{ ui.privacy_path | relative_url }}">{{ ui.privacy_label }}</a>
         <small>© {{ site.time | date: '%Y' }} Wiktor Furmańczyk · VeltoWeb</small>
       </div>
     </footer>

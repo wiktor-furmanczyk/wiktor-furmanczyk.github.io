@@ -12,5 +12,6 @@
       <p class="sms-body" aria-labelledby="sms-label">{{ copy.sms_ending }}</p>
     </div>
     <button class="button sms-launch" type="submit">{{ copy.sms_open }} <span aria-hidden="true">↗</span></button>
+    <p class="sms-privacy">{{ copy.sms_privacy }} <a href="{{ copy.privacy_path | relative_url }}">{{ copy.privacy_label }}</a></p>
   </form>
 </dialog>
