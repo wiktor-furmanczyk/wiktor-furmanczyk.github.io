@@ -42,7 +42,7 @@ image_alt: VeltoWeb - solving technical problems and improving processes
   </div>
   <div class="about-strengths" aria-label="My areas of experience">
     <div class="about-strength">{% include portfolio-icon.html name='process' %}<h3>Customer conversations and bookings</h3><p>My booking assistant talks with customers and arranges a time for their appointment.</p></div>
-    <div class="about-strength">{% include portfolio-icon.html name='analysis' %}<h3>Finding content</h3><p>In YouTube Hunter, I set a topic and filters. The app searches for videos through the API and helps me choose which ones to watch.</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='analysis' %}<h3>Finding videos</h3><p>In YouTube Hunter, I set a topic and filters. The app searches for videos through the API and helps me choose which ones to watch.</p></div>
     <div class="about-strength">{% include portfolio-icon.html name='layers' %}<h3>Data and finances</h3><p>Finance Manager brings my jobs, costs and payments together. I can see what I earn on a job and which documents I still need to send to my accountant.</p></div>
     <div class="about-strength">{% include portfolio-icon.html name='mobile' %}<h3>Mobile apps</h3><p>On Android, I use my own keyboard to dictate or edit a message. I’m building a separate app for conversations with people who speak another language.</p></div>
   </div>

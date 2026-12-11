@@ -41,7 +41,7 @@ image_alt: VeltoWeb - rozwiązuję problemy techniczne i usprawniam procesy
   </div>
   <div class="about-strengths" aria-label="Moje obszary doświadczenia">
     <div class="about-strength">{% include portfolio-icon.html name='process' %}<h3>Rozmowy i rezerwacje</h3><p>Asystent rezerwacji prowadzi rozmowę z klientem i ustala z nim termin usługi.</p></div>
-    <div class="about-strength">{% include portfolio-icon.html name='analysis' %}<h3>Wyszukiwanie treści</h3><p>W YouTube Hunter określam temat i filtry. Aplikacja wyszukuje filmy przez API i pomaga mi wybrać te warte obejrzenia.</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='analysis' %}<h3>Wyszukiwanie filmów</h3><p>W YouTube Hunter określam temat i filtry. Aplikacja wyszukuje filmy przez API i pomaga mi wybrać te warte obejrzenia.</p></div>
     <div class="about-strength">{% include portfolio-icon.html name='layers' %}<h3>Dane i finanse</h3><p>W Finance Managerze łączę dane o zleceniach, kosztach i płatnościach. Widzę, ile zarabiam na zleceniu i które dokumenty czekają na przekazanie księgowej.</p></div>
     <div class="about-strength">{% include portfolio-icon.html name='mobile' %}<h3>Aplikacje mobilne</h3><p>Na Androidzie używam własnej klawiatury, żeby podyktować lub poprawić wiadomość. Osobną aplikację tworzę do rozmów z osobami mówiącymi w innym języku.</p></div>
   </div>

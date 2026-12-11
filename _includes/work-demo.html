@@ -14,7 +14,11 @@
     {% endfor %}
   </ol>
   {% endfor %}
-  <div class="demo-controls"><button class="demo-next demo-replay" type="button">{{ demo.next }} <span class="demo-count"></span> →</button><button class="demo-repeat demo-replay" type="button">{{ demo.replay }} <span aria-hidden="true">↻</span></button><span class="demo-status" role="status"></span></div>
+  <div class="demo-controls">
+    <button class="demo-next demo-replay" type="button"><span class="action-icon" aria-hidden="true">→</span>{{ demo.next }} <span class="demo-count"></span></button>
+    <button class="demo-repeat demo-replay" type="button"><span class="action-icon" aria-hidden="true">↻</span>{{ demo.replay }}</button>
+    <span class="demo-status" role="status"></span>
+  </div>
 </div>
 <svg class="reading-beam" aria-hidden="true" focusable="false" viewBox="0 0 20 500" preserveAspectRatio="none">
   <defs><path id="reading-circuit" pathLength="1000" d="M5 0V73l9 9v49l-9 9v94l10 10v40l-10 10v77l8 8v55l-8 8v58"/></defs>

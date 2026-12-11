@@ -42,7 +42,7 @@ image_alt: VeltoWeb：解决技术问题并改进工作流程
   </div>
   <div class="about-strengths" aria-label="我的经验领域">
     <div class="about-strength">{% include portfolio-icon.html name='process' %}<h3>客户沟通与预约</h3><p>预约助手负责与客户交谈，并与客户约定服务时间。</p></div>
-    <div class="about-strength">{% include portfolio-icon.html name='analysis' %}<h3>查找内容</h3><p>在 YouTube Hunter 中设好主题和筛选条件后，应用会通过 API 搜索视频，帮我挑出值得看的内容。</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='analysis' %}<h3>查找视频</h3><p>在 YouTube Hunter 中设好主题和筛选条件后，应用会通过 API 搜索视频，帮我挑出值得看的内容。</p></div>
     <div class="about-strength">{% include portfolio-icon.html name='layers' %}<h3>数据与财务</h3><p>我用 Finance Manager 汇总每单业务的成本和收付款记录，查看这单业务赚了多少，以及哪些凭证还需要交给会计。</p></div>
     <div class="about-strength">{% include portfolio-icon.html name='mobile' %}<h3>移动应用</h3><p>在 Android 上，我用自己开发的键盘口述或修改消息。我还在开发另一款应用，用于和说不同语言的人交流。</p></div>
   </div>
