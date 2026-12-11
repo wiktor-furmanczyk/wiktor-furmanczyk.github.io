@@ -15,7 +15,9 @@
     window['ga-disable-' + id] = !granted;
     if (!granted) {
       for (const name of ['_ga', '_ga_' + id.slice(2)]) {
-        document.cookie = name + '=; Path=/; Max-Age=0; SameSite=Lax';
+        const expired = name + '=; Path=/; Max-Age=0; SameSite=Lax';
+        document.cookie = expired;
+        document.cookie = expired + '; Domain=' + location.hostname;
       }
       if (started) location.reload();
       return;
@@ -32,9 +34,7 @@
       page_location: document.querySelector('link[rel="canonical"]').href,
       page_referrer: ''
     };
-    gtag('set', page);
-    gtag('js', new Date());
-    gtag('config', id, {
+    const settings = {
       ...page,
       send_page_view: false,
       allow_google_signals: false,
@@ -42,7 +42,10 @@
       cookie_domain: 'none',
       cookie_expires: 60 * 60 * 24 * 90,
       cookie_update: false
-    });
+    };
+    gtag('set', settings);
+    gtag('js', new Date());
+    gtag('config', id, settings);
     gtag('event', 'page_view', { ...page, send_to: id });
     const tag = document.createElement('script');
     tag.async = true;
