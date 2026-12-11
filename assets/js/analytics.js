@@ -1,6 +1,6 @@
 (() => {
   const id = 'G-HTF9S3GZJJ';
-  const key = 'veltoweb.analytics.v1';
+  const key = 'veltoweb.analytics.v2';
   const choice = document.querySelector('[data-analytics-choice]');
   const notice = document.querySelector('.privacy-notice');
   let started = false;
@@ -47,6 +47,12 @@
     gtag('js', new Date());
     gtag('config', id, settings);
     gtag('event', 'page_view', { ...page, send_to: id });
+    const enabled = () => !window['ga-disable-' + id];
+    import('./portfolio-interactions.js?v=1').then(({ trackPortfolio }) => {
+      if (enabled()) trackPortfolio((name, params) => {
+        gtag('event', name, { ...page, ...params, send_to: id });
+      }, enabled);
+    });
     const tag = document.createElement('script');
     tag.async = true;
     tag.referrerPolicy = 'no-referrer';

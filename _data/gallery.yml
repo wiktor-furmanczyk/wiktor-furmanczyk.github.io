@@ -10,8 +10,8 @@ pl:
   sms_open: Otwórz SMS
   privacy_label: Prywatność
   notice_title: Twoja prywatność
-  notice_text: Zapoznaj się z polityką prywatności. Jeśli chcesz, możesz pomóc mi policzyć odwiedziny w Google Analytics. Portfolio działa przy obu ustawieniach.
-  analytics_choice: Zgadzam się na statystyki odwiedzin (GA4)
+  notice_text: Zapoznaj się z polityką prywatności. Za Twoją zgodą Google Analytics policzy odsłony i kliknięcia oraz zmierzy przewijanie i czas przy sekcjach. Portfolio działa przy obu ustawieniach.
+  analytics_choice: Zgadzam się na pomiar odwiedzin i interakcji
   notice_read: Polityka prywatności
   notice_accept: Akceptuję i przechodzę dalej
   notice_nojs: Aby potwierdzić i otworzyć portfolio, włącz JavaScript w przeglądarce.
@@ -70,8 +70,8 @@ en:
   sms_open: Open messages
   privacy_label: Privacy
   notice_title: Your privacy
-  notice_text: Please read the privacy policy. If you like, you can help me count visits using Google Analytics. You can browse the portfolio with either setting.
-  analytics_choice: Allow visitor statistics (GA4)
+  notice_text: Please read the privacy policy. With your permission, Google Analytics measures visits, button clicks, scroll depth and time spent viewing sections. You can browse the portfolio with either setting.
+  analytics_choice: Allow visit and interaction statistics
   notice_read: Privacy policy
   notice_accept: Accept and continue
   notice_nojs: Enable JavaScript in your browser to confirm and open the portfolio.
@@ -130,8 +130,8 @@ zh:
   sms_open: 打开短信
   privacy_label: 隐私说明
   notice_title: 你的隐私
-  notice_text: 请先阅读隐私说明。你可以选择允许我使用 Google Analytics 统计访问次数。无论是否同意，都能浏览作品集。
-  analytics_choice: 同意访问统计（GA4）
+  notice_text: 请先阅读隐私说明。经你同意，我会用 Google Analytics 统计访问次数、按钮点击、滚动深度以及各板块的可见时长。无论是否同意，都能浏览作品集。
+  analytics_choice: 同意访问和互动统计
   notice_read: 查看隐私说明
   notice_accept: 接受并继续
   notice_nojs: 请启用浏览器的 JavaScript 以确认并打开作品集。

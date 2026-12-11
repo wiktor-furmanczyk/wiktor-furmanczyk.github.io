@@ -21,7 +21,7 @@ My legal basis is my legitimate interest in handling access requests and related
 
 ## Visitor statistics
 
-With your consent (Article 6(1)(a) GDPR), I use Google Analytics 4 to count visits and see which pages people view. Google Ireland Limited receives the page address without query parameters, browser and device information, and a pseudonymous identifier from `_ga` cookies. I set these cookies to expire after 90 days. I do not use analytics for advertising or send phone numbers, form entries, text messages or access codes to GA4.
+With your consent (Article 6(1)(a) GDPR), I use Google Analytics 4 to count visits, button clicks and scroll milestones (25%, 50%, 75% and 100%). I also measure how many seconds a section occupies the centre of the screen in the active tab. Timing pauses after one minute without interaction and resumes on activity. Reports use section and button names. Google Ireland Limited receives the page address without query parameters, browser and device information, and a pseudonymous identifier from `_ga` cookies. I set these cookies to expire after 90 days. I do not use analytics for advertising or send phone numbers, form entries, text messages or access codes to GA4.
 
 You can use the control below to allow statistics or withdraw consent for future measurements in this browser at any time. [How Google processes data](https://policies.google.com/technologies/partner-sites?hl=en).
 

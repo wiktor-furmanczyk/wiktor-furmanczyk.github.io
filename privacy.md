@@ -21,7 +21,7 @@ Podstawą przetwarzania jest mój prawnie uzasadniony interes w obsłudze próś
 
 ## Statystyki odwiedzin
 
-Za Twoją zgodą (art. 6 ust. 1 lit. a RODO) używam Google Analytics 4, żeby policzyć wizyty i sprawdzić, które strony są oglądane. Google Ireland Limited otrzymuje adres oglądanej strony bez parametrów, informacje o przeglądarce i urządzeniu oraz pseudonimowy identyfikator z plików cookie `_ga`. Ustawiam te pliki na 90 dni. Statystyki nie służą reklamom. Do GA4 nie wysyłam numerów telefonu, treści formularza, SMS-ów ani kodów dostępu.
+Za Twoją zgodą (art. 6 ust. 1 lit. a RODO) używam Google Analytics 4, żeby policzyć odwiedziny, kliknięcia w przyciski i osiągnięte progi przewijania (25%, 50%, 75% i 100%). Mierzę też, przez ile sekund dana sekcja znajduje się na środku ekranu w aktywnej karcie. Po minucie bez interakcji pomiar czasu zatrzymuje się do kolejnej aktywności. Do raportu trafiają nazwy sekcji i przycisków. Google Ireland Limited otrzymuje adres oglądanej strony bez parametrów, informacje o przeglądarce i urządzeniu oraz pseudonimowy identyfikator z plików cookie `_ga`. Ustawiam te pliki na 90 dni. Statystyki nie służą reklamom. Do GA4 nie wysyłam numerów telefonu, treści formularza, SMS-ów ani kodów dostępu.
 
 Wybór jest dobrowolny. Poniżej możesz w każdej chwili włączyć statystyki lub wycofać zgodę na kolejne pomiary w tej przeglądarce. [Jak Google przetwarza dane](https://policies.google.com/technologies/partner-sites?hl=pl).
 
