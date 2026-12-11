@@ -2,13 +2,12 @@
   const notice = document.querySelector('.privacy-notice');
   const main = document.querySelector('main');
   const template = main.querySelector('#portfolio-content');
-  const preview = main.querySelector('.privacy-preview');
   const siteScript = document.currentScript.dataset.siteScript;
   const key = 'veltoweb.privacyAcknowledgement.v1';
   const accept = notice.querySelector('button');
   const backdropRepair = document.createElement('style');
   backdropRepair.textContent = 'dialog.privacy-notice:modal::backdrop { -webkit-backdrop-filter: blur(6px) !important; backdrop-filter: blur(6px) !important; }';
-  let content = template.content;
+  let liveContent;
   let initialized = false;
   let locked = false;
   let checkTimer;
@@ -21,12 +20,27 @@
     catch { return false; }
   }
 
+  function renderPreview() {
+    // Use the public layout, without running gallery scripts or mounting an unlocked album.
+    const preview = template.content.cloneNode(true);
+    preview.querySelectorAll('script, dialog, iframe').forEach(node => node.remove());
+    const words = document.createTreeWalker(preview, NodeFilter.SHOW_TEXT);
+    while (words.nextNode()) {
+      // Preserve word widths and wrapping without displaying the original copy.
+      words.currentNode.data = words.currentNode.data.replace(/[\p{L}\p{N}]+/gu, word => Array.from(word).reverse().join(''));
+    }
+    preview.querySelectorAll('.gallery-code, .gallery-more').forEach(node => { node.hidden = false; });
+    const extra = preview.querySelector('.gallery-reveal');
+    if (extra) extra.inert = true;
+    main.replaceChildren(preview);
+  }
+
   function restoreGate() {
     if (!main.isConnected) document.body.insertBefore(main, document.querySelector('.site-footer'));
-    if (preview.parentNode !== main) main.replaceChildren(preview);
-    if (preview.className !== 'privacy-preview') preview.className = 'privacy-preview';
-    if (getComputedStyle(preview).filter !== 'blur(8px)') {
-      preview.style.setProperty('filter', 'blur(8px)', 'important');
+    if (!main.inert) main.inert = true;
+    main.classList.add('privacy-preview');
+    if (getComputedStyle(main).filter !== 'blur(8px)') {
+      main.style.setProperty('filter', 'blur(8px)', 'important');
     }
     if (!notice.isConnected) document.body.insertBefore(notice, main);
     if (notice.className !== 'privacy-notice') notice.className = 'privacy-notice';
@@ -45,9 +59,10 @@
     if (!locked) {
       if (initialized) {
         main.querySelectorAll('dialog[open]').forEach(dialog => dialog.close());
-        content = document.createDocumentFragment();
-        while (main.firstChild) content.append(main.firstChild);
+        liveContent = document.createDocumentFragment();
+        while (main.firstChild) liveContent.append(main.firstChild);
       }
+      renderPreview();
       locked = true;
       checkTimer = window.setInterval(sync, 500);
     }
@@ -60,10 +75,13 @@
     backdropRepair.remove();
     locked = false;
     if (notice.open) notice.close();
-    main.replaceChildren(initialized ? content : document.importNode(content, true));
+    main.replaceChildren(liveContent || document.importNode(template.content, true));
+    liveContent = null;
+    main.classList.remove('privacy-preview');
+    main.style.removeProperty('filter');
+    main.inert = false;
     if (!initialized) {
       initialized = true;
-      content = null;
       const script = document.createElement('script');
       script.src = siteScript;
       document.head.append(script);

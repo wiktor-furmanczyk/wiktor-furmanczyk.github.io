@@ -99,13 +99,11 @@ a:focus-visible, button:focus-visible, summary:focus-visible, .sms-form textarea
 .sms-preview-head { color: var(--sage); }
 .sms-privacy, .footer-privacy { color: var(--muted); font-size: .85rem; }
 .sms-privacy { margin: 12px 0 0; line-height: 1.45; }
-html:has(.privacy-notice[open]), body:has(.privacy-notice[open]) { overflow: hidden; overscroll-behavior: none; }
+html:has(.privacy-notice[open]) { overscroll-behavior-y: contain; }
 body:has(.privacy-notice[data-pending]) > :not(.privacy-notice) { visibility: hidden; }
-.privacy-preview {
-  min-height: 100vh;
-  background: url("../images/hero-workstation-768.webp") no-repeat 75% 30% / min(60vw, 680px),
-              linear-gradient(125deg, var(--surface), var(--bg-deep) 75%);
-  filter: blur(8px); pointer-events: none;
+.privacy-preview { filter: blur(8px); pointer-events: none; user-select: none; }
+@media (max-width: 760px) {
+  .privacy-preview .experience-list.vertical-track > li:nth-child(n + 3) { display: none; }
 }
 .privacy-notice {
   position: fixed; inset: 0; margin: auto; box-sizing: border-box;
