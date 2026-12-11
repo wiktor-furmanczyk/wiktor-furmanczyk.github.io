@@ -45,6 +45,7 @@ image_alt: VeltoWeb - rozwiązuję problemy techniczne i usprawniam procesy
     <div class="about-strength">{% include portfolio-icon.html name='layers' %}<h3>Dane i finanse</h3><p>W Finance Managerze łączę dane o zleceniach, kosztach i płatnościach. Widzę, ile zarabiam na zleceniu i które dokumenty czekają na przekazanie księgowej.</p></div>
     <div class="about-strength">{% include portfolio-icon.html name='mobile' %}<h3>Aplikacje mobilne</h3><p>Na Androidzie używam własnej klawiatury, żeby podyktować lub poprawić wiadomość. Osobną aplikację tworzę do rozmów z osobami mówiącymi w innym języku.</p></div>
   </div>
+  {% include work-demo.html language="pl" %}
 </section>
 
 <section id="doswiadczenie" class="experience-section section-shell" aria-labelledby="experience-title">

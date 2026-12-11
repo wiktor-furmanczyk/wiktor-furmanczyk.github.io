@@ -1,0 +1,11 @@
+{% assign demo = site.data.work_demos[include.language] %}
+<div class="work-demo" hidden>
+  <div class="work-demo-bar"><strong>{{ demo.label }}</strong><button class="demo-replay" type="button">{{ demo.replay }} <span aria-hidden="true">↻</span></button></div>
+  <p class="demo-description"></p>
+  {% for scene in demo.scenes %}
+  <ol class="demo-flow" data-scene="{{ forloop.index }}" hidden>
+    {% for step in scene %}<li><strong>{{ step[0] }}</strong><span>{{ step[1] }}</span>{% if forloop.last %}<i class="demo-result" aria-hidden="true"><i></i><i></i><i></i></i>{% endif %}</li>{% endfor %}
+  </ol>
+  {% endfor %}
+</div>
+<script src="{{ '/assets/js/home-motion.js' | relative_url }}?v=1" defer></script>

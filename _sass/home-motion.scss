@@ -1,0 +1,87 @@
+.demo-choice, .demo-replay {
+  min-height: 44px; font: inherit; color: var(--text); cursor: pointer;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 10px;
+}
+.about-strength:has(.demo-choice) { border: 0; padding: 0; }
+.demo-choice {
+  display: flex; align-items: center; gap: .55rem; width: 100%; padding: 10px;
+  line-height: 1.25; text-align: start;
+}
+.demo-choice .portfolio-icon { margin: 0; width: 30px; height: 30px; padding: 5px; }
+.demo-choice[aria-pressed=true] { border-color: var(--sage); box-shadow: inset 0 -2px var(--sage); }
+.demo-choice:hover, .demo-replay:hover { background: var(--surface-strong); }
+.work-demo {
+  margin-top: 14px; padding: clamp(14px, 2.4vw, 30px); border: 1px solid var(--line); border-radius: 14px;
+  background-color: var(--bg); background-image: radial-gradient(var(--line) 1px, transparent 1px); background-size: 15px 15px;
+}
+.work-demo[hidden], .demo-flow[hidden] { display: none; }
+.work-demo-bar { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.work-demo-bar strong { color: var(--sage); }
+.demo-replay { padding: 6px 12px; font-size: .85rem; }
+.demo-description { max-width: 70ch; margin: 8px 0 16px; color: var(--muted); }
+.demo-flow { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 16px; padding: 0; margin: 0; list-style: none; }
+.demo-flow li {
+  position: relative; display: grid; align-content: start; gap: 9px;
+  padding: 16px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface);
+}
+.demo-flow li + li::before {
+  content: ''; position: absolute; right: 100%; top: 50%; width: 16px; border-top: 1px solid var(--sage);
+}
+.demo-flow strong { display: flex; align-items: center; gap: 8px; color: var(--muted); font-size: .82rem; }
+.demo-flow strong::before, .workstation-signal::after {
+  content: ''; width: 6px; height: 6px; flex: none; border-radius: 50%; background: var(--sage); box-shadow: 0 0 6px var(--sage);
+}
+.demo-flow span { line-height: 1.4; color: var(--text); }
+.demo-result { display: flex; align-items: center; gap: 4px; height: 14px; color: var(--sage); }
+.demo-result i { display: block; background: currentColor; border-radius: 2px; }
+/* Calendar slots, ranked matches, cost breakdown and a dictation waveform. */
+[data-scene="1"] .demo-result i { width: 20px; height: 11px; border: 1px solid currentColor; background: transparent; }
+[data-scene="1"] .demo-result i:nth-child(2) { background: currentColor; }
+[data-scene="2"] .demo-result { align-items: flex-end; }
+[data-scene="2"] .demo-result i { width: 14px; height: 12px; }
+[data-scene="2"] .demo-result i:nth-child(2) { height: 9px; opacity: .8; }
+[data-scene="2"] .demo-result i:last-child { height: 6px; opacity: .6; }
+[data-scene="3"] .demo-result { width: 100%; gap: 2px; }
+[data-scene="3"] .demo-result i { flex: 470; height: 6px; }
+[data-scene="3"] .demo-result i:nth-child(2) { flex: 140; opacity: .55; }
+[data-scene="3"] .demo-result i:last-child { flex: 40; opacity: .3; }
+[data-scene="4"] .demo-result { gap: 7px; }
+[data-scene="4"] .demo-result i { width: 3px; height: 6px; box-shadow: 4px 0 currentColor; }
+[data-scene="4"] .demo-result i:nth-child(2) { height: 14px; }
+.workstation-signal {
+  position: absolute; z-index: 2; pointer-events: none; left: 3%; top: 10%; width: 24%; height: 1px;
+  background: linear-gradient(90deg, transparent, var(--sage)); opacity: .8;
+}
+.workstation-signal::after { position: absolute; right: 0; top: -2px; }
+.experience-list .experience-card.job-lit::before { background: var(--sage); box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px var(--sage), 0 0 12px var(--sage); }
+.experience-card.job-lit .experience-period { outline: 1px solid var(--sage); }
+.gallery-toolbar h3 { position: relative; }
+.just-unlocked .gallery-toolbar h3::before, .just-unlocked .gallery-toolbar h3::after {
+  content: ''; display: inline-block; border: 2px solid var(--sage); box-sizing: border-box;
+}
+.just-unlocked .gallery-toolbar h3::before { width: 13px; height: 10px; margin-right: 8px; border-radius: 3px; }
+.just-unlocked .gallery-toolbar h3::after { position: absolute; width: 9px; height: 8px; left: 2px; bottom: calc(50% + 1px); border-bottom: 0; border-radius: 6px 6px 0 0; transform: translateX(4px) rotate(25deg); }
+@media (min-width: 761px) {
+  .experience-card.job-passed::after { content: ''; position: absolute; left: -26px; top: 50%; height: calc(100% + 8px); border-left: 1px solid var(--sage); }
+}
+@media (max-width: 760px) {
+  .experience-list.vertical-track .experience-card.job-passed::after { background: var(--sage); }
+  .demo-flow { grid-template-columns: 1fr; gap: 10px; }
+  .demo-flow li { padding: 11px 14px; gap: 3px; }
+  .demo-flow li + li::before { top: auto; right: auto; bottom: 100%; left: 17px; width: 0; height: 10px; border-left: 1px solid var(--sage); border-top: 0; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .signal-arrived .workstation-signal { transform-origin: left; animation: workstation-trace .85s ease-out both; }
+  .signal-arrived .workstation-signal::after { animation: signal-lamp 1.25s .7s ease-in-out 2; }
+  .signal-arrived.blog-art img { animation: blog-wake .65s ease-out both; }
+  .signal-arrived .demo-flow:not([hidden]) strong::before { animation: signal-lamp 1s ease-in-out; }
+  .demo-flow li:nth-child(2) strong::before { animation-delay: .32s; }
+  .demo-flow li:nth-child(3) strong::before { animation-delay: .64s; }
+  .just-unlocked [data-projects] { animation: album-open .48s ease-out; }
+  .just-unlocked .gallery-toolbar h3::after { animation: shackle-open .35s ease-out; }
+  @keyframes workstation-trace { from { transform: scaleX(.05); opacity: .1; } to { transform: scaleX(1); opacity: .8; } }
+  @keyframes signal-lamp { 50% { opacity: .45; transform: scale(.85); } }
+  @keyframes blog-wake { from { opacity: .72; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+  @keyframes album-open { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
+  @keyframes shackle-open { from { transform: none; } }
+}

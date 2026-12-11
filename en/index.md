@@ -46,6 +46,7 @@ image_alt: VeltoWeb - solving technical problems and improving processes
     <div class="about-strength">{% include portfolio-icon.html name='layers' %}<h3>Data and finances</h3><p>Finance Manager brings my jobs, costs and payments together. I can see what I earn on a job and which documents I still need to send to my accountant.</p></div>
     <div class="about-strength">{% include portfolio-icon.html name='mobile' %}<h3>Mobile apps</h3><p>On Android, I use my own keyboard to dictate or edit a message. I’m building a separate app for conversations with people who speak another language.</p></div>
   </div>
+  {% include work-demo.html language="en" %}
 </section>
 
 <section id="experience" class="experience-section section-shell" aria-labelledby="experience-title">

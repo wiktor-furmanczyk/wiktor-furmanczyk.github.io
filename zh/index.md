@@ -46,6 +46,7 @@ image_alt: VeltoWeb：解决技术问题并改进工作流程
     <div class="about-strength">{% include portfolio-icon.html name='layers' %}<h3>数据与财务</h3><p>我用 Finance Manager 汇总每单业务的成本和收付款记录，查看这单业务赚了多少，以及哪些凭证还需要交给会计。</p></div>
     <div class="about-strength">{% include portfolio-icon.html name='mobile' %}<h3>移动应用</h3><p>在 Android 上，我用自己开发的键盘口述或修改消息。我还在开发另一款应用，用于和说不同语言的人交流。</p></div>
   </div>
+  {% include work-demo.html language="zh" %}
 </section>
 
 <section id="experience" class="experience-section section-shell" aria-labelledby="experience-title">

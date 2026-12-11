@@ -1,0 +1,24 @@
+pl:
+  label: Przykładowy przebieg
+  replay: Powtórz przykład
+  scenes:
+    - [["Wiadomość", "„Czy jutro po 16 jest wolny termin?”"], ["Kalendarz", "Wolny termin o 16.30."], ["Rezerwacja", "Klient potwierdza. Termin zapisany."]]
+    - [["Temat", "Kopia zapasowa telefonu"], ["Wyszukiwanie", "12 filmów z API YouTube"], ["Wybór", "3 nagrania pasują do kryteriów."]]
+    - [["Zlecenie", "Montaż mebli · 650 zł"], ["Koszty", "Materiały 140 zł + dojazd 40 zł"], ["Wynik", "Po odjęciu kosztów zostaje 470 zł."]]
+    - [["Dyktowanie", "„będę jutro po 16”"], ["Tryb klawiatury", "Popraw pisownię"], ["Wiadomość", "„Będę jutro po 16.00.”"]]
+en:
+  label: Example workflow
+  replay: Replay example
+  scenes:
+    - [["Message", "“Any appointments after 4 tomorrow?”"], ["Calendar", "A slot is available at 4:30 pm."], ["Booking", "The customer confirms. Appointment booked."]]
+    - [["Topic", "How to back up a phone"], ["Search", "12 videos from the YouTube API"], ["Selection", "3 videos match the criteria."]]
+    - [["Job", "Furniture assembly · PLN 650"], ["Costs", "PLN 140 for materials + PLN 40 for travel"], ["Result", "PLN 470 left after costs."]]
+    - [["Dictation", "“ill be there tomorrow after four”"], ["Keyboard mode", "Correct spelling"], ["Message", "“I’ll be there tomorrow after four.”"]]
+zh:
+  label: 流程示例
+  replay: 重新播放
+  scenes:
+    - [["消息", "“明天下午四点以后有空吗？”"], ["日历", "下午四点半有空。"], ["预约", "客户确认，预约已记录。"]]
+    - [["主题", "如何备份手机"], ["搜索", "通过 YouTube API 找到 12 个视频"], ["筛选结果", "3 个视频符合条件。"]]
+    - [["订单", "家具组装 · 650 兹罗提"], ["成本", "材料 140 兹罗提，交通费 40 兹罗提"], ["结果", "扣除成本后剩余 470 兹罗提。"]]
+    - [["语音输入", "“我明天四点以后到”"], ["键盘模式", "润色措辞"], ["消息", "“我明天下午四点以后到。”"]]

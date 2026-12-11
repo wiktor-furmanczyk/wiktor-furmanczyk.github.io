@@ -46,6 +46,7 @@
     mediaUrls.clear();
     locked.hidden = false;
     opened.hidden = true;
+    opened.classList.remove('just-unlocked');
     form.reset();
     submit.disabled = false;
     input.removeAttribute('aria-invalid');
@@ -165,6 +166,7 @@
       opened.hidden = false;
       message.textContent = '';
       if (manual) {
+        opened.classList.add('just-unlocked');
         opened.querySelector('h3').focus();
         gallery.dispatchEvent(new Event('portfolio:gallery-opened', { bubbles: true }));
       }
