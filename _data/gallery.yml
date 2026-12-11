@@ -3,10 +3,10 @@ pl:
   title: Projekty na
   accent: zaproszenie
   contact: Dostęp do portfolio
-  request_intro: Napisz, kim jesteś i co chcesz zobaczyć w portfolio.
-  sms_hint: Hej, mam na imię…
+  request_intro: Przedstaw się i napisz, w jakiej sprawie się odzywasz.
+  sms_hint: Hej, jestem… Piszę w sprawie…
   sms_preview: Treść SMS-a
-  sms_ending: Chcę zobaczyć pełne prezentacje projektów.
+  sms_ending: Poproszę o kod dostępu do portfolio.
   sms_open: Otwórz SMS
   close: Zamknij
   album: Galeria projektu
@@ -54,10 +54,10 @@ en:
   title: Projects by
   accent: invitation
   contact: Portfolio access
-  request_intro: Introduce yourself and say what you’d like to explore.
-  sms_hint: Hi, my name is…
+  request_intro: Introduce yourself and say why you’re getting in touch.
+  sms_hint: Hi, I’m… I’m reaching out about…
   sms_preview: Text message
-  sms_ending: I’m interested in the full project presentations.
+  sms_ending: Could you send me the access code for your portfolio?
   sms_open: Open messages
   close: Close
   album: Project gallery
@@ -105,10 +105,10 @@ zh:
   title: 受邀查看
   accent: 项目展示
   contact: 作品集访问
-  request_intro: 请介绍一下自己，以及你想了解哪些项目。
-  sms_hint: 你好，我叫……
+  request_intro: 请简单介绍一下自己，并说明来意。
+  sms_hint: 你好，我是……这次联系你是想……
   sms_preview: 短信内容
-  sms_ending: 我想查看完整的项目展示。
+  sms_ending: 可以发给我作品集的访问码吗？
   sms_open: 打开短信
   close: 关闭
   album: 项目图库
