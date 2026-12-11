@@ -1,33 +1,102 @@
+booking_times: ["16:30", "10:15", "09:00", "17:45"]
+finance:
+  - [650, 140, 40]
+  - [250, 72, 28]
+  - [380, 55, 25]
+  - [100, 80, 35]
 pl:
   label: Symulacja
   titles: ["Od wiadomości do terminu", "Od tematu do listy filmów", "Ile zostaje ze zlecenia?", "Od dyktowania do wiadomości"]
-  working: ["Odczytuję wiadomość", "Sprawdzam kalendarz", "Zapisuję termin", "Odczytuję temat", "Wyszukuję filmy", "Porównuję wyniki", "Odczytuję zlecenie", "Sumuję koszty", "Obliczam wynik", "Rozpoznaję mowę", "Poprawiam pisownię", "Składam wiadomość"]
+  working: ["Odczytuję wiadomość", "Sprawdzam kalendarz", "Układam odpowiedź", "Odczytuję temat", "Wyszukuję filmy", "Porównuję wyniki", "Odczytuję zlecenie", "Sumuję koszty", "Obliczam wynik", "Rozpoznaję mowę", "Stosuję wybrany tryb", "Składam wiadomość"]
   ready: Gotowe
   replay: Powtórz przykład
+  next: Następny przykład
   scenes:
-    - [["Wiadomość", "„Czy jutro po 16 jest wolny termin?”"], ["Kalendarz", "Wolny termin o 16.30."], ["Rezerwacja", "Klient potwierdza. Termin zapisany."]]
-    - [["Temat", "Kopia zapasowa telefonu"], ["Wyszukiwanie", "12 filmów z API YouTube"], ["Wybór", "3 nagrania pasują do kryteriów."]]
-    - [["Zlecenie", "Montaż mebli · 650 zł"], ["Koszty", "Materiały 140 zł + dojazd 40 zł"], ["Wynik", "Po odjęciu kosztów zostaje 470 zł."]]
-    - [["Dyktowanie", "„będę jutro po 16”"], ["Tryb klawiatury", "Popraw pisownię"], ["Wiadomość", "„Będę jutro po 16.00.”"]]
+    - labels: ["Wiadomość","Kalendarz","Odpowiedź"]
+      examples:
+        - ["„Czy jutro po 16 jest wolny termin?”","Jutro o 16:30 jest wolne miejsce.","„Dziękuję za potwierdzenie. Do zobaczenia jutro o 16:30!”"]
+        - ["„Czy mogę przełożyć środową wizytę na piątek?”","W piątek wolna jest 10:15. Klient akceptuje zmianę.","„Przeniosłam wizytę na piątek na 10:15.”"]
+        - ["„Potrzebuję godziny. Macie coś w sobotę rano?”","Od 9:00 do 10:00 jest wolna pełna godzina.","„Po Pani potwierdzeniu zapisałam wizytę na sobotę o 9:00.”"]
+        - ["„Czy dziś o 18 można jeszcze wpaść?”","O 18:00 jest już rezerwacja. Wolny termin jutro o 17:45.","„Dziś mamy komplet. Czy jutro o 17:45 będzie pasować?”"]
+    - labels: ["Temat","Wyszukiwanie","Wybór"]
+      examples:
+        - ["Kopia zapasowa telefonu","12 filmów z API YouTube","3 nagrania pokazują kopię i przywracanie danych."]
+        - ["Jak ustawić lampę do nagrania?","8 filmów o oświetleniu jedną lampą","2 poradniki pokazują ustawienie lampy i efekt w kadrze."]
+        - ["Arkusz do domowego budżetu","15 filmów o planowaniu wydatków","4 nagrania prowadzą od pustego arkusza do podsumowania miesiąca."]
+        - ["Pierwsze kroki z API","9 filmów o pobieraniu danych","2 przykłady pokazują całe zapytanie i odpowiedź serwera."]
+    - labels: ["Zlecenie","Koszty","Wynik"]
+      examples:
+        - ["Montaż mebli · 650 zł","Materiały 140 zł + dojazd 40 zł","Po odjęciu kosztów zostaje 470 zł."]
+        - ["Wymiana zawiasów · 250 zł","Zawiasy 72 zł + dojazd 28 zł","Na tym zleceniu zostaje 150 zł."]
+        - ["Montaż półek · 380 zł","Mocowania 55 zł + dojazd 25 zł","Po kosztach zostaje 300 zł."]
+        - ["Poprawka montażu · 100 zł","Części 80 zł + dojazd 35 zł","Koszty przekroczyły wycenę o 15 zł."]
+    - labels: ["Dyktowanie","Tryb klawiatury","Wiadomość"]
+      examples:
+        - ["„będę jutro po 16”","Popraw pisownię","„Będę jutro po 16.00.”"]
+        - ["„wyślij mi zdjęcie tej części”","Zmień styl na uprzejmy","„Czy mogę prosić o zdjęcie tej części?”"]
+        - ["„I'll call you when I arrive.”","Przetłumacz na polski","„Zadzwonię, kiedy dotrę na miejsce.”"]
+        - ["„chciałem tylko napisać że wszystko jest już gotowe do odbioru”","Skróć wiadomość","„Wszystko gotowe do odbioru.”"]
 en:
   label: Simulation
   titles: ["From message to booking", "From topic to shortlist", "What’s left after costs?", "From dictation to message"]
-  working: ["Reading the message", "Checking the calendar", "Booking the slot", "Reading the topic", "Searching for videos", "Comparing matches", "Reading the job", "Adding up costs", "Calculating the result", "Recognizing speech", "Correcting spelling", "Composing the message"]
+  working: ["Reading the message", "Checking the calendar", "Preparing the reply", "Reading the topic", "Searching for videos", "Comparing matches", "Reading the job", "Adding up costs", "Calculating the result", "Recognizing speech", "Applying the selected mode", "Composing the message"]
   ready: Complete
   replay: Replay example
+  next: Next example
   scenes:
-    - [["Message", "“Any appointments after 4 tomorrow?”"], ["Calendar", "A slot is available at 4:30 pm."], ["Booking", "The customer confirms. Appointment booked."]]
-    - [["Topic", "How to back up a phone"], ["Search", "12 videos from the YouTube API"], ["Selection", "3 videos match the criteria."]]
-    - [["Job", "Furniture assembly · PLN 650"], ["Costs", "PLN 140 for materials + PLN 40 for travel"], ["Result", "PLN 470 left after costs."]]
-    - [["Dictation", "“ill be there tomorrow after four”"], ["Keyboard mode", "Correct spelling"], ["Message", "“I’ll be there tomorrow after four.”"]]
+    - labels: ["Message","Calendar","Reply"]
+      examples:
+        - ["“Any appointments after four tomorrow?”","A slot is available tomorrow at 4:30 pm.","“Thanks for confirming. See you tomorrow at 4:30!”"]
+        - ["“Could I move my Wednesday appointment to Friday?”","Friday at 10:15 am is free. The customer agrees.","“I’ve moved your appointment to Friday at 10:15.”"]
+        - ["“I need a full hour. Anything on Saturday morning?”","The full hour from 9 to 10 am is free.","“Thanks for confirming. You’re booked for Saturday at 9.”"]
+        - ["“Can I still come in at six today?”","6 pm is taken. Tomorrow at 5:45 pm is free.","“We’re fully booked today. Would 5:45 tomorrow work?”"]
+    - labels: ["Topic","Search","Selection"]
+      examples:
+        - ["How to back up a phone","12 videos from the YouTube API","3 show both backup and recovery."]
+        - ["How to light a video with one lamp","8 videos about single-light setups","2 tutorials show the lamp position and the resulting shot."]
+        - ["A household budget spreadsheet","15 videos about tracking spending","4 tutorials go from a blank sheet to a monthly summary."]
+        - ["Getting started with APIs","9 videos about fetching data","2 examples show the full request and response."]
+    - labels: ["Job","Costs","Result"]
+      examples:
+        - ["Furniture assembly · PLN 650","Materials PLN 140 + travel PLN 40","PLN 470 left after costs."]
+        - ["Replacing hinges · PLN 250","Hinges PLN 72 + travel PLN 28","PLN 150 left on the job."]
+        - ["Installing shelves · PLN 380","Fixings PLN 55 + travel PLN 25","PLN 300 left after costs."]
+        - ["Assembly repair · PLN 100","Parts PLN 80 + travel PLN 35","Costs exceeded the quote by PLN 15."]
+    - labels: ["Dictation","Keyboard mode","Message"]
+      examples:
+        - ["“ill be there tomorrow after four”","Correct spelling","“I’ll be there tomorrow after four.”"]
+        - ["“send me a photo of that part”","Use a polite tone","“Could you send me a photo of that part, please?”"]
+        - ["“Zadzwonię, kiedy dotrę na miejsce.”","Translate into English","“I’ll call you when I arrive.”"]
+        - ["“just wanted to let you know that everything is ready to be picked up”","Shorten the message","“Everything is ready for pickup.”"]
 zh:
   label: 流程模拟
   titles: ["从消息到预约", "从主题到视频清单", "扣除成本后还剩多少？", "从口述到消息"]
-  working: ["正在读取消息", "正在查询日历", "正在保存预约", "正在读取主题", "正在搜索视频", "正在比较结果", "正在读取订单", "正在汇总成本", "正在计算收益", "正在识别语音", "正在校对文字", "正在生成消息"]
+  working: ["正在读取消息", "正在查询日历", "正在生成回复", "正在读取主题", "正在搜索视频", "正在比较结果", "正在读取订单", "正在汇总成本", "正在计算收益", "正在识别语音", "正在应用所选模式", "正在生成消息"]
   ready: 已完成
   replay: 重新播放
+  next: 下一个示例
   scenes:
-    - [["消息", "“明天下午四点以后有空吗？”"], ["日历", "下午四点半有空。"], ["预约", "客户确认，预约已记录。"]]
-    - [["主题", "如何备份手机"], ["搜索", "通过 YouTube API 找到 12 个视频"], ["筛选结果", "3 个视频符合条件。"]]
-    - [["订单", "家具组装 · 650 兹罗提"], ["成本", "材料 140 兹罗提，交通费 40 兹罗提"], ["结果", "扣除成本后剩余 470 兹罗提。"]]
-    - [["语音输入", "“我明天四点以后到”"], ["键盘模式", "润色措辞"], ["消息", "“我明天下午四点以后到。”"]]
+    - labels: ["消息","日历","回复"]
+      examples:
+        - ["“明天下午四点以后有空吗？”","明天下午四点半有空。","“谢谢确认，明天下午四点半见！”"]
+        - ["“能把周三的预约改到周五吗？”","周五上午十点十五分有空，客户同意改期。","“您的预约已改到周五上午十点十五分。”"]
+        - ["“我需要一个小时，周六上午可以吗？”","上午九点到十点整段时间都空着。","“谢谢确认，已为您预约周六上午九点。”"]
+        - ["“今天下午六点还能来吗？”","六点已有人预约，明天下午五点四十五分有空。","“今天已经约满了，明天下午五点四十五分方便吗？”"]
+    - labels: ["主题","搜索","筛选结果"]
+      examples:
+        - ["如何备份手机","通过 YouTube API 找到 12 个视频","3 个视频同时演示了备份和恢复。"]
+        - ["如何用一盏灯拍视频","找到 8 个单灯布光视频","2 个教程展示了灯的位置和实际拍摄效果。"]
+        - ["家庭预算表怎么做","找到 15 个记录支出的视频","4 个教程从空白表格讲到月底汇总。"]
+        - ["第一次使用 API","找到 9 个获取数据的视频","2 个示例展示了完整的请求和响应。"]
+    - labels: ["订单","成本","结果"]
+      examples:
+        - ["家具组装 · 650 兹罗提","材料 140，交通费 40 兹罗提","扣除成本后剩余 470 兹罗提。"]
+        - ["更换铰链 · 250 兹罗提","铰链 72，交通费 28 兹罗提","这单剩余 150 兹罗提。"]
+        - ["安装搁板 · 380 兹罗提","固定件 55，交通费 25 兹罗提","扣除成本后剩余 300 兹罗提。"]
+        - ["返工维修 · 100 兹罗提","零件 80，交通费 35 兹罗提","成本比报价高出 15 兹罗提。"]
+    - labels: ["语音输入","键盘模式","消息"]
+      examples:
+        - ["“我明天四点以后到”","润色措辞","“我明天下午四点以后到。”"]
+        - ["“给我发张那个零件的照片”","改成礼貌语气","“方便发一张那个零件的照片给我吗？”"]
+        - ["“I’ll call you when I arrive.”","翻译成中文","“我到了就给你打电话。”"]
+        - ["“我就是想发个消息告诉你东西都准备好了可以来取了”","精简消息","“东西已备好，可以来取。”"]

@@ -3,6 +3,8 @@
   if (!demo) return;
   const cards = [...document.querySelectorAll('.about-strength')];
   const flows = [...demo.querySelectorAll('.demo-flow')];
+  const examples = flows.map(flow => JSON.parse(flow.dataset.examples));
+  const currentExample = flows.map(() => 0);
   const controls = [];
   const descriptions = cards.map(card => card.querySelector('p').textContent);
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -19,6 +21,17 @@
     demo.querySelector('.demo-description').textContent = descriptions[index];
     demo.querySelector('.demo-title').textContent = flows[index].dataset.title;
     const steps = [...flows[index].children];
+    const number = currentExample[index];
+    const flow = flows[index];
+    steps.forEach((step, i) => { step.querySelector('span').textContent = examples[index][number][i]; });
+    demo.querySelector('.demo-count').textContent = (number + 1) + '/' + examples[index].length;
+    if (flow.dataset.times) flow.querySelector('.demo-slot').textContent = JSON.parse(flow.dataset.times)[number];
+    if (flow.dataset.amounts) {
+      const [price, materials, travel] = JSON.parse(flow.dataset.amounts)[number];
+      flow.style.setProperty('--balance', Math.max(0, price - materials - travel));
+      flow.style.setProperty('--materials', materials);
+      flow.style.setProperty('--travel', travel);
+    }
     const instant = reduced.matches;
     for (const step of steps) step.dataset.state = instant ? 'done' : 'waiting';
     status.textContent = instant ? demo.dataset.ready : '';
@@ -52,7 +65,11 @@
   });
   demo.id = 'work-example';
   demo.hidden = false;
-  demo.querySelector('.demo-replay').addEventListener('click', () => show(selected, true));
+  demo.querySelector('.demo-repeat').addEventListener('click', () => show(selected, true));
+  demo.querySelector('.demo-next').addEventListener('click', () => {
+    currentExample[selected] = (currentExample[selected] + 1) % examples[selected].length;
+    show(selected, true);
+  });
   show(0, false);
   reduced.addEventListener('change', () => show(selected, true));
   const entrance = new IntersectionObserver(entries => {

@@ -4,11 +4,17 @@
   <p class="demo-description"></p>
   {% for scene in demo.scenes %}
   {% assign scene_index = forloop.index0 %}
-  <ol class="demo-flow" data-scene="{{ forloop.index }}" data-title="{{ demo.titles[scene_index] }}" hidden>
-    {% for step in scene %}{% assign phase = scene_index | times: 3 | plus: forloop.index0 %}<li data-working="{{ demo.working[phase] }}"><strong>{{ step[0] }}</strong><span>{{ step[1] }}</span>{% if forloop.last %}<i class="demo-result" aria-hidden="true"><i></i><i></i><i></i></i>{% endif %}</li>{% endfor %}
+  <ol class="demo-flow" data-scene="{{ forloop.index }}" data-title="{{ demo.titles[scene_index] }}" data-examples="{{ scene.examples | jsonify | escape }}"{% if scene_index == 0 %} data-times="{{ site.data.work_demos.booking_times | jsonify | escape }}"{% elsif scene_index == 2 %} data-amounts="{{ site.data.work_demos.finance | jsonify | escape }}"{% endif %} hidden>
+    {% for label in scene.labels %}
+      {% assign phase = scene_index | times: 3 | plus: forloop.index0 %}
+      <li data-working="{{ demo.working[phase] }}"><strong>{{ label }}</strong><span>{{ scene.examples.first[forloop.index0] }}</span>
+        {% if scene_index == 0 and forloop.index == 2 %}<i class="demo-slot" aria-hidden="true"></i>{% endif %}
+        {% if forloop.last or scene_index == 2 and forloop.index == 2 %}<i class="demo-result" aria-hidden="true"><i></i><i></i><i></i></i>{% endif %}
+      </li>
+    {% endfor %}
   </ol>
   {% endfor %}
-  <div class="demo-controls"><button class="demo-replay" type="button">{{ demo.replay }} <span aria-hidden="true">↻</span></button><span class="demo-status" role="status"></span></div>
+  <div class="demo-controls"><button class="demo-next demo-replay" type="button">{{ demo.next }} <span class="demo-count"></span> →</button><button class="demo-repeat demo-replay" type="button">{{ demo.replay }} <span aria-hidden="true">↻</span></button><span class="demo-status" role="status"></span></div>
 </div>
 <svg class="reading-beam" aria-hidden="true" focusable="false" viewBox="0 0 20 500" preserveAspectRatio="none">
   <defs><path id="reading-circuit" pathLength="1000" d="M5 0V73l9 9v49l-9 9v94l10 10v40l-10 10v77l8 8v55l-8 8v58"/></defs>
@@ -17,4 +23,4 @@
   <use class="beam-tip" href="#reading-circuit"/>
 </svg>
 <script src="{{ '/assets/js/grid-lights.js' | relative_url }}?v=2" defer></script>
-<script src="{{ '/assets/js/home-motion.js' | relative_url }}?v=3" defer></script>
+<script src="{{ '/assets/js/home-motion.js' | relative_url }}?v=4" defer></script>
