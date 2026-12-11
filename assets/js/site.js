@@ -52,7 +52,7 @@ document.querySelectorAll('.language-switch').forEach((link) => {
     }
   });
 });
-window.addEventListener('load', () => {
+function restorePagePosition() {
   startupScrollPending = true;
   showHeaderAtCurrentScroll();
   let saved;
@@ -74,7 +74,9 @@ window.addEventListener('load', () => {
   // Anchor jumps can continue after load; keep the header visible until the next user scroll.
   if (startupRequiresUserScroll) scheduleStartupFallback();
   else settleStartupScroll();
-});
+}
+if (document.readyState === 'complete') restorePagePosition();
+else window.addEventListener('load', restorePagePosition, { once: true });
 window.addEventListener('pageshow', (event) => {
   if (event.persisted) showHeaderAtCurrentScroll();
 });
@@ -202,31 +204,6 @@ if (projectGrid && projectDots.length) {
   updateProjectDots();
 }
 
-const privacyNotice = document.querySelector('.privacy-notice');
-if (privacyNotice) {
-  const noticeKey = 'veltoweb.privacyAcknowledgement.v1';
-  let acknowledged = false;
-  function syncNotice() {
-    try { acknowledged = localStorage.getItem(noticeKey) === 'accepted'; } catch { /* Use this page's choice. */ }
-    if (!acknowledged && !privacyNotice.open) privacyNotice.showModal();
-    if (acknowledged && privacyNotice.open) privacyNotice.close();
-  }
-  privacyNotice.removeAttribute('open');
-  privacyNotice.removeAttribute('data-pending');
-  const accept = privacyNotice.querySelector('button');
-  accept.hidden = false;
-  privacyNotice.addEventListener('cancel', event => event.preventDefault());
-  accept.addEventListener('click', () => {
-    acknowledged = true;
-    try { localStorage.setItem(noticeKey, 'accepted'); } catch { /* Storage is optional. */ }
-    privacyNotice.close();
-  });
-  syncNotice();
-  window.addEventListener('pageshow', syncNotice);
-  window.addEventListener('storage', event => {
-    if (event.key === noticeKey || event.key === null) syncNotice();
-  });
-}
 const verticalTracks = document.querySelectorAll('.vertical-track');
 const mobileTracks = matchMedia('(max-width: 760px)');
 function syncTrackFocus() {

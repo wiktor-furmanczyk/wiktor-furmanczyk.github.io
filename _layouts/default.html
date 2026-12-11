@@ -85,7 +85,11 @@
     <link rel="icon" type="image/png" sizes="48x48" href="{{ '/assets/images/favicon.png' | relative_url }}?v=3">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}?v=3">
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-    <script src="{{ '/assets/js/site.js' | relative_url }}?v=6" defer></script>
+    {% if page.body_class contains 'privacy-page' %}
+      <script src="{{ '/assets/js/site.js' | relative_url }}?v=7" defer></script>
+    {% else %}
+      <script src="{{ '/assets/js/privacy-gate.js' | relative_url }}" data-site-script="{{ '/assets/js/site.js' | relative_url }}?v=7" defer></script>
+    {% endif %}
   </head>
   <body class="{{ page.body_class | default: 'standard-page' }}">
 
@@ -127,7 +131,12 @@
       </dialog>
     {% endunless %}
 
-    <main id="content" class="page-content">{{ content }}</main>
+    <main id="content" class="page-content">
+      {% if page.body_class contains 'privacy-page' %}{{ content }}{% else %}
+        <template id="portfolio-content">{{ content }}</template>
+        <div class="privacy-preview" aria-hidden="true"></div>
+      {% endif %}
+    </main>
 
     <footer id="kontakt" class="site-footer">
       <div class="shell footer-minimal">

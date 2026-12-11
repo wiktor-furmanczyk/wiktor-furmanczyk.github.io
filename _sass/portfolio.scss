@@ -101,6 +101,12 @@ a:focus-visible, button:focus-visible, summary:focus-visible, .sms-form textarea
 .sms-privacy { margin: 12px 0 0; line-height: 1.45; }
 html:has(.privacy-notice[open]), body:has(.privacy-notice[open]) { overflow: hidden; overscroll-behavior: none; }
 body:has(.privacy-notice[data-pending]) > :not(.privacy-notice) { visibility: hidden; }
+.privacy-preview {
+  min-height: 100vh;
+  background: url("../images/hero-workstation-768.webp") no-repeat 75% 30% / min(60vw, 680px),
+              linear-gradient(125deg, var(--surface), var(--bg-deep) 75%);
+  filter: blur(14px); pointer-events: none;
+}
 .privacy-notice {
   position: fixed; inset: 0; margin: auto; box-sizing: border-box;
   width: min(440px, calc(100% - 32px)); max-height: calc(100dvh - 32px); overflow: auto;
