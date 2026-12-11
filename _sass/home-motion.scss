@@ -59,14 +59,36 @@
   content: ''; position: absolute; left: 16px; bottom: 14px; width: calc(100% - 32px); height: 3px;
   border-radius: 2px; background: var(--sage); transform-origin: left;
 }
-.hero-art { --signal-ink: 118, 237, 177; }
-:root[data-theme="light"] .hero-art { --signal-ink: 0, 105, 207; }
-.grid-lights { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; pointer-events: none; border-radius: inherit; }
-.grid-lights-toggle {
-  position: absolute; right: 6px; bottom: 6px; z-index: 2; width: 44px; height: 44px; border: 0;
-  background: transparent; color: var(--text); font: inherit; cursor: pointer;
+.hero-art, .blog-art { --signal-ink: 118, 237, 177; }
+:root[data-theme="light"] .hero-art, :root[data-theme="light"] .blog-art { --signal-ink: 0, 105, 207; }
+.grid-lights {
+  position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; border-radius: inherit;
+  mask-image: radial-gradient(ellipse at 50% 52%, transparent 14%, rgba(0,0,0,.24) 40%, black 73%);
 }
-.grid-lights-toggle::before { content: ''; position: absolute; z-index: -1; inset: 7px; background: var(--surface); border: 1px solid var(--line); border-radius: 50%; }
+.reading-beam { display: none; }
+@media (prefers-reduced-motion: no-preference) {
+  main:not(.privacy-preview) > .reading-beam {
+    display: block; position: fixed; z-index: 2; pointer-events: none; width: clamp(7px, 1vw, 16px);
+    left: max(2px, calc((100% - var(--content-width)) / 2 - 25px)); top: 16vh; height: 66vh;
+    fill: none; stroke: var(--sage); stroke-linecap: round; opacity: 0; transition: opacity .3s;
+  }
+  main:not(.privacy-preview) > .reading-beam.beam-visible { opacity: 1; }
+  .beam-track { opacity: .17; stroke-width: 1; }
+  .beam-tail { opacity: .7; stroke-width: 1.8; }
+  .beam-tip { stroke-width: 3.5; stroke-dasharray: 6 2000; filter: drop-shadow(0 0 2px var(--sage)); }
+  .section-glint { position: relative; }
+  .section-glint::after {
+    content: ''; pointer-events: none; position: absolute; left: 0; bottom: -3px;
+    width: min(94px,45%); height: 2px; opacity: 0; transform-origin: left center;
+    background: linear-gradient(90deg, transparent, var(--sage) 75%, var(--text));
+    animation: section-glint 1.05s ease-out;
+  }
+  @keyframes section-glint {
+    0% { opacity: 0; transform: scaleX(.04); }
+    42% { opacity: .85; transform: scaleX(.64); }
+    100% { opacity: 0; transform: translateX(25%) scaleX(1); }
+  }
+}
 .experience-list .experience-card.job-lit::before { background: var(--sage); box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px var(--sage), 0 0 12px var(--sage); }
 .experience-card.job-lit .experience-period { outline: 1px solid var(--sage); }
 .gallery-toolbar h3 { position: relative; }

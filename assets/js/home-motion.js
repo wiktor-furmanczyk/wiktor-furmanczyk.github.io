@@ -68,9 +68,41 @@
 
   const track = document.querySelector('#experience-track');
   const jobs = [...track.children];
+  const main = demo.closest('main');
+  const beam = main.querySelector('.reading-beam');
+  main.prepend(beam);
+  const tail = beam.querySelector('.beam-tail');
+  const tip = beam.querySelector('.beam-tip');
+  let previousOffset = window.scrollY;
+  let direction = 1;
+  function updateBeam() {
+    if (reduced.matches || !beam.isConnected) return;
+    const offset = window.scrollY;
+    const delta = offset - previousOffset;
+    if (delta) direction = Math.sign(delta);
+    previousOffset = offset;
+    const extent = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    const position = Math.max(0, Math.min(1, offset / extent)) * 1000;
+    const length = Math.min(110, 30 + Math.abs(delta) * 1.4);
+    const start = direction > 0 ? Math.max(0, position-length) : position;
+    const end = direction > 0 ? position : Math.min(1000, position+length);
+    tail.setAttribute('stroke-dasharray', (end-start) + ' 2000');
+    tail.setAttribute('stroke-dashoffset', -start);
+    tip.setAttribute('stroke-dashoffset', -Math.min(position,994));
+    beam.classList.toggle('beam-visible', offset > 6);
+  }
+  const sectionEntry = new IntersectionObserver(entries => {
+    for (const entry of entries) {
+      if (!entry.isIntersecting) continue;
+      entry.target.classList.add('section-glint');
+      sectionEntry.unobserve(entry.target);
+    }
+  }, {rootMargin:'0px 0px -14% 0px'});
+  main.querySelectorAll('.section-shell h2:first-of-type').forEach(heading => sectionEntry.observe(heading));
   let frame = 0;
   function updateTimeline() {
     frame = 0;
+    updateBeam();
     const bounds = track.getBoundingClientRect();
     if (bounds.bottom <= 0 || bounds.top >= innerHeight) return;
     const top = Math.max(0, bounds.top);
@@ -96,6 +128,8 @@
   track.addEventListener('scroll', scheduleTimeline, { passive: true });
   window.addEventListener('scroll', scheduleTimeline, { passive: true });
   window.addEventListener('resize', scheduleTimeline);
+  reduced.addEventListener('change', scheduleTimeline);
+  if ('ResizeObserver' in window) new ResizeObserver(scheduleTimeline).observe(main);
   if ('ResizeObserver' in window) new ResizeObserver(scheduleTimeline).observe(track);
   scheduleTimeline();
 })();

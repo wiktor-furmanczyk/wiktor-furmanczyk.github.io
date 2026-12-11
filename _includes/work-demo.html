@@ -1,5 +1,5 @@
 {% assign demo = site.data.work_demos[include.language] %}
-<div class="work-demo" data-ready="{{ demo.ready }}" data-lights="{{ demo.lights }}" hidden>
+<div class="work-demo" data-ready="{{ demo.ready }}" hidden>
   <div class="work-demo-bar"><h3 class="demo-title"></h3><strong>{{ demo.label }}</strong></div>
   <p class="demo-description"></p>
   {% for scene in demo.scenes %}
@@ -10,5 +10,11 @@
   {% endfor %}
   <div class="demo-controls"><button class="demo-replay" type="button">{{ demo.replay }} <span aria-hidden="true">↻</span></button><span class="demo-status" role="status"></span></div>
 </div>
-<script src="{{ '/assets/js/grid-lights.js' | relative_url }}" defer></script>
-<script src="{{ '/assets/js/home-motion.js' | relative_url }}?v=2" defer></script>
+<svg class="reading-beam" aria-hidden="true" focusable="false" viewBox="0 0 20 500" preserveAspectRatio="none">
+  <defs><path id="reading-circuit" pathLength="1000" d="M5 0V73l9 9v49l-9 9v94l10 10v40l-10 10v77l8 8v55l-8 8v58"/></defs>
+  <use class="beam-track" href="#reading-circuit"/>
+  <use class="beam-tail" href="#reading-circuit"/>
+  <use class="beam-tip" href="#reading-circuit"/>
+</svg>
+<script src="{{ '/assets/js/grid-lights.js' | relative_url }}?v=2" defer></script>
+<script src="{{ '/assets/js/home-motion.js' | relative_url }}?v=3" defer></script>
