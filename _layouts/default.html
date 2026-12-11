@@ -86,7 +86,7 @@
     <link rel="icon" type="image/png" sizes="48x48" href="{{ '/assets/images/favicon.png' | relative_url }}?v=3">
     <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}?v=3">
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
-    <script src="{{ '/assets/js/analytics.js' | relative_url }}?v=5" defer></script>
+    <script type="module" src="{{ '/assets/js/analytics.js' | relative_url }}?v=6"></script>
     {% if page.body_class contains 'privacy-page' %}
       <script src="{{ '/assets/js/site.js' | relative_url }}?v=7" defer></script>
     {% else %}

@@ -164,7 +164,10 @@
       locked.hidden = true;
       opened.hidden = false;
       message.textContent = '';
-      if (manual) opened.querySelector('h3').focus();
+      if (manual) {
+        opened.querySelector('h3').focus();
+        gallery.dispatchEvent(new Event('portfolio:gallery-opened', { bubbles: true }));
+      }
     } catch (error) {
       if (signal.aborted) return;
       const invalid = error.message === 'code' || error.name === 'OperationError';
@@ -174,6 +177,7 @@
         if (manual) input.focus();
       }
       message.textContent = invalid ? copy.invalid : copy.failed;
+      if (manual) gallery.dispatchEvent(new Event(invalid ? 'portfolio:code-rejected' : 'portfolio:gallery-error', { bubbles: true }));
     } finally {
       if (!signal.aborted) submit.disabled = false;
     }

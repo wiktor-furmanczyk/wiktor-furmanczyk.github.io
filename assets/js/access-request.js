@@ -26,6 +26,7 @@
   dialog.querySelector('form').addEventListener('submit', event => {
     event.preventDefault();
     if (!valid()) return;
+    dialog.dispatchEvent(new Event('portfolio:sms-handoff', { bubbles: true }));
     const appleMobile = /iPad|iPhone|iPod/.test(navigator.userAgent) ||
       (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
     location.href = number + (appleMobile ? '&body=' : '?body=') + encodeURIComponent(body.textContent);

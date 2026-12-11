@@ -1,3 +1,5 @@
+import { trackPortfolio } from './portfolio-interactions.js?v=2';
+
 (() => {
   const id = 'G-HTF9S3GZJJ';
   const key = 'veltoweb.analytics.v2';
@@ -73,9 +75,7 @@
       });
       window.addEventListener('pageshow', () => { readingPolicy = false; });
     }
-    import('./portfolio-interactions.js?v=1').then(({ trackPortfolio }) => {
-      if (enabled()) trackPortfolio(send, enabled);
-    });
+    trackPortfolio(send, enabled);
     const tag = document.createElement('script');
     tag.async = true;
     tag.referrerPolicy = 'no-referrer';
