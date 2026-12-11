@@ -9,6 +9,10 @@ pl:
   sms_ending: Poproszę o kod dostępu do portfolio.
   sms_open: Otwórz SMS
   privacy_label: Prywatność
+  notice_title: Twoja prywatność
+  notice_text: Statystyki odwiedzin są wyłączone. Jeśli włączę Google Analytics, najpierw zapytam Cię o zgodę.
+  notice_read: Polityka prywatności
+  notice_dismiss: Rozumiem
   privacy_path: /privacy/
   sms_privacy: Numer otrzymam po wysłaniu SMS-a. Użyję go tylko w sprawie dostępu do portfolio.
   close: Zamknij
@@ -63,6 +67,10 @@ en:
   sms_ending: Could you send me the access code for your portfolio?
   sms_open: Open messages
   privacy_label: Privacy
+  notice_title: Your privacy
+  notice_text: Visitor analytics are off. If I enable Google Analytics, I’ll ask for your permission first.
+  notice_read: Privacy policy
+  notice_dismiss: Got it
   privacy_path: /en/privacy/
   sms_privacy: I receive your number when you send the text. I’ll use it only to contact you about portfolio access.
   close: Close
@@ -117,6 +125,10 @@ zh:
   sms_ending: 可以发给我作品集的访问码吗？
   sms_open: 打开短信
   privacy_label: 隐私说明
+  notice_title: 你的隐私
+  notice_text: 目前未启用访问统计。如果以后启用 Google Analytics，我会先征求你的同意。
+  notice_read: 查看隐私说明
+  notice_dismiss: 知道了
   privacy_path: /zh/privacy/
   sms_privacy: 发送短信后我才会收到你的号码，仅用于与你联系作品集访问事宜。
   close: 关闭

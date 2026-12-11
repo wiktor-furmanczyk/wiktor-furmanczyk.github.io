@@ -27,7 +27,7 @@ Google Analytics 4 (GA4) jest obecnie wyłączone. Jeśli uruchomię statystyki,
 
 Strona działa na GitHub Pages. GitHub zapisuje adresy IP odwiedzających w celu zapewnienia bezpieczeństwa hostingu. [Informacja GitHub o danych odwiedzających](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection).
 
-Przeglądarka zapamiętuje wybrany motyw strony. Na czas sesji w karcie zachowuje też kod po otwarciu galerii, a przy zmianie języka chwilowo zapisuje miejsce przewijania. Te ustawienia służą do obsługi portfolio.
+Przeglądarka zapamiętuje wybrany motyw strony i zamknięcie komunikatu o prywatności. Na czas sesji w karcie zachowuje też kod po otwarciu galerii, a przy zmianie języka chwilowo zapisuje miejsce przewijania. Te ustawienia służą do obsługi portfolio.
 
 ## Twoje prawa
 

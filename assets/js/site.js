@@ -202,6 +202,24 @@ if (projectGrid && projectDots.length) {
   updateProjectDots();
 }
 
+const privacyNotice = document.querySelector('.privacy-notice');
+if (privacyNotice) {
+  const noticeKey = 'veltoweb.privacyNotice.v1';
+  try {
+    privacyNotice.hidden = localStorage.getItem(noticeKey) === 'dismissed';
+  } catch {
+    privacyNotice.hidden = false;
+  }
+  privacyNotice.querySelector('button').addEventListener('click', () => {
+    privacyNotice.hidden = true;
+    try { localStorage.setItem(noticeKey, 'dismissed'); } catch { /* Storage is optional. */ }
+  });
+  window.addEventListener('storage', event => {
+    if (event.key === noticeKey || event.key === null) {
+      privacyNotice.hidden = event.newValue === 'dismissed';
+    }
+  });
+}
 const verticalTracks = document.querySelectorAll('.vertical-track');
 const mobileTracks = matchMedia('(max-width: 760px)');
 function syncTrackFocus() {

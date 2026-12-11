@@ -27,7 +27,7 @@ Google Analytics 4 (GA4) is currently off. If I enable it, I’ll use it only wi
 
 GitHub Pages hosts the site. GitHub logs visitors’ IP addresses for security. [GitHub’s visitor data notice](https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection).
 
-Your browser remembers the theme you choose. It also keeps the access code for the tab’s session after you open the gallery and briefly saves your scroll position when you change languages.
+Your browser remembers the theme you choose and when you dismiss the privacy notice. It also keeps the access code for the tab’s session after you open the gallery and briefly saves your scroll position when you change languages.
 
 ## Your rights
 
