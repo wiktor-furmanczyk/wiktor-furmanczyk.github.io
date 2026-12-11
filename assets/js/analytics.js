@@ -48,10 +48,33 @@
     gtag('config', id, settings);
     gtag('event', 'page_view', { ...page, send_to: id });
     const enabled = () => !window['ga-disable-' + id];
+    function send(name, params) {
+      if (enabled()) gtag('event', name, { ...page, ...params, send_to: id });
+    }
+    if (document.body.classList.contains('privacy-page')) send('polityka_otwarcie');
+    if (notice) {
+      let seen = false;
+      let readingPolicy = false;
+      function recordNotice() {
+        if (!seen && notice.matches(':modal')) {
+          seen = true;
+          send('polityka_widok_okna');
+        }
+      }
+      recordNotice();
+      notice.addEventListener('toggle', recordNotice);
+      notice.querySelector('a').addEventListener('click', event => {
+        readingPolicy = !(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey);
+        send('polityka_link_w_oknie');
+      });
+      notice.querySelector('button').addEventListener('click', () => send('polityka_potwierdzenie'));
+      window.addEventListener('pagehide', () => {
+        if (notice.matches(':modal') && !readingPolicy) send('polityka_opuszczenie_okna');
+      });
+      window.addEventListener('pageshow', () => { readingPolicy = false; });
+    }
     import('./portfolio-interactions.js?v=1').then(({ trackPortfolio }) => {
-      if (enabled()) trackPortfolio((name, params) => {
-        gtag('event', name, { ...page, ...params, send_to: id });
-      }, enabled);
+      if (enabled()) trackPortfolio(send, enabled);
     });
     const tag = document.createElement('script');
     tag.async = true;
@@ -69,8 +92,7 @@
 
   if (choice) {
     choice.closest('label').hidden = false;
-    if (notice) notice.querySelector('button').addEventListener('click', save);
-    else choice.addEventListener('change', save);
+    choice.addEventListener('change', save);
   }
   window.addEventListener('storage', event => {
     if (event.key === key || event.key === null) apply(readConsent());

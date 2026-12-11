@@ -10,7 +10,7 @@ pl:
   sms_open: Otwórz SMS
   privacy_label: Prywatność
   notice_title: Twoja prywatność
-  notice_text: Zapoznaj się z polityką prywatności. Za Twoją zgodą Google Analytics policzy odsłony i kliknięcia oraz zmierzy przewijanie i czas przy sekcjach. Portfolio działa przy obu ustawieniach.
+  notice_text: Zapoznaj się z polityką prywatności. Za Twoją zgodą Google Analytics policzy odsłony i kliknięcia oraz zmierzy przewijanie i czas przy sekcjach. Pomiar zaczyna się po zaznaczeniu pola. Możesz też wejść bez statystyk.
   analytics_choice: Zgadzam się na pomiar odwiedzin i interakcji
   notice_read: Polityka prywatności
   notice_accept: Akceptuję i przechodzę dalej
@@ -70,7 +70,7 @@ en:
   sms_open: Open messages
   privacy_label: Privacy
   notice_title: Your privacy
-  notice_text: Please read the privacy policy. With your permission, Google Analytics measures visits, button clicks, scroll depth and time spent viewing sections. You can browse the portfolio with either setting.
+  notice_text: Please read the privacy policy. With your permission, Google Analytics measures visits, button clicks, scroll depth and time spent viewing sections. Measurement starts when you tick the box. You can also continue without statistics.
   analytics_choice: Allow visit and interaction statistics
   notice_read: Privacy policy
   notice_accept: Accept and continue
@@ -130,7 +130,7 @@ zh:
   sms_open: 打开短信
   privacy_label: 隐私说明
   notice_title: 你的隐私
-  notice_text: 请先阅读隐私说明。经你同意，我会用 Google Analytics 统计访问次数、按钮点击、滚动深度以及各板块的可见时长。无论是否同意，都能浏览作品集。
+  notice_text: 请先阅读隐私说明。经你同意，我会用 Google Analytics 统计访问次数、按钮点击、滚动深度以及各板块的可见时长。勾选后即开始统计。不勾选也可以继续浏览。
   analytics_choice: 同意访问和互动统计
   notice_read: 查看隐私说明
   notice_accept: 接受并继续
