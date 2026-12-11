@@ -105,15 +105,16 @@ body:has(.privacy-notice[data-pending]) > :not(.privacy-notice) { visibility: hi
   min-height: 100vh;
   background: url("../images/hero-workstation-768.webp") no-repeat 75% 30% / min(60vw, 680px),
               linear-gradient(125deg, var(--surface), var(--bg-deep) 75%);
-  filter: blur(14px); pointer-events: none;
+  filter: blur(8px); pointer-events: none;
 }
 .privacy-notice {
   position: fixed; inset: 0; margin: auto; box-sizing: border-box;
   width: min(440px, calc(100% - 32px)); max-height: calc(100dvh - 32px); overflow: auto;
   padding: clamp(22px, 4vw, 34px); color: var(--text); background: var(--surface);
   border: 1px solid var(--line); border-radius: 20px; box-shadow: 0 24px 80px rgba(0,0,0,.24);
-  &::backdrop { background: rgba(15,26,34,.5); -webkit-backdrop-filter: blur(9px); backdrop-filter: blur(9px); }
+  &::backdrop { background: rgba(15,26,34,.5); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
   h2 { margin: 18px 0 0; font-size: clamp(1.55rem, 4vw, 2rem); }
+  h2[tabindex="-1"]:focus { outline: none; }
   p { margin: 12px 0 20px; color: var(--muted); line-height: 1.5; }
   .notice-actions { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 6px 12px; }
   a { display: inline-flex; align-items: center; min-height: 44px; color: var(--sage); text-underline-offset: .15em; }

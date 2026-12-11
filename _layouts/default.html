@@ -88,7 +88,7 @@
     {% if page.body_class contains 'privacy-page' %}
       <script src="{{ '/assets/js/site.js' | relative_url }}?v=7" defer></script>
     {% else %}
-      <script src="{{ '/assets/js/privacy-gate.js' | relative_url }}" data-site-script="{{ '/assets/js/site.js' | relative_url }}?v=7" defer></script>
+      <script src="{{ '/assets/js/privacy-gate.js' | relative_url }}?v=2" data-site-script="{{ '/assets/js/site.js' | relative_url }}?v=7" defer></script>
     {% endif %}
   </head>
   <body class="{{ page.body_class | default: 'standard-page' }}">

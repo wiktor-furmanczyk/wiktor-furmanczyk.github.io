@@ -7,7 +7,7 @@
   const key = 'veltoweb.privacyAcknowledgement.v1';
   const accept = notice.querySelector('button');
   const backdropRepair = document.createElement('style');
-  backdropRepair.textContent = 'dialog.privacy-notice:modal::backdrop { -webkit-backdrop-filter: blur(9px) !important; backdrop-filter: blur(9px) !important; }';
+  backdropRepair.textContent = 'dialog.privacy-notice:modal::backdrop { -webkit-backdrop-filter: blur(6px) !important; backdrop-filter: blur(6px) !important; }';
   let content = template.content;
   let initialized = false;
   let locked = false;
@@ -25,8 +25,8 @@
     if (!main.isConnected) document.body.insertBefore(main, document.querySelector('.site-footer'));
     if (preview.parentNode !== main) main.replaceChildren(preview);
     if (preview.className !== 'privacy-preview') preview.className = 'privacy-preview';
-    if (getComputedStyle(preview).filter !== 'blur(14px)') {
-      preview.style.setProperty('filter', 'blur(14px)', 'important');
+    if (getComputedStyle(preview).filter !== 'blur(8px)') {
+      preview.style.setProperty('filter', 'blur(8px)', 'important');
     }
     if (!notice.isConnected) document.body.insertBefore(notice, main);
     if (notice.className !== 'privacy-notice') notice.className = 'privacy-notice';
@@ -36,7 +36,7 @@
       if (notice.open) notice.close();
       notice.showModal();
     }
-    if (getComputedStyle(notice, '::backdrop').backdropFilter !== 'blur(9px)' && !backdropRepair.isConnected) {
+    if (getComputedStyle(notice, '::backdrop').backdropFilter !== 'blur(6px)' && !backdropRepair.isConnected) {
       document.head.append(backdropRepair);
     }
   }
