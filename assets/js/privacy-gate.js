@@ -3,7 +3,7 @@
   const main = document.querySelector('main');
   const template = main.querySelector('#portfolio-content');
   const siteScript = document.currentScript.dataset.siteScript;
-  const key = 'veltoweb.privacyAcknowledgement.v1';
+  const key = 'veltoweb.privacyAcknowledgement.v2';
   const accept = notice.querySelector('button');
   const backdropRepair = document.createElement('style');
   backdropRepair.textContent = 'dialog.privacy-notice:modal::backdrop { -webkit-backdrop-filter: blur(6px) !important; backdrop-filter: blur(6px) !important; }';

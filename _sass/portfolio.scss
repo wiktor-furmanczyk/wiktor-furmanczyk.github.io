@@ -102,6 +102,8 @@ a:focus-visible, button:focus-visible, summary:focus-visible, .sms-form textarea
 html:has(.privacy-notice[open]) { overscroll-behavior-y: contain; }
 body:has(.privacy-notice[data-pending]) > :not(.privacy-notice) { visibility: hidden; }
 .privacy-preview { filter: blur(8px); pointer-events: none; user-select: none; }
+.analytics-choice:not([hidden]) { display: flex; align-items: center; gap: .75rem; min-height: 44px; margin-block: .5rem 1rem; cursor: pointer; }
+.analytics-choice input { flex: none; width: 1.15rem; height: 1.15rem; accent-color: var(--sage); }
 @media (max-width: 760px) {
   .privacy-preview .experience-list.vertical-track > li:nth-child(n + 3) { display: none; }
 }

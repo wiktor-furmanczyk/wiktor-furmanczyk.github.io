@@ -21,7 +21,11 @@ My legal basis is my legitimate interest in handling access requests and related
 
 ## Visitor statistics
 
-Google Analytics 4 (GA4) is currently off. If I enable it, I’ll use it only with your consent to see whether people visit the portfolio and how many visits it receives. I won’t use these statistics for advertising or send phone numbers or text messages to GA4.
+With your consent (Article 6(1)(a) GDPR), I use Google Analytics 4 to count visits and see which pages people view. Google Ireland Limited receives the page address without query parameters, browser and device information, and a pseudonymous identifier from `_ga` cookies. I set these cookies to expire after 90 days. I do not use analytics for advertising or send phone numbers, form entries, text messages or access codes to GA4.
+
+You can use the control below to allow statistics or withdraw consent for future measurements in this browser at any time. [How Google processes data](https://policies.google.com/technologies/partner-sites?hl=en).
+
+{% include analytics-choice.html %}
 
 ## Hosting and browser storage
 

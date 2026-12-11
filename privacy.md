@@ -21,7 +21,11 @@ Podstawą przetwarzania jest mój prawnie uzasadniony interes w obsłudze próś
 
 ## Statystyki odwiedzin
 
-Google Analytics 4 (GA4) jest obecnie wyłączone. Jeśli uruchomię statystyki, będę z nich korzystać wyłącznie po Twojej zgodzie, żeby sprawdzać, czy ktoś odwiedza portfolio i ile jest wejść. Nie będę wykorzystywać tych danych do reklam ani przekazywać do GA4 numerów telefonów i treści SMS-ów.
+Za Twoją zgodą (art. 6 ust. 1 lit. a RODO) używam Google Analytics 4, żeby policzyć wizyty i sprawdzić, które strony są oglądane. Google Ireland Limited otrzymuje adres oglądanej strony bez parametrów, informacje o przeglądarce i urządzeniu oraz pseudonimowy identyfikator z plików cookie `_ga`. Ustawiam te pliki na 90 dni. Statystyki nie służą reklamom. Do GA4 nie wysyłam numerów telefonu, treści formularza, SMS-ów ani kodów dostępu.
+
+Wybór jest dobrowolny. Poniżej możesz w każdej chwili włączyć statystyki lub wycofać zgodę na kolejne pomiary w tej przeglądarce. [Jak Google przetwarza dane](https://policies.google.com/technologies/partner-sites?hl=pl).
+
+{% include analytics-choice.html %}
 
 ## Hosting i pamięć przeglądarki
 

@@ -21,7 +21,11 @@ body_class: standard-page privacy-page
 
 ## 访问统计
 
-目前网站未启用 Google Analytics 4（GA4）。如果将来启用，我只会在获得你同意后，用它了解是否有人访问作品集及访问次数。我不会将统计数据用于广告，也不会向 GA4 发送手机号码或短信内容。
+在你同意后（《通用数据保护条例》第6条第1款第a项），我会使用 Google Analytics 4 统计访问次数并了解哪些页面有人浏览。Google Ireland Limited 会收到不含查询参数的页面地址、浏览器和设备信息，以及来自 `_ga` Cookie 的假名标识符。这些 Cookie 设置为 90 天后到期。我不会将统计数据用于广告，也不会向 GA4 发送电话号码、表单内容、短信或访问码。
+
+你可以随时通过下方选项启用统计，也可以撤回同意，停止在此浏览器中进行后续统计。[了解 Google 如何处理数据](https://policies.google.com/technologies/partner-sites?hl=zh-CN)。
+
+{% include analytics-choice.html %}
 
 ## 托管与浏览器存储
 

@@ -1,0 +1,2 @@
+{% assign analytics_lang = page.lang | default: site.lang | slice: 0, 2 %}
+<label class="analytics-choice" hidden><input type="checkbox" data-analytics-choice> {{ site.data.gallery[analytics_lang].analytics_choice }}</label>
