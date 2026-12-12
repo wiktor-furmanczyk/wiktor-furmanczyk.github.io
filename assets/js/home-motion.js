@@ -120,14 +120,23 @@
     tip.setAttribute('stroke-dashoffset', -Math.min(position,994));
     beam.classList.toggle('beam-visible', offset > 6);
   }
+  function glint(heading) {
+    if (!reduced.matches) heading.classList.add('section-glint');
+  }
   const sectionEntry = new IntersectionObserver(entries => {
     for (const entry of entries) {
-      if (!entry.isIntersecting) continue;
-      entry.target.classList.add('section-glint');
-      sectionEntry.unobserve(entry.target);
+      if (entry.isIntersecting) glint(entry.target);
+      else entry.target.classList.remove('section-glint');
     }
-  }, {rootMargin:'0px 0px -14% 0px'});
-  main.querySelectorAll('.section-shell h2:first-of-type').forEach(heading => sectionEntry.observe(heading));
+  }, {rootMargin:'-70px 0px -64px 0px'});
+  main.querySelectorAll('.section-shell h2:first-of-type').forEach(heading => {
+    sectionEntry.observe(heading);
+    heading.addEventListener('animationend', event => {
+      if (event.animationName === 'section-glint') heading.classList.remove('section-glint');
+    });
+    heading.addEventListener('pointerenter', () => glint(heading));
+    heading.closest('.section-shell').addEventListener('pointerenter', () => glint(heading));
+  });
   let frame = 0;
   function updateTimeline() {
     frame = 0;

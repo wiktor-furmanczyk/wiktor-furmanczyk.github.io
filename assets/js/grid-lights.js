@@ -1,12 +1,12 @@
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const interactive = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  const trace = addCursorTrail();
   document.querySelectorAll('.hero-art, .blog-art, .work-demo').forEach(art => {
     const cell = parseFloat(getComputedStyle(art).backgroundSize) || 32;
     const project = addLens(art, cell);
     if (!art.matches('.work-demo')) illuminate(art, cell, project);
   });
-  addCursorTrail();
 
   function layer(parent, name) {
     const canvas = document.createElement('canvas');
@@ -24,6 +24,7 @@
   }
 
   function addLens(art, cell) {
+    const handle = art.querySelector('.grid-handle');
     const radius = cell * 3.6;
     let ctx, frame, last, x, y, targetX, targetY;
     let strength = 0, active = false;
@@ -103,12 +104,18 @@
       if (active) schedule();
     }
     function leave() {
+      if (handle) {
+        handle.classList.remove('dragging');
+        handle.style.removeProperty('transform');
+      }
       if (!active) return;
       active = false;
       schedule();
     }
-    art.addEventListener('pointermove', event => {
-      if (!interactive.matches || event.pointerType !== 'mouse') return;
+    function follow(event) {
+      if (reduced.matches || !event.isPrimary) return;
+      const dragging = handle?.hasPointerCapture(event.pointerId);
+      if (!dragging && (!interactive.matches || event.pointerType !== 'mouse')) return;
       if (!ctx) {
         ctx = layer(art, 'grid-lens');
         if (!ctx) return;
@@ -121,20 +128,38 @@
       const rect = art.getBoundingClientRect();
       targetX = event.clientX - rect.left - art.clientLeft;
       targetY = event.clientY - rect.top - art.clientTop;
+      if (dragging) {
+        targetX = Math.max(22, Math.min(art.clientWidth - 22, targetX));
+        targetY = Math.max(22, Math.min(art.clientHeight - 22, targetY));
+        const dx = targetX - handle.offsetLeft - handle.offsetWidth / 2;
+        const dy = targetY - handle.offsetTop - handle.offsetHeight / 2;
+        handle.style.transform = 'translate(' + dx + 'px,' + dy + 'px)';
+        trace(rect.left + art.clientLeft + targetX, rect.top + art.clientTop + targetY);
+      }
       if (!strength) { x = targetX; y = targetY; }
       active = true;
       schedule();
+    }
+    handle?.addEventListener('pointerdown', event => {
+      if (!event.isPrimary || reduced.matches) return;
+      handle.setPointerCapture(event.pointerId);
+      handle.classList.add('dragging');
+      follow(event);
     });
+    handle?.addEventListener('lostpointercapture', leave);
+    art.addEventListener('pointermove', follow);
     art.addEventListener('pointerleave', leave);
     art.addEventListener('pointercancel', leave);
     interactive.addEventListener('change', leave);
+    reduced.addEventListener('change', leave);
     new ResizeObserver(leave).observe(art);
     window.addEventListener('blur', leave);
     return project;
   }
 
   function addCursorTrail() {
-    const radius = 150, lifetime = 185;
+    const radius = 150;
+    const lifetime = matchMedia('(pointer: coarse)').matches ? 380 : 185;
     const points = [];
     let ctx, frame, ink;
     function reset() {
@@ -169,8 +194,7 @@
       }
       frame = requestAnimationFrame(render);
     }
-    document.addEventListener('pointermove', event => {
-      if (!interactive.matches || event.pointerType !== 'mouse' || event.buttons) return;
+    function trace(x, y) {
       if (!ctx) {
         ctx = layer(document.body, 'cursor-trail');
         if (!ctx) return;
@@ -178,13 +202,17 @@
         ctx.canvas.style.width = ctx.canvas.style.height = radius*2 + 'px';
       }
       if (!frame) ink = getComputedStyle(document.body).getPropertyValue('--signal-ink');
-      points.push({ x:event.clientX, y:event.clientY, time:performance.now() });
+      points.push({ x, y, time:performance.now() });
       if (!frame) frame = requestAnimationFrame(render);
+    }
+    document.addEventListener('pointermove', event => {
+      if (interactive.matches && event.pointerType === 'mouse' && !event.buttons) trace(event.clientX, event.clientY);
     });
     document.documentElement.addEventListener('pointerleave', reset);
-    document.addEventListener('pointerdown', reset);
+    document.addEventListener('pointerdown', reset, true);
     window.addEventListener('blur', reset);
     interactive.addEventListener('change', reset);
+    return trace;
   }
 
   function illuminate(art, cell, project) {

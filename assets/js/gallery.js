@@ -196,11 +196,19 @@
   if (moreToggle) {
     const extra = gallery.querySelector('#gallery-extra');
     const mobile = matchMedia('(max-width: 760px)');
-    function syncDisclosure() {
-      extra.inert = !mobile.matches && moreToggle.getAttribute('aria-expanded') !== 'true';
+    const firstRow = gallery.querySelector('.gallery-track > .gallery-previews');
+    const remaining = extra.querySelector('.gallery-previews');
+    const third = firstRow.children[2];
+    function arrangeCards() {
+      if (mobile.matches) remaining.prepend(third);
+      else firstRow.append(third);
     }
+    function syncDisclosure() {
+      extra.inert = moreToggle.getAttribute('aria-expanded') !== 'true';
+    }
+    arrangeCards();
     syncDisclosure();
-    mobile.addEventListener('change', syncDisclosure);
+    mobile.addEventListener('change', arrangeCards);
     function syncShutter(event) {
       if (event.target !== extra || event.propertyName !== 'grid-template-rows') return;
       extra.classList.toggle('shutter-moving', event.type === 'transitionrun');
@@ -209,7 +217,17 @@
     extra.addEventListener('transitionend', syncShutter);
     extra.addEventListener('transitioncancel', syncShutter);
     moreToggle.hidden = false;
+    // Keep the control in reach when seven mobile cards retract above it.
+    let collapseAnchor = 0;
+    new ResizeObserver(() => {
+      if (!collapseAnchor) return;
+      const top = moreToggle.getBoundingClientRect().top;
+      if (top < collapseAnchor) window.scrollBy({top: top - collapseAnchor, behavior:'instant'});
+      if (!extra.offsetHeight) collapseAnchor = 0;
+    }).observe(extra);
     moreToggle.addEventListener('click', () => {
+      collapseAnchor = mobile.matches && !extra.inert
+        ? Math.max(0, Math.min(moreToggle.getBoundingClientRect().top, innerHeight * .55)) : 0;
       moreToggle.setAttribute('aria-expanded', String(moreToggle.getAttribute('aria-expanded') !== 'true'));
       syncDisclosure();
     });
