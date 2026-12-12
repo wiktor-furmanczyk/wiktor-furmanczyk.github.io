@@ -1209,7 +1209,7 @@ html[lang="zh-CN"] h1, html[lang="zh-CN"] h2, html[lang="zh-CN"] h3 { letter-spa
   .home-page .blog-section { gap: 12px; }
   .home-page .blog-art { aspect-ratio: auto; }
   .gallery-previews { grid-template-columns: 1fr; }
-  .experience-list.vertical-track { overflow-y: auto; scroll-snap-type: y proximity; scrollbar-width: thin; scrollbar-color: #37576c transparent; }
+  .experience-list.vertical-track { overflow-y: auto; scrollbar-width: thin; scrollbar-color: #37576c transparent; }
   .experience-section .section-heading { margin-bottom: 16px; }
   .experience-layout { gap: 20px; }
   .experience-list.vertical-track { --entry-gap: 8px; height: var(--two-entry-height, auto); display: block; margin-left: 0; padding-left: 26px; }
@@ -1220,7 +1220,6 @@ html[lang="zh-CN"] h1, html[lang="zh-CN"] h2, html[lang="zh-CN"] h3 { letter-spa
   .experience-list.vertical-track .experience-card:first-child::after { top: 50%; }
   .experience-list.vertical-track .experience-card:last-child::after { bottom: 50%; }
   .experience-list.vertical-track > li + li { margin-top: var(--entry-gap); }
-  .vertical-track li { scroll-snap-align: start; }
   .privacy-preview .gallery-track > .gallery-previews > li:nth-child(n+3) { display: none; }
   .gallery-heading h2 { font-size: clamp(1.35rem, 6.6vw, 1.8rem); }
   .gallery-code { grid-column: 1/-1; }

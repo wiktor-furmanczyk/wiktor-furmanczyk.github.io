@@ -185,14 +185,15 @@
   [data-scene="3"] li[data-state="done"] .demo-result i:last-child { animation-delay: .32s; }
   @keyframes demo-message-in { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
   main:not(.privacy-preview) > .reading-beam {
-    display: block; position: fixed; z-index: 2; pointer-events: none; width: clamp(7px, 1vw, 16px);
-    left: max(2px, calc((100% - var(--content-width)) / 2 - 25px)); transform: translateY(-50%); height: 66vh;
-    fill: none; stroke: var(--sage); stroke-linecap: round; opacity: 0; transition: opacity .3s;
+    display: block; position: fixed; z-index: 2; pointer-events: none; width: 16px;
+    left: max(0px, calc((100% - var(--content-width)) / 2 - 25px)); transform: translateY(-50%); height: 66vh;
+    fill: none; color: var(--sage); stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity .3s;
+    mask-image: linear-gradient(transparent, black 10%, black 90%, transparent);
   }
   main:not(.privacy-preview) > .reading-beam.beam-visible { opacity: 1; }
-  .beam-track { opacity: .17; stroke-width: 1; }
-  .beam-tail { opacity: .7; stroke-width: 1.8; }
-  .beam-tip { stroke-width: 3.5; stroke-dasharray: 6 2000; filter: drop-shadow(0 0 2px var(--sage)); }
+  .beam-track { stroke: currentColor; opacity: .28; stroke-width: 1.25; }
+  .beam-tail { stroke-width: 2.2; }
+  .beam-tip { stroke-width: 4; filter: drop-shadow(0 0 2px currentColor); }
   .section-glint { position: relative; }
   .section-glint::after {
     content: ''; pointer-events: none; position: absolute; left: 0; bottom: -3px;

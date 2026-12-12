@@ -127,22 +127,24 @@
   const main = demo.closest('main');
   const beam = main.querySelector('.reading-beam');
   main.prepend(beam);
-  const tail = beam.querySelector('.beam-tail');
+  const circuit = beam.querySelector('#reading-circuit');
+  const fade = beam.querySelector('#beam-fade');
   const viewport = window.visualViewport;
   let previousOffset = window.scrollY + track.scrollTop;
   let direction = 1;
+  // Repeat a 120-unit section past both edges of the 500-unit viewBox.
+  const bends = 'v48l12 12v48l-12 12'.repeat(6);
   function updateBeam(marker) {
     if (reduced.matches || !beam.isConnected) return;
     const offset = window.scrollY + track.scrollTop;
     const delta = offset - previousOffset;
     if (delta) direction = Math.sign(delta);
     previousOffset = offset;
-    // The symmetric circuit's midpoint stays on the reading line. Only the tail moves.
+    // Slide the bends under a stationary light so it follows the reading line.
     beam.style.top = marker + 'px';
-    const length = Math.min(110, 30 + Math.abs(delta) * 1.4);
-    const start = direction > 0 ? 500 - length : 500;
-    tail.setAttribute('stroke-dasharray', length + ' 2000');
-    tail.setAttribute('stroke-dashoffset', -start);
+    const phase = (Math.max(0, offset) * .55) % 120;
+    circuit.setAttribute('d', 'M4 ' + (-phase) + bends);
+    fade.setAttribute('y1', 250 - direction * Math.min(95, 48 + Math.abs(delta)));
     beam.classList.toggle('beam-visible', window.scrollY > 6);
   }
   function glint(heading) {
@@ -181,6 +183,48 @@
   }
   function scheduleTimeline() {
     if (!frame) frame = requestAnimationFrame(updateTimeline);
+  }
+
+  // Ease vertical wheel steps. Leave touch gestures, zoom and nested controls native.
+  let wheelFrame = 0;
+  let targetY = 0;
+  let lastY = 0;
+  let lastTime = 0;
+  function stopWheel() {
+    cancelAnimationFrame(wheelFrame);
+    wheelFrame = 0;
+  }
+  function easeWheel(now) {
+    wheelFrame = 0;
+    if (reduced.matches || Math.abs(window.scrollY - lastY) > 1 || document.querySelector('dialog[open]')) return;
+    const elapsed = Math.max(1, now - lastTime);
+    lastTime = now;
+    const remaining = targetY - lastY;
+    const done = Math.abs(remaining) < 1;
+    lastY = done ? targetY : targetY - remaining * Math.exp(-elapsed / 125);
+    window.scrollTo({ top: lastY, behavior: 'instant' });
+    if (!done) wheelFrame = requestAnimationFrame(easeWheel);
+  }
+  window.addEventListener('wheel', event => {
+    if (reduced.matches || event.defaultPrevented || !event.cancelable || event.ctrlKey || event.metaKey ||
+        event.shiftKey || event.altKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY) ||
+        event.target.closest('dialog, input, textarea, select, [contenteditable]') ||
+        document.querySelector('dialog[open]')) return stopWheel();
+    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1;
+    const delta = event.deltaY * unit;
+    if (track.contains(event.target) && track.scrollHeight > track.clientHeight &&
+        (delta < 0 ? track.scrollTop > 0 : track.scrollTop + track.clientHeight < track.scrollHeight - 1)) return stopWheel();
+    event.preventDefault();
+    if (!wheelFrame || Math.abs(window.scrollY - lastY) > 1 || (targetY - lastY) * delta < 0) {
+      lastY = targetY = window.scrollY;
+      lastTime = performance.now();
+    }
+    const limit = document.documentElement.scrollHeight - innerHeight;
+    targetY = Math.max(0, Math.min(limit, targetY + delta * .78));
+    if (!wheelFrame) wheelFrame = requestAnimationFrame(easeWheel);
+  }, { passive: false });
+  for (const type of ['pointerdown', 'touchstart', 'keydown', 'hashchange', 'resize']) {
+    window.addEventListener(type, stopWheel, { passive: true });
   }
   track.addEventListener('scroll', scheduleTimeline, { passive: true });
   window.addEventListener('scroll', scheduleTimeline, { passive: true });
