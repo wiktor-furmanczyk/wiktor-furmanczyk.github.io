@@ -31,6 +31,13 @@
   line-height: 1.25; text-align: start;
 }
 .demo-choice .portfolio-icon { margin: 0; width: 30px; height: 30px; padding: 5px; }
+@media (max-width: 380px) {
+  .about-strength h3:has(.demo-choice) { height: 100%; }
+  .demo-choice {
+    flex-direction: column; justify-content: center; height: 100%; gap: 5px; padding: 8px 4px;
+    text-align: center; font-size: .82rem; overflow-wrap: anywhere;
+  }
+}
 .home-page .demo-choice[aria-pressed=true] { border-color: var(--sage); box-shadow: inset 0 -2px var(--sage); }
 .demo-choice:hover, .demo-replay:hover { background: var(--surface-strong); }
 .work-demo {
@@ -193,11 +200,15 @@
   @keyframes demo-message-in { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
   main:not(.privacy-preview) > .reading-beam {
     display: block; position: fixed; z-index: 2; pointer-events: none; width: 16px;
-    left: max(0px, calc((100% - var(--content-width)) / 2 - 25px)); top: 16vh; height: 66vh;
+    left: max(0px, calc((100% - var(--content-width)) / 2 - 25px));
+    bottom: var(--beam-bottom, 18vh); height: var(--beam-height, 66vh);
     fill: none; stroke: var(--sage); stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity .3s;
     contain: paint;
   }
   main:not(.privacy-preview) > .reading-beam.beam-visible { opacity: 1; }
+  @media (max-width: 760px) {
+    .home-page .page-content > .section-shell { width: calc(100% - 44px); margin-inline: 28px 16px; }
+  }
   .beam-track { opacity: .28; stroke-width: 1.25; }
   .beam-tail { opacity: .7; stroke-width: 2; }
   .beam-tip { stroke-width: 4; stroke-dasharray: 6 2000; filter: drop-shadow(0 0 2px var(--sage)); }

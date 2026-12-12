@@ -130,16 +130,39 @@
   const tail = beam.querySelector('.beam-tail');
   const tip = beam.querySelector('.beam-tip');
   const viewport = window.visualViewport;
+  const mobileBeam = matchMedia('(max-width: 760px), (pointer: coarse)');
+  const footer = document.querySelector('.site-footer');
+  let beamViewport = innerHeight;
+  let beamWidth;
+  function sizeBeam() {
+    // On phones the top toolbar changes the viewport height while scrolling.
+    // Keep the same bottom anchor, track length and scroll scale until rotation.
+    if (!mobileBeam.matches || beamWidth !== innerWidth) beamViewport = innerHeight;
+    beamWidth = innerWidth;
+    if (!mobileBeam.matches) {
+      beam.style.removeProperty('--beam-bottom');
+      beam.style.removeProperty('--beam-height');
+      return;
+    }
+    const bottom = Math.max(beamViewport * .18, footer.offsetHeight + 20);
+    const height = Math.min(beamViewport * .66, beamViewport - bottom - 80);
+    beam.style.setProperty('--beam-bottom', bottom + 'px');
+    beam.style.setProperty('--beam-height', Math.max(0, height) + 'px');
+  }
+  sizeBeam();
+  window.addEventListener('resize', sizeBeam);
+  mobileBeam.addEventListener('change', sizeBeam);
+  if ('ResizeObserver' in window) new ResizeObserver(sizeBeam).observe(footer);
   let previousPosition;
   function updateBeam(bounds) {
     if (reduced.matches || !beam.isConnected) return;
-    const extent = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    const extent = Math.max(1, document.documentElement.scrollHeight - beamViewport);
     let progress = window.scrollY / extent;
     // Count the mobile list as extra travel. Ease in its saved offset on
     // entry and count any skipped rows as the list leaves the viewport.
     const range = track.scrollHeight - track.clientHeight;
     if (range > 0 && bounds.height > 0) {
-      const entered = Math.max(0, Math.min(1, 1 - bounds.top / innerHeight));
+      const entered = Math.max(0, Math.min(1, 1 - bounds.top / beamViewport));
       const exited = Math.max(0, Math.min(1, -bounds.top / bounds.height));
       const offset = Math.max(0, Math.min(range, track.scrollTop));
       progress = (window.scrollY + entered * offset + exited * (range - offset)) / (extent + range);
