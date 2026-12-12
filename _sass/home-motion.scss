@@ -207,6 +207,7 @@
   }
   main:not(.privacy-preview) > .reading-beam.beam-visible { opacity: 1; }
   @media (max-width: 760px) {
+    main:not(.privacy-preview) > .reading-beam { left: 6px; }
     .home-page .page-content > .section-shell { width: calc(100% - 44px); margin-inline: 28px 16px; }
   }
   .beam-track { opacity: .28; stroke-width: 1.25; }
