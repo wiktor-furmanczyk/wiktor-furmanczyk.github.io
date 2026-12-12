@@ -127,25 +127,35 @@
   const main = demo.closest('main');
   const beam = main.querySelector('.reading-beam');
   main.prepend(beam);
-  const circuit = beam.querySelector('#reading-circuit');
-  const fade = beam.querySelector('#beam-fade');
+  const tail = beam.querySelector('.beam-tail');
+  const tip = beam.querySelector('.beam-tip');
   const viewport = window.visualViewport;
-  let previousOffset = window.scrollY + track.scrollTop;
-  let direction = 1;
-  // Repeat a 120-unit section past both edges of the 500-unit viewBox.
-  const bends = 'v48l12 12v48l-12 12'.repeat(6);
-  function updateBeam(marker) {
+  let previousPosition;
+  function updateBeam(bounds) {
     if (reduced.matches || !beam.isConnected) return;
-    const offset = window.scrollY + track.scrollTop;
-    const delta = offset - previousOffset;
-    if (delta) direction = Math.sign(delta);
-    previousOffset = offset;
-    // Slide the bends under a stationary light so it follows the reading line.
-    beam.style.top = marker + 'px';
-    const phase = (Math.max(0, offset) * .55) % 120;
-    circuit.setAttribute('d', 'M4 ' + (-phase) + bends);
-    fade.setAttribute('y1', 250 - direction * Math.min(95, 48 + Math.abs(delta)));
-    beam.classList.toggle('beam-visible', window.scrollY > 6);
+    const extent = Math.max(1, document.documentElement.scrollHeight - innerHeight);
+    let progress = window.scrollY / extent;
+    // Count the mobile list as extra travel. Ease in its saved offset on
+    // entry and count any skipped rows as the list leaves the viewport.
+    const range = track.scrollHeight - track.clientHeight;
+    if (range > 0 && bounds.height > 0) {
+      const entered = Math.max(0, Math.min(1, 1 - bounds.top / innerHeight));
+      const exited = Math.max(0, Math.min(1, -bounds.top / bounds.height));
+      const offset = Math.max(0, Math.min(range, track.scrollTop));
+      progress = (window.scrollY + entered * offset + exited * (range - offset)) / (extent + range);
+    }
+    progress = Math.max(0, Math.min(1, progress));
+    const position = Math.round(progress * 994);
+    if (position === previousPosition) return;
+    const delta = position - (previousPosition ?? 0);
+    previousPosition = position;
+    const length = Math.min(110, 30 + Math.abs(delta) * 3);
+    const start = delta > 0 ? Math.max(0, position - length) : position;
+    const end = delta > 0 ? position : Math.min(1000, position + length);
+    tail.setAttribute('stroke-dasharray', (end - start) + ' 2000');
+    tail.setAttribute('stroke-dashoffset', -start);
+    tip.setAttribute('stroke-dashoffset', -position);
+    beam.classList.toggle('beam-visible', position > 0);
   }
   function glint(heading) {
     if (!reduced.matches) heading.classList.add('section-glint');
@@ -165,74 +175,48 @@
     heading.closest('.section-shell').addEventListener('pointerenter', () => glint(heading));
   });
   let frame = 0;
+  let boundaries;
+  let lastActive;
   function updateTimeline() {
     frame = 0;
     const marker = (viewport?.offsetTop ?? 0) + (viewport?.height ?? innerHeight) * .46;
     const bounds = track.getBoundingClientRect();
-    let active = -1;
+    let active = marker < bounds.top ? -1 : jobs.length;
     if (marker >= bounds.top && marker < bounds.bottom) {
-      // Switch halfway across each gap, even when adjacent cards have different heights.
-      const boxes = jobs.map(job => job.getBoundingClientRect());
-      active = boxes.findIndex((box, i) => i === boxes.length - 1 || marker < (box.bottom + boxes[i+1].top) / 2);
+      // Card positions relative to the list only change when its layout changes.
+      if (!boundaries) {
+        boundaries = jobs.slice(1).map((next, i) =>
+          (jobs[i].offsetTop + jobs[i].offsetHeight + next.offsetTop) / 2);
+      }
+      const localY = marker - bounds.top + track.scrollTop;
+      active = 0;
+      while (active < boundaries.length && localY >= boundaries[active]) active++;
     }
-    updateBeam(marker);
+    updateBeam(bounds);
+    if (active === lastActive) return;
+    lastActive = active;
     jobs.forEach((job, i) => {
       job.classList.toggle('job-lit', i === active);
-      job.classList.toggle('job-passed', i < active || (marker >= bounds.bottom && i < jobs.length - 1));
+      job.classList.toggle('job-passed', i < active && i < jobs.length - 1);
     });
   }
   function scheduleTimeline() {
     if (!frame) frame = requestAnimationFrame(updateTimeline);
   }
 
-  // Ease vertical wheel steps. Leave touch gestures, zoom and nested controls native.
-  let wheelFrame = 0;
-  let targetY = 0;
-  let lastY = 0;
-  let lastTime = 0;
-  function stopWheel() {
-    cancelAnimationFrame(wheelFrame);
-    wheelFrame = 0;
-  }
-  function easeWheel(now) {
-    wheelFrame = 0;
-    if (reduced.matches || Math.abs(window.scrollY - lastY) > 1 || document.querySelector('dialog[open]')) return;
-    const elapsed = Math.max(1, now - lastTime);
-    lastTime = now;
-    const remaining = targetY - lastY;
-    const done = Math.abs(remaining) < 1;
-    lastY = done ? targetY : targetY - remaining * Math.exp(-elapsed / 125);
-    window.scrollTo({ top: lastY, behavior: 'instant' });
-    if (!done) wheelFrame = requestAnimationFrame(easeWheel);
-  }
-  window.addEventListener('wheel', event => {
-    if (reduced.matches || event.defaultPrevented || !event.cancelable || event.ctrlKey || event.metaKey ||
-        event.shiftKey || event.altKey || Math.abs(event.deltaX) >= Math.abs(event.deltaY) ||
-        event.target.closest('dialog, input, textarea, select, [contenteditable]') ||
-        document.querySelector('dialog[open]')) return stopWheel();
-    const unit = event.deltaMode === 1 ? 16 : event.deltaMode === 2 ? innerHeight : 1;
-    const delta = event.deltaY * unit;
-    if (track.contains(event.target) && track.scrollHeight > track.clientHeight &&
-        (delta < 0 ? track.scrollTop > 0 : track.scrollTop + track.clientHeight < track.scrollHeight - 1)) return stopWheel();
-    event.preventDefault();
-    if (!wheelFrame || Math.abs(window.scrollY - lastY) > 1 || (targetY - lastY) * delta < 0) {
-      lastY = targetY = window.scrollY;
-      lastTime = performance.now();
-    }
-    const limit = document.documentElement.scrollHeight - innerHeight;
-    targetY = Math.max(0, Math.min(limit, targetY + delta * .78));
-    if (!wheelFrame) wheelFrame = requestAnimationFrame(easeWheel);
-  }, { passive: false });
-  for (const type of ['pointerdown', 'touchstart', 'keydown', 'hashchange', 'resize']) {
-    window.addEventListener(type, stopWheel, { passive: true });
+  function invalidateTimeline() {
+    boundaries = null;
+    scheduleTimeline();
   }
   track.addEventListener('scroll', scheduleTimeline, { passive: true });
   window.addEventListener('scroll', scheduleTimeline, { passive: true });
-  window.addEventListener('resize', scheduleTimeline);
+  window.addEventListener('resize', invalidateTimeline);
   viewport?.addEventListener('resize', scheduleTimeline);
   viewport?.addEventListener('scroll', scheduleTimeline, { passive: true });
   reduced.addEventListener('change', scheduleTimeline);
-  if ('ResizeObserver' in window) new ResizeObserver(scheduleTimeline).observe(main);
-  if ('ResizeObserver' in window) new ResizeObserver(scheduleTimeline).observe(track);
+  if ('ResizeObserver' in window) {
+    const observer = new ResizeObserver(invalidateTimeline);
+    for (const element of [main, track, ...jobs]) observer.observe(element);
+  }
   scheduleTimeline();
 })();

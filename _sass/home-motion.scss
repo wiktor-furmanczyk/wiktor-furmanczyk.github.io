@@ -176,6 +176,13 @@
 @media (prefers-reduced-motion: reduce) {
   .grid-lens, .cursor-trail { display: none; }
 }
+// Avoid re-blurring the moving page behind fixed controls.
+.home-page .site-header { background: var(--bg-deep); }
+:root[data-theme="light"] .home-page .site-header { background: var(--surface-soft); }
+.home-page :is(.site-header, .language-switch, .back-to-top) {
+  -webkit-backdrop-filter: none;
+  backdrop-filter: none;
+}
 .reading-beam { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   [data-scene="1"] li[data-state="done"]:first-child > span:first-of-type { animation: demo-message-in .4s ease-out; }
@@ -186,14 +193,14 @@
   @keyframes demo-message-in { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
   main:not(.privacy-preview) > .reading-beam {
     display: block; position: fixed; z-index: 2; pointer-events: none; width: 16px;
-    left: max(0px, calc((100% - var(--content-width)) / 2 - 25px)); transform: translateY(-50%); height: 66vh;
-    fill: none; color: var(--sage); stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity .3s;
-    mask-image: linear-gradient(transparent, black 10%, black 90%, transparent);
+    left: max(0px, calc((100% - var(--content-width)) / 2 - 25px)); top: 16vh; height: 66vh;
+    fill: none; stroke: var(--sage); stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity .3s;
+    contain: paint;
   }
   main:not(.privacy-preview) > .reading-beam.beam-visible { opacity: 1; }
-  .beam-track { stroke: currentColor; opacity: .28; stroke-width: 1.25; }
-  .beam-tail { stroke-width: 2.2; }
-  .beam-tip { stroke-width: 4; filter: drop-shadow(0 0 2px currentColor); }
+  .beam-track { opacity: .28; stroke-width: 1.25; }
+  .beam-tail { opacity: .7; stroke-width: 2; }
+  .beam-tip { stroke-width: 4; stroke-dasharray: 6 2000; filter: drop-shadow(0 0 2px var(--sage)); }
   .section-glint { position: relative; }
   .section-glint::after {
     content: ''; pointer-events: none; position: absolute; left: 0; bottom: -3px;
