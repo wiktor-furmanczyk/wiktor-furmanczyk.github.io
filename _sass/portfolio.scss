@@ -49,13 +49,14 @@ a:focus-visible, button:focus-visible, summary:focus-visible, .sms-form textarea
 .home-page .hero-description { max-width: 46ch; margin-top: 20px; color: var(--muted); }
 .home-page .hero-art { display: grid; align-items: center; width: 100%; margin: 0; aspect-ratio: 3 / 2; }
 .home-page .hero-art, .home-page .blog-art {
+  isolation: isolate;
   border-radius: 14px; padding: clamp(4px, .7vw, 10px);
   background-color: #151c17;
   background-image: linear-gradient(rgba(157, 189, 161, .065) 1px, transparent 1px), linear-gradient(90deg, rgba(157, 189, 161, .065) 1px, transparent 1px);
   background-size: 32px 32px; box-shadow: inset 0 0 0 1px rgba(205, 223, 204, .12);
 }
-.home-page .hero-art { --art-fade: linear-gradient(to bottom, #000 77%, rgba(0,0,0,.92) 83%, rgba(0,0,0,.45) 91%, transparent 98%); }
-.home-page .blog-art { --art-fade: linear-gradient(to bottom, #000 89%, rgba(0,0,0,.82) 94%, transparent 100%); }
+.home-page .hero-art { --mist-start: 77%; --art-fade: linear-gradient(to bottom, #000 var(--mist-start), rgba(0,0,0,.92) 83%, rgba(0,0,0,.45) 91%, transparent 98%); }
+.home-page .blog-art { --mist-start: 89%; --art-fade: linear-gradient(to bottom, #000 var(--mist-start), rgba(0,0,0,.82) 94%, transparent 100%); }
 .home-page .hero-art::after, .home-page .blog-art::after {
   content: ""; position: absolute; inset: 72% 2% 1%; pointer-events: none;
   background: radial-gradient(ellipse at 54% 76%, rgba(5,11,7,.65), transparent 49%),

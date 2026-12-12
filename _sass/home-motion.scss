@@ -91,8 +91,19 @@
 .hero-art, .blog-art { --signal-ink: 118, 237, 177; }
 :root[data-theme="light"] .hero-art, :root[data-theme="light"] .blog-art { --signal-ink: 0, 105, 207; }
 .grid-lights {
-  position: absolute; inset: 0; width: 100%; height: 100%; z-index: 2; pointer-events: none; border-radius: inherit;
-  mask-image: radial-gradient(ellipse at 50% 52%, transparent 14%, rgba(0,0,0,.24) 40%, black 73%);
+  position: absolute; inset: 0; width: 100%; height: 100%; z-index: -1; pointer-events: none; border-radius: inherit;
+  // Fade the trails before the artwork blends into the mist at its base.
+  mask-image: linear-gradient(to bottom, black calc(var(--mist-start) - 10%), transparent var(--mist-start));
+}
+.home-page :is(.hero-art, .blog-art) {
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    img { transition: translate .35s ease-out; }
+    &::after { transition: scale .35s ease-out; }
+    &:is(:hover, :focus-visible) {
+      img { translate: 0 -3px; }
+      &::after { scale: 1.07 1; }
+    }
+  }
 }
 .reading-beam { display: none; }
 @media (prefers-reduced-motion: no-preference) {
@@ -151,7 +162,7 @@
   @keyframes demo-charge { from { transform: scaleX(0); } to { transform: scaleX(1); } }
   @keyframes demo-arrive { from { opacity: .15; transform: translateY(3px); } to { opacity: 1; transform: none; } }
   @keyframes signal-lamp { 50% { opacity: .45; transform: scale(.85); } }
-  @keyframes blog-wake { from { opacity: .72; transform: translateY(5px); } to { opacity: 1; transform: none; } }
+  @keyframes blog-wake { from { transform: translateY(5px); } to { transform: none; } }
   @keyframes album-open { from { clip-path: inset(0 0 100%); } to { clip-path: inset(0); } }
   @keyframes shackle-open { from { transform: none; } }
 }
