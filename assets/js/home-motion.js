@@ -176,6 +176,7 @@
   });
   let frame = 0;
   let boundaries;
+  let centers;
   let lastActive;
   function updateTimeline() {
     frame = 0;
@@ -185,6 +186,7 @@
     if (marker >= bounds.top && marker < bounds.bottom) {
       // Card positions relative to the list only change when its layout changes.
       if (!boundaries) {
+        centers = jobs.map(job => job.offsetTop + job.offsetHeight / 2);
         boundaries = jobs.slice(1).map((next, i) =>
           (jobs[i].offsetTop + jobs[i].offsetHeight + next.offsetTop) / 2);
       }
@@ -195,6 +197,7 @@
     updateBeam(bounds);
     if (active === lastActive) return;
     lastActive = active;
+    if (jobs[active]) track.style.setProperty('--job-center', centers[active] + 'px');
     jobs.forEach((job, i) => {
       job.classList.toggle('job-lit', i === active);
       job.classList.toggle('job-passed', i < active && i < jobs.length - 1);
@@ -206,6 +209,7 @@
 
   function invalidateTimeline() {
     boundaries = null;
+    lastActive = undefined;
     scheduleTimeline();
   }
   track.addEventListener('scroll', scheduleTimeline, { passive: true });

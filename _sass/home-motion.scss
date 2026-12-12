@@ -59,10 +59,10 @@
   background: #35bd82; box-shadow: 0 0 7px rgba(44,211,136,.6);
 }
 .experience-company::after {
-  visibility: hidden; vertical-align: middle; margin: 0 18px 2px 12px; background: #39ce8c;
+  opacity: 0; vertical-align: middle; margin: 0 18px 2px 12px; background: #39ce8c;
   box-shadow: 0 0 7px #36c484, 12px 0 #53abff, 12px 0 6px rgba(83,171,255,.7);
 }
-.experience-card.job-lit .experience-company::after { visibility: visible; }
+.experience-card.job-lit .experience-company::after { opacity: 1; }
 @media (prefers-reduced-motion: no-preference) {
   .work-demo:has(.demo-flow:not([inert]) [data-state="working"]) .work-demo-bar strong::before {
     background: #ff5353; box-shadow: 0 0 8px rgba(255,73,73,.8);
@@ -214,8 +214,21 @@
     100% { opacity: 0; transform: translateX(25%) scaleX(1); }
   }
 }
-.experience-list .experience-card.job-lit::before { background: var(--sage); box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px var(--sage), 0 0 12px var(--sage); }
-.experience-card.job-lit .experience-period { outline: 1px solid var(--sage); }
+// A single ring travels between the stationary timeline dots.
+.experience-list:has(.job-lit)::after {
+  content: ""; position: absolute; z-index: 2; pointer-events: none;
+  top: -4px; left: -4px; width: 8px; height: 8px; border-radius: 50%;
+  transform: translateY(var(--job-center)); background: var(--sage);
+  box-shadow: 0 0 0 3px var(--surface), 0 0 0 4px var(--sage), 0 0 12px var(--sage);
+}
+.experience-period { outline: 1px solid transparent; }
+.experience-card.job-lit .experience-period { outline-color: var(--sage); }
+@media (prefers-reduced-motion: no-preference) {
+  .experience-list:has(.job-lit)::after { transition: transform .32s cubic-bezier(.25,.7,.25,1); }
+  .experience-company::after { transition: opacity .24s ease-in-out; }
+  .experience-period { transition: outline-color .28s ease-in-out; }
+  .experience-card::after { transition: background-color .28s ease-in-out, transform .32s ease-in-out; }
+}
 .gallery-toolbar h3 { position: relative; }
 .just-unlocked .gallery-toolbar h3::before, .just-unlocked .gallery-toolbar h3::after {
   content: ''; display: inline-block; border: 2px solid var(--sage); box-sizing: border-box;
@@ -223,13 +236,18 @@
 .just-unlocked .gallery-toolbar h3::before { width: 13px; height: 10px; margin-right: 8px; border-radius: 3px; }
 .just-unlocked .gallery-toolbar h3::after { position: absolute; width: 9px; height: 8px; left: 2px; bottom: calc(50% + 1px); border-bottom: 0; border-radius: 6px 6px 0 0; transform: translateX(4px) rotate(25deg); }
 @media (min-width: 761px) {
-  .experience-card.job-passed::after { content: ''; position: absolute; left: -26px; top: 50%; height: calc(100% + 8px); border-left: 1px solid var(--sage); }
+  .experience-card:not(:last-child)::after {
+    content: ''; position: absolute; left: -26px; top: 50%; height: calc(100% + 8px);
+    border-left: 1px solid var(--sage); transform-origin: top; transform: scaleY(0);
+  }
+  .experience-card.job-passed::after { transform: scaleY(1); }
 }
 @media (max-width: 1000px) {
   .demo-description { font-size: .9rem; line-height: 1.45; margin-bottom: 12px; }
   .demo-flow li { font-size: .92rem; }
 }
 @media (max-width: 760px) {
+  .experience-list:has(.job-lit)::after { left: 8px; }
   .experience-list.vertical-track .experience-card.job-passed::after { background: var(--sage); }
   .demo-flows { grid-template-rows: repeat(3, auto); row-gap: 10px; }
   .demo-flow { grid-area: 1 / 1 / -1; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; gap: 10px; }
