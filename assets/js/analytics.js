@@ -1,4 +1,4 @@
-import { trackPortfolio } from './portfolio-interactions.js?v=2';
+import { trackPortfolio } from './portfolio-interactions.js?v=3';
 
 (() => {
   const id = 'G-HTF9S3GZJJ';

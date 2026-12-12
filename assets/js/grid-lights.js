@@ -24,7 +24,10 @@
   }
 
   function addLens(art, cell) {
-    const handle = art.querySelector('.grid-handle');
+    const handle = document.createElement('span');
+    handle.className = 'grid-handle';
+    handle.setAttribute('aria-hidden', 'true');
+    art.append(handle);
     const radius = cell * 3.6;
     let ctx, frame, last, x, y, targetX, targetY;
     let strength = 0, active = false;
@@ -104,17 +107,15 @@
       if (active) schedule();
     }
     function leave() {
-      if (handle) {
-        handle.classList.remove('dragging');
-        handle.style.removeProperty('transform');
-      }
+      handle.classList.remove('dragging');
+      handle.style.removeProperty('transform');
       if (!active) return;
       active = false;
       schedule();
     }
     function follow(event) {
       if (reduced.matches || !event.isPrimary) return;
-      const dragging = handle?.hasPointerCapture(event.pointerId);
+      const dragging = handle.hasPointerCapture(event.pointerId);
       if (!dragging && (!interactive.matches || event.pointerType !== 'mouse')) return;
       if (!ctx) {
         ctx = layer(art, 'grid-lens');
@@ -140,13 +141,17 @@
       active = true;
       schedule();
     }
-    handle?.addEventListener('pointerdown', event => {
+    // The blog artwork is a link. Its drag handle must not activate it.
+    handle.addEventListener('click', event => event.preventDefault());
+    handle.addEventListener('auxclick', event => event.preventDefault());
+    handle.addEventListener('contextmenu', event => event.preventDefault());
+    handle.addEventListener('pointerdown', event => {
       if (!event.isPrimary || reduced.matches) return;
       handle.setPointerCapture(event.pointerId);
       handle.classList.add('dragging');
       follow(event);
     });
-    handle?.addEventListener('lostpointercapture', leave);
+    handle.addEventListener('lostpointercapture', leave);
     art.addEventListener('pointermove', follow);
     art.addEventListener('pointerleave', leave);
     art.addEventListener('pointercancel', leave);

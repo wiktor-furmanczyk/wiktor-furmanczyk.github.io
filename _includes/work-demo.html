@@ -1,6 +1,5 @@
 {% assign demo = site.data.work_demos[include.language] %}
 <div class="work-demo" data-ready="{{ demo.ready }}" hidden>
-  <span class="grid-handle" aria-hidden="true"></span>
   <div class="work-demo-bar">
     <h3 class="demo-title"></h3>
     <strong>{{ demo.label }}<span class="demo-clock" aria-hidden="true">00:00</span></strong>
@@ -30,5 +29,5 @@
   <use class="beam-tail" href="#reading-circuit"/>
   <use class="beam-tip" href="#reading-circuit"/>
 </svg>
-<script src="{{ '/assets/js/grid-lights.js' | relative_url }}?v=4" defer></script>
+<script src="{{ '/assets/js/grid-lights.js' | relative_url }}?v=5" defer></script>
 <script src="{{ '/assets/js/home-motion.js' | relative_url }}?v=7" defer></script>

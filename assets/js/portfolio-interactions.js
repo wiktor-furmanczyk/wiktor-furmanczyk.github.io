@@ -129,6 +129,7 @@ export function trackPortfolio(send, enabled) {
 
   function trackClick(event) {
     if (!enabled() || !event.isTrusted || (event.type === 'auxclick' && event.button !== 1)) return;
+    if (event.target.closest('.grid-handle')) return;
     const button = event.target.closest('button, a, summary');
     if (!button || (event.type === 'auxclick' && !button.matches('a'))) return;
     if (button.matches('.gallery-more')) {
