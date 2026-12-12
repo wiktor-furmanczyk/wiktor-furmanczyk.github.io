@@ -51,17 +51,18 @@
   color: var(--sage); font-size: .72rem; text-transform: uppercase; letter-spacing: .12em;
 }
 .demo-clock { font: 600 .77rem/1.3 ui-monospace, monospace; letter-spacing: .02em; color: var(--muted); }
-.work-demo-bar strong::before, .experience-card.job-lit .experience-company::after {
+.work-demo-bar strong::before, .experience-company::after {
   content: ""; display: inline-block; flex: none; width: 7px; height: 7px; border-radius: 50%;
 }
 .work-demo-bar strong::before { background: var(--line); }
 .work-demo:has(.demo-flow:not([inert]) li:last-child[data-state="done"]) .work-demo-bar strong::before {
   background: #35bd82; box-shadow: 0 0 7px rgba(44,211,136,.6);
 }
-.experience-card.job-lit .experience-company::after {
-  vertical-align: middle; margin: 0 18px 2px 12px; background: #39ce8c;
+.experience-company::after {
+  visibility: hidden; vertical-align: middle; margin: 0 18px 2px 12px; background: #39ce8c;
   box-shadow: 0 0 7px #36c484, 12px 0 #53abff, 12px 0 6px rgba(83,171,255,.7);
 }
+.experience-card.job-lit .experience-company::after { visibility: visible; }
 @media (prefers-reduced-motion: no-preference) {
   .work-demo:has(.demo-flow:not([inert]) [data-state="working"]) .work-demo-bar strong::before {
     background: #ff5353; box-shadow: 0 0 8px rgba(255,73,73,.8);
@@ -185,7 +186,7 @@
   @keyframes demo-message-in { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
   main:not(.privacy-preview) > .reading-beam {
     display: block; position: fixed; z-index: 2; pointer-events: none; width: clamp(7px, 1vw, 16px);
-    left: max(2px, calc((100% - var(--content-width)) / 2 - 25px)); top: 16vh; height: 66vh;
+    left: max(2px, calc((100% - var(--content-width)) / 2 - 25px)); transform: translateY(-50%); height: 66vh;
     fill: none; stroke: var(--sage); stroke-linecap: round; opacity: 0; transition: opacity .3s;
   }
   main:not(.privacy-preview) > .reading-beam.beam-visible { opacity: 1; }

@@ -128,24 +128,22 @@
   const beam = main.querySelector('.reading-beam');
   main.prepend(beam);
   const tail = beam.querySelector('.beam-tail');
-  const tip = beam.querySelector('.beam-tip');
-  let previousOffset = window.scrollY;
+  const viewport = window.visualViewport;
+  let previousOffset = window.scrollY + track.scrollTop;
   let direction = 1;
-  function updateBeam() {
+  function updateBeam(marker) {
     if (reduced.matches || !beam.isConnected) return;
-    const offset = window.scrollY;
+    const offset = window.scrollY + track.scrollTop;
     const delta = offset - previousOffset;
     if (delta) direction = Math.sign(delta);
     previousOffset = offset;
-    const extent = Math.max(1, document.documentElement.scrollHeight - innerHeight);
-    const position = Math.max(0, Math.min(1, offset / extent)) * 1000;
+    // The symmetric circuit's midpoint stays on the reading line. Only the tail moves.
+    beam.style.top = marker + 'px';
     const length = Math.min(110, 30 + Math.abs(delta) * 1.4);
-    const start = direction > 0 ? Math.max(0, position-length) : position;
-    const end = direction > 0 ? position : Math.min(1000, position+length);
-    tail.setAttribute('stroke-dasharray', (end-start) + ' 2000');
+    const start = direction > 0 ? 500 - length : 500;
+    tail.setAttribute('stroke-dasharray', length + ' 2000');
     tail.setAttribute('stroke-dashoffset', -start);
-    tip.setAttribute('stroke-dashoffset', -Math.min(position,994));
-    beam.classList.toggle('beam-visible', offset > 6);
+    beam.classList.toggle('beam-visible', window.scrollY > 6);
   }
   function glint(heading) {
     if (!reduced.matches) heading.classList.add('section-glint');
@@ -167,24 +165,18 @@
   let frame = 0;
   function updateTimeline() {
     frame = 0;
-    updateBeam();
+    const marker = (viewport?.offsetTop ?? 0) + (viewport?.height ?? innerHeight) * .46;
     const bounds = track.getBoundingClientRect();
-    if (bounds.bottom <= 0 || bounds.top >= innerHeight) return;
-    const top = Math.max(0, bounds.top);
-    const bottom = Math.min(innerHeight, bounds.bottom);
-    const marker = top + (bottom - top) * .46;
-    const centers = jobs.map(job => {
-      const box = job.getBoundingClientRect();
-      return box.top + box.height / 2;
-    });
-    let active = 0;
-    for (let i = 1; i < centers.length; i++) {
-      if (Math.abs(centers[i] - marker) < Math.abs(centers[active] - marker)) active = i;
+    let active = -1;
+    if (marker >= bounds.top && marker < bounds.bottom) {
+      // Switch halfway across each gap, even when adjacent cards have different heights.
+      const boxes = jobs.map(job => job.getBoundingClientRect());
+      active = boxes.findIndex((box, i) => i === boxes.length - 1 || marker < (box.bottom + boxes[i+1].top) / 2);
     }
-    if (track.scrollHeight > track.clientHeight && track.scrollTop + track.clientHeight >= track.scrollHeight - 2) active = jobs.length - 1;
+    updateBeam(marker);
     jobs.forEach((job, i) => {
       job.classList.toggle('job-lit', i === active);
-      job.classList.toggle('job-passed', i < active);
+      job.classList.toggle('job-passed', i < active || (marker >= bounds.bottom && i < jobs.length - 1));
     });
   }
   function scheduleTimeline() {
@@ -193,6 +185,8 @@
   track.addEventListener('scroll', scheduleTimeline, { passive: true });
   window.addEventListener('scroll', scheduleTimeline, { passive: true });
   window.addEventListener('resize', scheduleTimeline);
+  viewport?.addEventListener('resize', scheduleTimeline);
+  viewport?.addEventListener('scroll', scheduleTimeline, { passive: true });
   reduced.addEventListener('change', scheduleTimeline);
   if ('ResizeObserver' in window) new ResizeObserver(scheduleTimeline).observe(main);
   if ('ResizeObserver' in window) new ResizeObserver(scheduleTimeline).observe(track);
