@@ -180,22 +180,21 @@
     tip.setAttribute('stroke-dashoffset', -position);
     beam.classList.toggle('beam-visible', position > 0);
   }
-  function glint(heading) {
-    if (!reduced.matches) heading.classList.add('section-glint');
-  }
-  const sectionEntry = new IntersectionObserver(entries => {
+  // Accent each key heading once, with a quiet interval during fast scrolling.
+  let nextGlintAt = 0;
+  const sectionEntry = new IntersectionObserver((entries, observer) => {
     for (const entry of entries) {
-      if (entry.isIntersecting) glint(entry.target);
-      else entry.target.classList.remove('section-glint');
+      if (reduced.matches || entry.intersectionRatio < .75 || entry.time < nextGlintAt) continue;
+      observer.unobserve(entry.target);
+      nextGlintAt = entry.time + 4000;
+      entry.target.classList.add('section-glint');
     }
-  }, {rootMargin:'-70px 0px -64px 0px'});
-  main.querySelectorAll('.section-shell h2:first-of-type').forEach(heading => {
+  }, { rootMargin: '-70px 0px -64px 0px', threshold: .75 });
+  main.querySelectorAll('#gallery-title, #experience-title').forEach(heading => {
     sectionEntry.observe(heading);
     heading.addEventListener('animationend', event => {
       if (event.animationName === 'section-glint') heading.classList.remove('section-glint');
     });
-    heading.addEventListener('pointerenter', () => glint(heading));
-    heading.closest('.section-shell').addEventListener('pointerenter', () => glint(heading));
   });
   let frame = 0;
   let boundaries;

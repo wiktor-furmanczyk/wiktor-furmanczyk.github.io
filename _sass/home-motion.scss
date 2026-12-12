@@ -222,7 +222,7 @@
   }
   @keyframes section-glint {
     0% { opacity: 0; transform: scaleX(.04); }
-    42% { opacity: .85; transform: scaleX(.64); }
+    42% { opacity: .55; transform: scaleX(.64); }
     100% { opacity: 0; transform: translateX(25%) scaleX(1); }
   }
 }
