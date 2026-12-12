@@ -1,16 +1,196 @@
 (() => {
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
-  document.querySelectorAll('.hero-art, .blog-art').forEach(illuminate);
-
-  function illuminate(art) {
-    const canvas = document.createElement('canvas');
-    const ctx = canvas.getContext('2d');
-    if (!ctx) return;
-    canvas.className = 'grid-lights';
-    canvas.setAttribute('aria-hidden', 'true');
-    art.append(canvas);
-
+  const interactive = matchMedia('(hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  document.querySelectorAll('.hero-art, .blog-art, .work-demo').forEach(art => {
     const cell = parseFloat(getComputedStyle(art).backgroundSize) || 32;
+    const project = addLens(art, cell);
+    if (!art.matches('.work-demo')) illuminate(art, cell, project);
+  });
+  addCursorTrail();
+
+  function layer(parent, name) {
+    const canvas = document.createElement('canvas');
+    canvas.className = name;
+    canvas.setAttribute('aria-hidden', 'true');
+    parent.append(canvas);
+    return canvas.getContext('2d');
+  }
+
+  function sizeLayer(ctx, width, height) {
+    const scale = Math.min(devicePixelRatio || 1, 2);
+    ctx.canvas.width = Math.round(width * scale);
+    ctx.canvas.height = Math.round(height * scale);
+    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  }
+
+  function addLens(art, cell) {
+    const radius = cell * 3.6;
+    let ctx, frame, last, x, y, targetX, targetY;
+    let strength = 0, active = false;
+    let line, background, ink;
+
+    // The paths and the mesh share a projection so lights stay on the curved lines.
+    function project(px, py) {
+      if (!strength) return { x: px, y: py };
+      const dx = px - x, dy = py - y;
+      const falloff = Math.max(0, 1 - (dx*dx + dy*dy) / (radius*radius));
+      const lift = strength * falloff * falloff;
+      return { x: px + dx * .52 * lift, y: py + (dy * .52 - 12) * lift };
+    }
+
+    function draw() {
+      const left = Math.floor((x - radius) / cell) * cell + .5;
+      const top = Math.floor((y - radius) / cell) * cell + .5;
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.clip();
+      ctx.fillStyle = background;
+      ctx.fillRect(x-radius, y-radius, radius*2, radius*2);
+      ctx.beginPath();
+      for (let offset = 0; offset <= radius*2 + cell; offset += cell) {
+        for (const vertical of [true, false]) {
+          for (let step = 0; step <= radius*2 + cell; step += 4) {
+            const p = project(left + (vertical ? offset : step), top + (vertical ? step : offset));
+            if (step === 0) ctx.moveTo(p.x, p.y);
+            else ctx.lineTo(p.x, p.y);
+          }
+        }
+      }
+      ctx.strokeStyle = line;
+      ctx.stroke();
+      const glow = ctx.createRadialGradient(x-12, y-21, 0, x, y, radius);
+      glow.addColorStop(0, 'rgba(' + ink + ',.32)');
+      glow.addColorStop(.55, 'rgba(' + ink + ',.12)');
+      glow.addColorStop(1, 'rgba(' + ink + ',0)');
+      ctx.globalAlpha = strength;
+      ctx.strokeStyle = glow;
+      ctx.stroke();
+      ctx.globalAlpha = strength * .36;
+      ctx.fillStyle = glow;
+      ctx.fillRect(x-radius, y-radius, radius*2, radius*2);
+      ctx.restore();
+    }
+
+    function animate(time) {
+      frame = 0;
+      const ease = 1 - Math.exp(-Math.min(Math.max(time - last, 0), 80) / 65);
+      last = time;
+      ctx.clearRect(0, 0, ctx.canvas.width, ctx.canvas.height);
+      x += (targetX - x) * ease;
+      y += (targetY - y) * ease;
+      strength += (Number(active) - strength) * ease;
+      if (!active && strength < .01) {
+        strength = 0;
+        return;
+      }
+      draw();
+      if (Math.abs(Number(active) - strength) > .005 || Math.hypot(targetX-x, targetY-y) > .2) {
+        frame = requestAnimationFrame(animate);
+      }
+    }
+    function schedule() {
+      if (frame) return;
+      last = performance.now() - 8;
+      frame = requestAnimationFrame(animate);
+    }
+    function refresh() {
+      if (!ctx) return;
+      const style = getComputedStyle(art);
+      background = style.backgroundColor;
+      line = style.getPropertyValue('--grid-line');
+      ink = style.getPropertyValue('--signal-ink');
+      if (active) schedule();
+    }
+    function leave() {
+      if (!active) return;
+      active = false;
+      schedule();
+    }
+    art.addEventListener('pointermove', event => {
+      if (!interactive.matches || event.pointerType !== 'mouse') return;
+      if (!ctx) {
+        ctx = layer(art, 'grid-lens');
+        if (!ctx) return;
+        new MutationObserver(refresh).observe(document.documentElement, { attributes:true, attributeFilter:['data-theme'] });
+      }
+      if (!active) {
+        sizeLayer(ctx, art.clientWidth, art.clientHeight);
+        refresh();
+      }
+      const rect = art.getBoundingClientRect();
+      targetX = event.clientX - rect.left - art.clientLeft;
+      targetY = event.clientY - rect.top - art.clientTop;
+      if (!strength) { x = targetX; y = targetY; }
+      active = true;
+      schedule();
+    });
+    art.addEventListener('pointerleave', leave);
+    art.addEventListener('pointercancel', leave);
+    interactive.addEventListener('change', leave);
+    new ResizeObserver(leave).observe(art);
+    window.addEventListener('blur', leave);
+    return project;
+  }
+
+  function addCursorTrail() {
+    const radius = 150, lifetime = 185;
+    const points = [];
+    let ctx, frame, ink;
+    function reset() {
+      points.length = 0;
+      cancelAnimationFrame(frame);
+      frame = 0;
+      if (ctx) ctx.clearRect(0, 0, radius*2, radius*2);
+    }
+    function render(time) {
+      frame = 0;
+      ctx.clearRect(0, 0, radius*2, radius*2);
+      while (points.length && time - points[0].time > lifetime) points.shift();
+      if (!points.length) return;
+      const head = points[points.length-1];
+      const left = head.x - radius, top = head.y - radius;
+      ctx.canvas.style.transform = 'translate(' + left + 'px,' + top + 'px)';
+      ctx.shadowColor = ctx.strokeStyle = 'rgb(' + ink + ')';
+      ctx.shadowBlur = 5;
+      ctx.lineCap = 'round';
+      let distance = 0;
+      for (let i = points.length-1; i > 0; i--) {
+        const a = points[i], b = points[i-1];
+        distance += Math.hypot(a.x-b.x, a.y-b.y);
+        if (distance > radius) break;
+        const fade = (1 - distance/radius) * (1 - Math.max(0, time-a.time)/lifetime);
+        ctx.globalAlpha = .68 * fade;
+        ctx.lineWidth = .4 + 1.2 * fade;
+        ctx.beginPath();
+        ctx.moveTo(a.x-left, a.y-top);
+        ctx.lineTo(b.x-left, b.y-top);
+        ctx.stroke();
+      }
+      frame = requestAnimationFrame(render);
+    }
+    document.addEventListener('pointermove', event => {
+      if (!interactive.matches || event.pointerType !== 'mouse' || event.buttons) return;
+      if (!ctx) {
+        ctx = layer(document.body, 'cursor-trail');
+        if (!ctx) return;
+        sizeLayer(ctx, radius*2, radius*2);
+        ctx.canvas.style.width = ctx.canvas.style.height = radius*2 + 'px';
+      }
+      if (!frame) ink = getComputedStyle(document.body).getPropertyValue('--signal-ink');
+      points.push({ x:event.clientX, y:event.clientY, time:performance.now() });
+      if (!frame) frame = requestAnimationFrame(render);
+    });
+    document.documentElement.addEventListener('pointerleave', reset);
+    document.addEventListener('pointerdown', reset);
+    window.addEventListener('blur', reset);
+    interactive.addEventListener('change', reset);
+  }
+
+  function illuminate(art, cell, project) {
+    const ctx = layer(art, 'grid-lights');
+    if (!ctx) return;
+
     const randomInt = (min, max) => min + Math.floor(Math.random() * (max - min + 1));
     let width, height, ink, lights = [];
     let visible = false, frame = 0, last = 0;
@@ -47,10 +227,7 @@
       const columns = Math.floor((width - 1) / cell);
       const rows = Math.floor((height - 1) / cell);
       if (columns < 4 || rows < 4) return;
-      const scale = Math.min(devicePixelRatio || 1, 2);
-      canvas.width = Math.round(width * scale);
-      canvas.height = Math.round(height * scale);
-      ctx.setTransform(scale, 0, 0, scale, 0, 0);
+      sizeLayer(ctx, width, height);
       const bands = columns >= 13 ? 4 : 3;
       for (let row = 0; row < 2; row++) {
         for (let col = 0; col < bands; col++) {
@@ -90,19 +267,25 @@
         const start = light.path[0];
         const x = .5 + cell * (start.x + (light.next.x-start.x)*light.progress);
         const y = .5 + cell * (start.y + (light.next.y-start.y)*light.progress);
+        const head = project(x, y);
         let px = x, py = y, distance = 0;
         const colorAt = d => 'rgba(' + ink + ',' + Math.max(0,.82*(1-d/(cell*light.tail))) + ')';
         for (const point of light.path) {
           const tx = .5 + cell*point.x, ty = .5 + cell*point.y;
           const length = Math.hypot(tx-px,ty-py);
           if (length && distance < cell*light.tail) {
-            const gradient = ctx.createLinearGradient(px,py,tx,ty);
+            const from = project(px, py), to = project(tx, ty);
+            const gradient = ctx.createLinearGradient(from.x,from.y,to.x,to.y);
             gradient.addColorStop(0,colorAt(distance));
             gradient.addColorStop(1,colorAt(distance+length));
             ctx.strokeStyle = gradient;
             ctx.beginPath();
-            ctx.moveTo(px,py);
-            ctx.lineTo(tx,ty);
+            ctx.moveTo(from.x,from.y);
+            for (let step = 4; step < length; step += 4) {
+              const p = project(px+(tx-px)*step/length, py+(ty-py)*step/length);
+              ctx.lineTo(p.x,p.y);
+            }
+            ctx.lineTo(to.x,to.y);
             ctx.stroke();
           }
           distance += length;
@@ -110,7 +293,7 @@
         }
         ctx.shadowBlur = 7;
         ctx.beginPath();
-        ctx.arc(x,y,2.4,0,Math.PI*2);
+        ctx.arc(head.x,head.y,2.4,0,Math.PI*2);
         ctx.fill();
         ctx.shadowBlur = 0;
       }

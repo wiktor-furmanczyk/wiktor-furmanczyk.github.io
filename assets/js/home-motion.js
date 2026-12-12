@@ -75,12 +75,10 @@
   const entrance = new IntersectionObserver(entries => {
     for (const entry of entries) {
       if (!entry.isIntersecting) continue;
-      if (entry.target === demo && !started) show(selected, true);
-      entry.target.classList.add('signal-arrived');
+      if (!started) show(selected, true);
       entrance.unobserve(entry.target);
     }
   }, { threshold: .22 });
-  entrance.observe(document.querySelector('.blog-art'));
   entrance.observe(demo);
 
   const track = document.querySelector('#experience-track');
