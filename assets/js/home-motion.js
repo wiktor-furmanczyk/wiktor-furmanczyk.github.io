@@ -13,8 +13,15 @@
   let started = false;
   const status = demo.querySelector('.demo-status');
   const durations = [1400, 2050, 1550];
+  const clock = demo.querySelector('.demo-clock');
+  let ticker;
+  function displayTime(seconds) {
+    clock.textContent = '00:' + String(seconds).padStart(2, '0');
+  }
   function show(index, animate) {
     clearTimeout(timer);
+    clearInterval(ticker);
+    displayTime(0);
     selected = index;
     controls.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
     flows.forEach((flow, i) => { flow.hidden = i !== index; });
@@ -37,9 +44,16 @@
     status.textContent = instant ? demo.dataset.ready : '';
     if (!animate || instant) return;
     started = true;
+    const startTime = performance.now();
+    const totalSeconds = durations.reduce((sum, duration) => sum + duration, 0) / 1000;
+    ticker = setInterval(() => {
+      displayTime(Math.min(totalSeconds, Math.floor((performance.now() - startTime) / 1000)));
+    }, 1000);
     function advance(i) {
       if (i > 0) steps[i-1].dataset.state = 'done';
       if (i === steps.length) {
+        clearInterval(ticker);
+        displayTime(totalSeconds);
         status.textContent = demo.dataset.ready;
         return;
       }

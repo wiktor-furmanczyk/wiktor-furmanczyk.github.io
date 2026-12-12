@@ -1,6 +1,9 @@
 {% assign demo = site.data.work_demos[include.language] %}
 <div class="work-demo" data-ready="{{ demo.ready }}" hidden>
-  <div class="work-demo-bar"><h3 class="demo-title"></h3><strong>{{ demo.label }}</strong></div>
+  <div class="work-demo-bar">
+    <h3 class="demo-title"></h3>
+    <strong>{{ demo.label }}<span class="demo-clock" aria-hidden="true">00:00</span></strong>
+  </div>
   <p class="demo-description"></p>
   {% for scene in demo.scenes %}
   {% assign scene_index = forloop.index0 %}
@@ -27,4 +30,4 @@
   <use class="beam-tip" href="#reading-circuit"/>
 </svg>
 <script src="{{ '/assets/js/grid-lights.js' | relative_url }}?v=3" defer></script>
-<script src="{{ '/assets/js/home-motion.js' | relative_url }}?v=5" defer></script>
+<script src="{{ '/assets/js/home-motion.js' | relative_url }}?v=6" defer></script>

@@ -201,6 +201,13 @@
     }
     syncDisclosure();
     mobile.addEventListener('change', syncDisclosure);
+    function syncShutter(event) {
+      if (event.target !== extra || event.propertyName !== 'grid-template-rows') return;
+      extra.classList.toggle('shutter-moving', event.type === 'transitionrun');
+    }
+    extra.addEventListener('transitionrun', syncShutter);
+    extra.addEventListener('transitionend', syncShutter);
+    extra.addEventListener('transitioncancel', syncShutter);
     moreToggle.hidden = false;
     moreToggle.addEventListener('click', () => {
       moreToggle.setAttribute('aria-expanded', String(moreToggle.getAttribute('aria-expanded') !== 'true'));

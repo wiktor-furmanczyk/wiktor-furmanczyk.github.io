@@ -34,7 +34,15 @@
         </form>
       </div>
       {% if copy.projects.size > 3 %}
-      <button class="gallery-more" type="button" aria-expanded="false" aria-controls="gallery-extra" hidden><span class="when-closed">{{ copy.expand }}</span><span class="when-open">{{ copy.collapse }}</span><span class="gallery-chevron" aria-hidden="true"></span></button>
+      <button class="gallery-more" type="button" aria-expanded="false" aria-controls="gallery-extra" hidden>
+        <svg class="gallery-gear" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+          <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.5"/>
+          <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="3.5" pathLength="16" stroke-dasharray="1 1"/>
+          <circle cx="12" cy="12" r="3" fill="currentColor"/>
+        </svg>
+        <span class="when-closed">{{ copy.expand }}</span><span class="when-open">{{ copy.collapse }}</span>
+        <span class="gallery-chevron" aria-hidden="true"></span>
+      </button>
       {% endif %}
     </div>
   </div>
@@ -45,5 +53,5 @@
   </div>
   <p id="gallery-message" class="gallery-message" role="status" aria-live="polite"></p>
 </section>
-<script src="{{ '/assets/js/gallery.js' | relative_url }}?v=11" defer></script>
+<script src="{{ '/assets/js/gallery.js' | relative_url }}?v=12" defer></script>
 <script src="{{ '/assets/js/access-request.js' | relative_url }}?v=4" defer></script>
