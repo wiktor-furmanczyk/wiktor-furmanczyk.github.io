@@ -1226,7 +1226,21 @@ body:has(.gallery-more:is(:focus, :hover)) { overflow-anchor: none; }
   .experience-list.vertical-track > li + li { margin-top: var(--entry-gap); }
   .vertical-track li { scroll-snap-align: start; }
   .privacy-preview .gallery-track > .gallery-previews > li:nth-child(n+3) { display: none; }
-  .gallery-more { grid-column: 1 / -1; grid-row: 1; width: 100%; }
+  .gallery-access .gallery-more { display: none; }
+  .gallery-heading {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; column-gap: 8px;
+  }
+  .gallery-heading .section-kicker { grid-column: 1 / -1; }
+  .gallery-heading h2 { font-size: clamp(1.35rem, 6.6vw, 1.8rem); }
+  .gallery-heading .gallery-more {
+    grid-template-columns: auto auto; gap: 9px; min-height: 46px; width: 64px;
+    align-items: center; justify-content: center;
+  }
+  .gallery-heading .gallery-gear { width: 25px; height: 25px; }
+  .gallery-heading .gallery-more :is(.when-open, .when-closed) {
+    position: absolute; width: 1px; height: 1px; overflow: hidden;
+    white-space: nowrap; clip-path: inset(50%);
+  }
   .gallery-code { grid-column: 1/-1; }
   .gallery-access { margin-top: var(--gallery-gap); }
   .gallery-contact { width: 100%; }
