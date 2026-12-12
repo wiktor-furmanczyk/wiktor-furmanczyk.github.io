@@ -1,13 +1,14 @@
 {% assign demo = site.data.work_demos[include.language] %}
 <div class="work-demo" data-ready="{{ demo.ready }}" hidden>
   <div class="work-demo-bar">
-    <h3 class="demo-title"></h3>
+    <h3 class="demo-title demo-stack"><span></span></h3>
     <strong>{{ demo.label }}<span class="demo-clock" aria-hidden="true">00:00</span></strong>
   </div>
-  <p class="demo-description"></p>
+  <p class="demo-description demo-stack"><span></span></p>
+  <div class="demo-flows">
   {% for scene in demo.scenes %}
   {% assign scene_index = forloop.index0 %}
-  <ol class="demo-flow" data-scene="{{ forloop.index }}" data-title="{{ demo.titles[scene_index] }}" data-examples="{{ scene.examples | jsonify | escape }}"{% if scene_index == 0 %} data-times="{{ site.data.work_demos.booking_times | jsonify | escape }}"{% elsif scene_index == 2 %} data-amounts="{{ site.data.work_demos.finance | jsonify | escape }}"{% endif %} hidden>
+  <ol class="demo-flow" data-scene="{{ forloop.index }}" data-title="{{ demo.titles[scene_index] }}" data-examples="{{ scene.examples | jsonify | escape }}"{% if scene_index == 0 %} data-times="{{ site.data.work_demos.booking_times | jsonify | escape }}"{% elsif scene_index == 2 %} data-amounts="{{ site.data.work_demos.finance | jsonify | escape }}"{% endif %} inert>
     {% for label in scene.labels %}
       {% assign phase = scene_index | times: 3 | plus: forloop.index0 %}
       <li data-working="{{ demo.working[phase] }}"><strong>{{ label }}</strong><span>{{ scene.examples.first[forloop.index0] }}</span>
@@ -17,10 +18,11 @@
     {% endfor %}
   </ol>
   {% endfor %}
+  </div>
   <div class="demo-controls">
     <button class="demo-next demo-replay" type="button"><span class="action-icon" aria-hidden="true">→</span>{{ demo.next }} <span class="demo-count"></span></button>
     <button class="demo-repeat demo-replay" type="button" aria-label="{{ demo.replay }}"><span class="action-icon" aria-hidden="true">↻</span><span class="replay-label">{{ demo.replay }}</span></button>
-    <span class="demo-status" role="status"></span>
+    <div class="demo-stack"><span class="demo-status" role="status"></span></div>
   </div>
 </div>
 <svg class="reading-beam" aria-hidden="true" focusable="false" viewBox="0 0 20 500" preserveAspectRatio="none">
@@ -30,4 +32,4 @@
   <use class="beam-tip" href="#reading-circuit"/>
 </svg>
 <script src="{{ '/assets/js/grid-lights.js' | relative_url }}?v=5" defer></script>
-<script src="{{ '/assets/js/home-motion.js' | relative_url }}?v=7" defer></script>
+<script src="{{ '/assets/js/home-motion.js' | relative_url }}?v=8" defer></script>

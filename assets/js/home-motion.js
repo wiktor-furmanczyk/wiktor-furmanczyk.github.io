@@ -15,6 +15,30 @@
   const durations = [1400, 2050, 1550];
   const clock = demo.querySelector('.demo-clock');
   let ticker;
+
+  // Let the browser wrap every candidate at the actual width and font size.
+  // Only the active text belongs to the heading, live region or animated step.
+  function reserveLines(output, variants) {
+    for (const text of variants) {
+      const sample = document.createElement('span');
+      sample.className = output.className;
+      sample.dataset.measure = text;
+      sample.inert = true;
+      output.parentElement.append(sample);
+    }
+  }
+  const title = demo.querySelector('.demo-title span');
+  const description = demo.querySelector('.demo-description span');
+  reserveLines(title, flows.map(flow => flow.dataset.title));
+  reserveLines(description, descriptions);
+  const messages = Array.from(demo.querySelectorAll('[data-working]'), step => step.dataset.working + '…');
+  reserveLines(status, [demo.dataset.ready, ...messages]);
+  flows.forEach((flow, index) => {
+    Array.from(flow.children).forEach((step, i) => {
+      reserveLines(step.querySelector('span'), examples[index].map(example => example[i]));
+    });
+  });
+
   function displayTime(seconds) {
     clock.textContent = '00:' + String(seconds).padStart(2, '0');
   }
@@ -22,11 +46,14 @@
     clearTimeout(timer);
     clearInterval(ticker);
     displayTime(0);
+    if (selected !== index) {
+      for (const step of flows[selected].children) step.removeAttribute('data-state');
+    }
     selected = index;
     controls.forEach((button, i) => button.setAttribute('aria-pressed', String(i === index)));
-    flows.forEach((flow, i) => { flow.hidden = i !== index; });
-    demo.querySelector('.demo-description').textContent = descriptions[index];
-    demo.querySelector('.demo-title').textContent = flows[index].dataset.title;
+    flows.forEach((flow, i) => { flow.inert = i !== index; });
+    description.textContent = descriptions[index];
+    title.textContent = flows[index].dataset.title;
     const steps = [...flows[index].children];
     const number = currentExample[index];
     const flow = flows[index];
