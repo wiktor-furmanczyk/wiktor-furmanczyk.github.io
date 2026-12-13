@@ -14,25 +14,7 @@
   let locked = false;
   let checkTimer;
   let pageAccepted = false;
-  let nextTilt;
-  let tilt;
   template.remove();
-
-  function deferTilt() {
-    tilt?.cancel();
-    nextTilt = performance.now() + 6000 + Math.random() * 4000;
-  }
-
-  function remindIfIdle() {
-    if (performance.now() < nextTilt) return;
-    deferTilt();
-    if (reduced.matches || document.hidden || !notice.animate ||
-        content.querySelector(':is(button, a, label, input):is(:hover, :focus-visible)')) return;
-    tilt = notice.animate([
-      { rotate: '0deg' }, { rotate: '-.55deg' }, { rotate: '.45deg' },
-      { rotate: '-.15deg' }, { rotate: '0deg' }
-    ], { duration: 900, easing: 'ease-in-out' });
-  }
 
   function hasAcknowledgement() {
     if (pageAccepted) return true;
@@ -78,7 +60,6 @@
   function lock() {
     if (!locked) {
       content.inert = false;
-      deferTilt();
       if (initialized) {
         main.querySelectorAll('dialog[open]').forEach(dialog => dialog.close());
         liveContent = document.createDocumentFragment();
@@ -89,7 +70,6 @@
       checkTimer = window.setInterval(sync, 500);
     }
     restoreGate();
-    remindIfIdle();
   }
 
   function finishUnlock() {
@@ -103,7 +83,6 @@
   function unlock(animate = false) {
     if (!locked && initialized) return;
     window.clearInterval(checkTimer);
-    tilt?.cancel();
     backdropRepair.remove();
     locked = false;
     // Replace the scrambled preview while the backdrop is still fully blurred.
@@ -136,13 +115,6 @@
   notice.removeAttribute('open');
   notice.removeAttribute('data-pending');
   accept.hidden = false;
-  content.addEventListener('pointerdown', deferTilt);
-  content.addEventListener('focusin', deferTilt);
-  content.addEventListener('pointerover', event => {
-    if (event.target.closest('button, a, label')) deferTilt();
-  });
-  reduced.addEventListener('change', deferTilt);
-  document.addEventListener('visibilitychange', deferTilt);
   notice.addEventListener('cancel', event => event.preventDefault());
   accept.addEventListener('click', () => {
     pageAccepted = true;

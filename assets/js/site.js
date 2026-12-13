@@ -147,6 +147,66 @@ window.addEventListener('scroll', () => {
   });
 }, { passive: true });
 window.addEventListener('wheel', releaseStartupScroll, { passive: true });
+
+// Overlap short wheel steps so consecutive clicks build speed without restarting the easing.
+(() => {
+  const enabled = matchMedia('(any-pointer: fine) and (prefers-reduced-motion: no-preference)');
+  const steps = [];
+  let frame = 0;
+  let position = 0;
+
+  function stop() {
+    cancelAnimationFrame(frame);
+    frame = 0;
+    steps.length = 0;
+  }
+
+  function move(now) {
+    if (Math.abs(window.scrollY - position) > 1) return stop();
+    for (const step of steps) {
+      const t = Math.min(1, Math.max(0, (now - step.start) / 340));
+      const progress = t * t * (3 - 2 * t);
+      position += step.distance * (progress - step.progress);
+      step.progress = progress;
+    }
+    while (steps[0]?.progress === 1) steps.shift();
+    window.scrollTo({ top: position, behavior: 'instant' });
+    frame = steps.length ? requestAnimationFrame(move) : 0;
+  }
+
+  function wheel(event) {
+    const mode = event.deltaMode;
+    const delta = event.deltaY;
+    // Keep fine trackpad gestures, nested scrolling, zoom and keyboard shortcuts native.
+    if (!event.cancelable || event.defaultPrevented || event.ctrlKey || event.metaKey ||
+        event.shiftKey || event.altKey || event.deltaX || !delta || mode === 2 ||
+        (mode === 0 && Math.abs(delta) < 50) ||
+        event.target.closest?.('dialog, input, textarea, select, [contenteditable]') ||
+        document.querySelector('dialog[open]')) return stop();
+    const track = event.target.closest?.('.vertical-track');
+    if (track && track.scrollHeight > track.clientHeight) return stop();
+
+    event.preventDefault();
+    if (steps.length && steps[0].distance * delta < 0) stop();
+    steps.push({ start: performance.now(), distance: delta * (mode === 1 ? 16 : 1) * .68, progress: 0 });
+    if (!frame) {
+      position = window.scrollY;
+      frame = requestAnimationFrame(move);
+    }
+  }
+
+  function configure() {
+    stop();
+    if (enabled.matches) window.addEventListener('wheel', wheel, { passive: false });
+    else window.removeEventListener('wheel', wheel);
+  }
+  enabled.addEventListener('change', configure);
+  configure();
+  for (const type of ['pointerdown', 'keydown', 'hashchange', 'resize', 'blur', 'pagehide']) {
+    window.addEventListener(type, stop, { passive: true });
+  }
+})();
+
 window.addEventListener('touchstart', releaseStartupScroll, { passive: true });
 window.addEventListener('keydown', (event) => {
   if (['ArrowDown', 'ArrowUp', 'PageDown', 'PageUp', 'Home', 'End', ' '].includes(event.key)) releaseStartupScroll();
