@@ -2,6 +2,7 @@
   <form class="sms-form" method="dialog">
     <div class="sms-top">
       <svg class="sms-icon" viewBox="0 0 32 32" aria-hidden="true"><path d="M5 6h22v16H13l-6 5v-5H5z"/><path d="M12 12h9m-9 5h6"/></svg>
+      {{ access_lights }}
       <button class="sms-close" type="button" aria-label="{{ copy.close }}">×</button>
     </div>
     <h2 id="request-title" tabindex="-1">{{ copy.contact }}</h2>

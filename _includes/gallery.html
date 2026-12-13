@@ -35,8 +35,9 @@
       </div>
       {% endif %}
     </div>
+    {% capture access_lights %}<span class="access-lights" aria-hidden="true"><i></i><i></i><i></i></span>{% endcapture %}
     <div class="gallery-access">
-      <a class="gallery-contact button" href="sms:+48690531704" data-request-code aria-haspopup="dialog">{{ copy.contact }} <span aria-hidden="true">↗</span></a>
+      <a class="gallery-contact button" href="sms:+48690531704" data-request-code aria-haspopup="dialog">{{ access_lights }} {{ copy.contact }} <span aria-hidden="true">↗</span></a>
       <div class="gallery-code" hidden>
         <button type="button" class="gallery-code-toggle" aria-expanded="false" aria-controls="gallery-code-form"><span class="gallery-chevron" aria-hidden="true"></span><span class="toggle-label">{{ copy.have_code }}</span></button>
         <form method="post" id="gallery-code-form" hidden>
