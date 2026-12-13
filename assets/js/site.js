@@ -154,6 +154,8 @@ window.addEventListener('wheel', releaseStartupScroll, { passive: true });
   const steps = [];
   let frame = 0;
   let position = 0;
+  let lastWheelTime = -Infinity;
+  let nativeGesture = false;
 
   function stop() {
     cancelAnimationFrame(frame);
@@ -177,10 +179,13 @@ window.addEventListener('wheel', releaseStartupScroll, { passive: true });
   function wheel(event) {
     const mode = event.deltaMode;
     const delta = event.deltaY;
-    // Keep fine trackpad gestures, nested scrolling, zoom and keyboard shortcuts native.
+    // Choose once per burst. Trackpad deltas grow and shrink during a single swipe.
+    if (event.timeStamp - lastWheelTime > 180) {
+      nativeGesture = mode === 0 && (Math.abs(delta) < 50 || !Number.isInteger(delta));
+    }
+    lastWheelTime = event.timeStamp;
     if (!event.cancelable || event.defaultPrevented || event.ctrlKey || event.metaKey ||
-        event.shiftKey || event.altKey || event.deltaX || !delta || mode === 2 ||
-        (mode === 0 && Math.abs(delta) < 50) ||
+        event.shiftKey || event.altKey || event.deltaX || !delta || mode === 2 || nativeGesture ||
         event.target.closest?.('dialog, input, textarea, select, [contenteditable]') ||
         document.querySelector('dialog[open]')) return stop();
     const track = event.target.closest?.('.vertical-track');

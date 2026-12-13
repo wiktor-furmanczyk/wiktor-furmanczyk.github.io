@@ -11,7 +11,7 @@
     clearTimeout(timer);
     tilt?.cancel();
     if (active?.open && !reduced.matches && !document.hidden) {
-      timer = setTimeout(remind, 6000 + Math.random() * 4000);
+      timer = setTimeout(remind, 4000);
     }
   }
 
