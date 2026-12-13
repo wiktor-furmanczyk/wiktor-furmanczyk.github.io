@@ -12,9 +12,13 @@ pl:
   notice_title: Twoja prywatność
   notice_text: Za Twoją zgodą Google Analytics użyje plików cookie, żeby mierzyć odwiedziny, kliknięcia, przewijanie i czas spędzony w sekcjach. Zgodę możesz wycofać w każdej chwili w ustawieniach prywatności.
   analytics_choice: Zgadzam się na statystyki Google Analytics
-  notice_read: Polityka prywatności i ustawienia
-  notice_stats: Zgadzam się na statystyki (opcjonalnie)
-  notice_accept: Akceptuję politykę i wchodzę
+  notice_read: Polityka i ustawienia
+  notice_stats: Akceptuję politykę prywatności i zgadzam się na analitykę.
+  notice_policy_only: Akceptuję politykę prywatności. Analityka pozostaje wyłączona.
+  notice_reject: Odrzuć analitykę
+  notice_include: Dodaj analitykę
+  notice_return: Zapisz i wróć do portfolio
+  notice_accept: Wchodzę
   notice_exit: Wychodzę
   notice_nojs: Aby potwierdzić i otworzyć portfolio, włącz JavaScript w przeglądarce.
   privacy_path: /privacy/
@@ -74,9 +78,13 @@ en:
   notice_title: Your privacy
   notice_text: With your permission, Google Analytics uses cookies to measure visits, clicks, scroll depth and time spent in each section. You can withdraw consent at any time in your privacy settings.
   analytics_choice: Allow Google Analytics statistics
-  notice_read: Privacy policy and settings
-  notice_stats: Allow analytics (optional)
-  notice_accept: Accept the policy and enter
+  notice_read: Policy and settings
+  notice_stats: I accept the privacy policy and consent to analytics.
+  notice_policy_only: I accept the privacy policy. Analytics stays off.
+  notice_reject: Reject analytics
+  notice_include: Include analytics
+  notice_return: Save and return to the portfolio
+  notice_accept: Enter
   notice_exit: Exit
   notice_nojs: Enable JavaScript in your browser to confirm and open the portfolio.
   privacy_path: /en/privacy/
@@ -137,8 +145,12 @@ zh:
   notice_text: 经你同意，Google Analytics 会使用 Cookie 统计访问次数、点击次数、滚动深度和各板块的停留时间。你可以随时在隐私设置中撤回同意。
   analytics_choice: 允许 Google Analytics 进行访问统计
   notice_read: 隐私政策与设置
-  notice_stats: 同意访问统计（可选）
-  notice_accept: 接受隐私政策并进入
+  notice_stats: 我接受隐私政策并同意访问统计。
+  notice_policy_only: 我接受隐私政策。访问统计保持关闭。
+  notice_reject: 拒绝访问统计
+  notice_include: 加入访问统计
+  notice_return: 保存并返回作品集
+  notice_accept: 进入
   notice_exit: 退出
   notice_nojs: 请启用浏览器的 JavaScript 以确认并打开作品集。
   privacy_path: /zh/privacy/

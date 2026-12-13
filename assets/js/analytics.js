@@ -94,6 +94,15 @@ import { trackPortfolio } from './portfolio-interactions.js?v=3';
   if (choice) {
     choice.closest('label').hidden = false;
     choice.addEventListener('change', saveSettings);
+    const back = document.querySelector('[data-privacy-return]');
+    if (back && ['#portfolio', '#projects'].includes(location.hash)) {
+      back.hidden = false;
+      back.addEventListener('click', () => {
+        // An untouched checkbox is an explicit refusal when saved here.
+        saveSettings();
+        location.replace(location.hash === '#projects' ? '../projects/' : '../');
+      });
+    }
   }
   if (notice) {
     notice.addEventListener('portfolio:privacy-choice', event => {

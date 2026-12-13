@@ -5,7 +5,11 @@
   const siteScript = document.currentScript.dataset.siteScript;
   const key = 'veltoweb.privacyAcknowledgement.v3';
   const actions = notice.querySelector('.notice-actions');
-  const statistics = notice.querySelector('#notice-stats');
+  const confirmation = notice.querySelector('#notice-accept');
+  const wording = notice.querySelector('[data-with-stats]');
+  const toggle = notice.querySelector('[data-reject]');
+  const enter = actions.querySelector('[data-enter]');
+  let includeAnalytics = false;
   const analyticsKey = document.documentElement.dataset.analyticsKey;
   const content = notice.querySelector('.notice-content');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
@@ -18,6 +22,20 @@
   let pageAccepted = false;
   let transition = 0;
   template.remove();
+
+  function setScope(include) {
+    includeAnalytics = include;
+    wording.textContent = include ? wording.dataset.withStats : wording.dataset.policyOnly;
+    toggle.textContent = include ? toggle.dataset.reject : toggle.dataset.include;
+    // A previous check must never confirm a different scope.
+    confirmation.checked = false;
+    enter.disabled = true;
+  }
+
+  function restoreScope() {
+    try { setScope(localStorage.getItem(analyticsKey) !== 'denied'); }
+    catch { setScope(false); }
+  }
 
   function hasAcknowledgement() {
     if (pageAccepted) return true;
@@ -64,8 +82,7 @@
     if (!locked) {
       transition++;
       content.inert = false;
-      try { statistics.checked = localStorage.getItem(analyticsKey) === 'granted'; }
-      catch { statistics.checked = false; }
+      restoreScope();
       if (initialized && !liveContent) {
         main.querySelectorAll('dialog[open]').forEach(dialog => dialog.close());
         liveContent = document.createDocumentFragment();
@@ -137,7 +154,7 @@
     }
     if (confirmed) {
       notice.dispatchEvent(new CustomEvent('portfolio:privacy-choice', {
-        detail: { granted: statistics.checked }
+        detail: { granted: includeAnalytics }
       }));
     }
     if (notice.open) notice.close();
@@ -154,27 +171,36 @@
   notice.removeAttribute('open');
   notice.removeAttribute('data-pending');
   actions.hidden = false;
+  toggle.hidden = false;
+  toggle.addEventListener('click', () => setScope(!includeAnalytics));
+  confirmation.addEventListener('change', () => { enter.disabled = !confirmation.checked; });
   notice.addEventListener('cancel', event => event.preventDefault());
   actions.querySelector('[data-exit]').addEventListener('click', () => {
     if (locked) location.replace('about:blank');
   });
-  actions.querySelector('[data-enter]').addEventListener('click', () => {
-    if (!locked) return;
+  enter.addEventListener('click', () => {
+    if (!locked || !confirmation.checked) return;
     pageAccepted = true;
     // Persist the choice even if the analytics module is delayed or blocked.
     try {
-      localStorage.setItem(analyticsKey, statistics.checked ? 'granted' : 'denied');
+      localStorage.setItem(analyticsKey, includeAnalytics ? 'granted' : 'denied');
       if (navigator.cookieEnabled) localStorage.setItem(key, 'accepted');
     } catch { /* Current page only. */ }
     unlock(true);
   });
   window.addEventListener('storage', event => {
-    if (event.key === analyticsKey && locked) statistics.checked = event.newValue === 'granted';
+    if (event.key === analyticsKey || event.key === null) {
+      if (locked) restoreScope();
+      else if (event.newValue !== 'granted') includeAnalytics = false;
+    }
     if (event.key === key || event.key === null) {
       pageAccepted = false;
       sync();
     }
   });
-  window.addEventListener('pageshow', sync);
+  window.addEventListener('pageshow', event => {
+    if (event.persisted && locked) restoreScope();
+    sync();
+  });
   sync();
 })();

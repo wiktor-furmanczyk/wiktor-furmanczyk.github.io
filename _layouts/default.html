@@ -89,10 +89,10 @@
     {% if page.body_class contains 'privacy-page' %}
       <script src="{{ '/assets/js/site.js' | relative_url }}?v=9" defer></script>
     {% else %}
-      <script src="{{ '/assets/js/privacy-gate.js' | relative_url }}?v=10" data-site-script="{{ '/assets/js/site.js' | relative_url }}?v=9" defer></script>
+      <script src="{{ '/assets/js/privacy-gate.js' | relative_url }}?v=11" data-site-script="{{ '/assets/js/site.js' | relative_url }}?v=9" defer></script>
       <script src="{{ '/assets/js/dialog-reminder.js' | relative_url }}?v=2" defer></script>
     {% endif %}
-    <script type="module" src="{{ '/assets/js/analytics.js' | relative_url }}?v=10"></script>
+    <script type="module" src="{{ '/assets/js/analytics.js' | relative_url }}?v=11"></script>
   </head>
   <body class="{{ page.body_class | default: 'standard-page' }}">
 
@@ -128,12 +128,16 @@
           <h2 id="privacy-notice-title" tabindex="-1" autofocus>{{ ui.notice_title }}</h2>
           <p id="privacy-notice-description">{{ ui.notice_text }}</p>
           <div class="notice-policy">
-            <a href="{{ ui.privacy_path | relative_url }}">{{ ui.notice_read }}</a>
-            <span class="policy-led" aria-hidden="true"></span>
+            <a href="{{ ui.privacy_path | relative_url }}#{% if page.body_class contains 'gallery-page' %}projects{% else %}portfolio{% endif %}">{{ ui.notice_read }}</a>
+            <button type="button" class="button button-secondary" data-reject="{{ ui.notice_reject }}" data-include="{{ ui.notice_include }}" hidden>{{ ui.notice_reject }}</button>
           </div>
           <div class="notice-actions" hidden>
-            <label class="analytics-choice"><input id="notice-stats" type="checkbox" autocomplete="off"> {{ ui.notice_stats }}</label>
-            <button type="button" class="button button-primary" data-enter>{{ ui.notice_accept }}</button>
+            <label class="analytics-choice">
+              <input id="notice-accept" type="checkbox" autocomplete="off" required>
+              <span aria-live="polite" data-with-stats="{{ ui.notice_stats }}" data-policy-only="{{ ui.notice_policy_only }}">{{ ui.notice_stats }}</span>
+              <span class="policy-led" aria-hidden="true"></span>
+            </label>
+            <button type="button" class="button button-primary" data-enter disabled>{{ ui.notice_accept }}</button>
             <button type="button" class="button button-secondary" data-exit>{{ ui.notice_exit }}</button>
           </div>
           <noscript><p>{{ ui.notice_nojs }}</p></noscript>
