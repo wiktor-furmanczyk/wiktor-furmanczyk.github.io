@@ -20,66 +20,79 @@
   box-shadow: inset 0 -2px currentColor;
 }
 .demo-choice, .demo-replay { min-height: 44px; font: inherit; cursor: pointer; }
-.home-page .button > span[aria-hidden="true"]:not(.access-lights), .action-icon {
+.home-page .button > span[aria-hidden="true"], .action-icon {
   display: inline-grid; place-items: center; flex: none; width: 1.65em; height: 1.65em;
   border: 1px solid currentColor; border-radius: 6px; font-weight: 650; line-height: 1;
 }
 .action-icon { background: var(--surface-strong); color: var(--sage); border-color: var(--line); }
 
-// Access controls share a small bank of lights. Motion only follows interaction.
-.access-lights {
-  display: inline-flex; flex: none; gap: 5px; padding: 6px 7px; border-radius: 12px;
-  background: #102922; box-shadow: inset 0 1px 3px rgba(0,0,0,.4), 0 0 0 1px rgba(175,235,219,.28);
-  i {
-    width: 5px; height: 5px; border-radius: 50%; color: #62bbff;
-    background: currentColor; box-shadow: 0 0 5px currentColor; opacity: .7;
-  }
-  i:nth-child(2) { color: #67ebed; }
-  i:last-child { color: #72f6b8; }
+// The typing lights inherit their color from the button or dialog.
+.access-icon {
+  display: block; flex: none; width: 23px; height: 23px;
+  path { fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linejoin: round; }
+  circle { fill: currentColor; stroke: none; }
+  circle:nth-of-type(2) { opacity: .75; }
+  circle:last-child { opacity: .5; }
 }
-:root[data-theme="light"] .access-lights { background: #0a315a; }
-.sms-top .access-lights { margin-right: auto; }
-.sms-form:has(textarea:not(:placeholder-shown)) .access-lights i { color: #66f6bc; opacity: 1; }
+.sms-icon .access-icon { width: 100%; height: 100%; }
+.sms-form:has(textarea:not(:placeholder-shown)) .access-icon circle { opacity: 1; }
 .sms-dialog h2:focus { outline: none; }
 .gallery-input-row input[aria-invalid="true"] { border-color: #e46457; }
 
+// One edge drives both the visible area and the gallery shutter, even during reversal.
+@property --sms-edge {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 0%;
+}
+@property --sms-light {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+.sms-dialog[open] {
+  display: flex; flex-direction: column; overflow: hidden;
+  clip-path: inset(var(--sms-edge, 0%) 0 0);
+}
+.sms-form { overflow: auto; overscroll-behavior: contain; }
+.sms-dialog.is-closing .sms-form { pointer-events: none; }
+.sms-dialog::after {
+  content: ''; position: absolute; inset: var(--sms-edge, 0%) 0 auto; height: 56px;
+  transform: scaleY(-1); pointer-events: none; opacity: var(--sms-light, 0);
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  .access-lights i { transition: color .4s, opacity .4s; }
-  .sms-dialog[open] .access-lights i,
-  .gallery-contact:is(:hover, :focus-visible, :active) .access-lights i {
-    animation: access-pulse 1.55s ease-in-out 2;
-    &:nth-child(2) { animation-delay: .18s; }
-    &:last-child { animation-delay: .36s; }
+  .sms-dialog .access-icon { --pulse-start: .7s; }
+  .sms-dialog[open] .access-icon circle,
+  .gallery-contact:is(:hover, :focus-visible, :active) .access-icon circle {
+    animation: access-pulse 1.1s ease-in-out var(--pulse-start, 0s) 2;
+    &:nth-of-type(2) { animation-delay: calc(var(--pulse-start, 0s) + .15s); }
+    &:last-child { animation-delay: calc(var(--pulse-start, 0s) + .3s); }
   }
   @keyframes access-pulse {
-    26% { opacity: .32; }
-    62% { opacity: 1; box-shadow: 0 0 8px currentColor, 0 0 3px currentColor; }
+    25% { opacity: .35; }
+    60% { opacity: 1; filter: drop-shadow(0 0 2px currentColor); }
   }
 
-  // Keep the mobile dialog's toolbar-safe centering transform intact.
-  .sms-dialog, .gallery-code form {
-    transition-property: opacity, translate, clip-path, display, overlay;
-    transition-duration: .2s, .25s, .25s, .25s, .25s;
+  .gallery-code form {
+    transition-property: opacity, translate, clip-path, display;
+    transition-duration: .2s, .25s, .25s, .25s;
     transition-timing-function: ease-in;
     transition-behavior: allow-discrete;
   }
-  .sms-dialog[open], .gallery-code form:not([hidden]) {
+  .gallery-code form:not([hidden]) {
     transition-duration: .2s, .58s, .48s;
     transition-timing-function: cubic-bezier(.22,.74,.24,1);
   }
-  .sms-dialog:not([open]), .gallery-code form[hidden] { pointer-events: none; }
-  .sms-dialog { opacity: 0; translate: 0 calc(50vh + 50%); }
-  .sms-dialog[open] { opacity: 1; translate: 0 0; }
-  .sms-dialog::backdrop {
-    opacity: 0; transition: opacity .28s, display .28s allow-discrete, overlay .28s allow-discrete;
-  }
+  .gallery-code form[hidden] { pointer-events: none; }
+  .sms-dialog::backdrop { opacity: 0; transition: opacity .28s; }
   .sms-dialog[open]::backdrop { opacity: 1; }
+  .sms-dialog.is-closing::backdrop { opacity: 0; transition-delay: .42s; }
   .gallery-code-toggle .gallery-chevron { transition: transform .36s ease; }
   .gallery-code-toggle[aria-expanded=true] .gallery-chevron { filter: drop-shadow(0 0 3px var(--sage)); }
   .gallery-code form { opacity: 0; translate: -6px 0; clip-path: inset(-6px 100% -6px -6px); }
   .gallery-code form:not([hidden]) { opacity: 1; translate: 0 0; clip-path: inset(-6px); }
   @starting-style {
-    .sms-dialog[open] { opacity: 0; translate: 0 calc(50vh + 50%); }
     .sms-dialog[open]::backdrop { opacity: 0; }
     .gallery-code form:not([hidden]) { opacity: 0; translate: -6px 0; clip-path: inset(-6px 100% -6px -6px); }
   }
