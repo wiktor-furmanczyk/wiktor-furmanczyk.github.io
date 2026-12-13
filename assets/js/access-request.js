@@ -9,20 +9,16 @@
   let sweep;
 
   function reveal() {
-    if (reduced.matches || !dialog.animate || !window.CSS?.registerProperty) return;
-    sweep = dialog.animate([
-      { '--sms-edge': '100%', '--sms-light': 0 },
-      { offset: .04, '--sms-light': 1 },
-      { offset: .94, '--sms-light': 1 },
-      { '--sms-edge': '0%', '--sms-light': 0 }
-    ], { duration: 760, easing: 'cubic-bezier(.36,.06,.58,.98)', fill: 'backwards' });
+    if (reduced.matches || !dialog.getAnimations || !window.CSS?.registerProperty) return;
+    dialog.classList.add('sweeping');
+    sweep = dialog.getAnimations().find(animation => animation.animationName === 'dialog-sweep');
   }
   function dismiss() {
     if (!sweep || reduced.matches) return dialog.close();
     if (dialog.classList.contains('is-closing')) return;
     dialog.classList.add('is-closing');
     sweep.reverse();
-    sweep.onfinish = () => dialog.close();
+    sweep.onfinish = sweep.oncancel = () => dialog.close();
   }
   function refresh() {
     intro.setCustomValidity('');
@@ -45,7 +41,7 @@
   dialog.addEventListener('close', () => {
     sweep?.cancel();
     sweep = null;
-    dialog.classList.remove('is-closing');
+    dialog.classList.remove('is-closing', 'sweeping');
     opener.focus({preventScroll:true});
   });
   intro.addEventListener('input', refresh);

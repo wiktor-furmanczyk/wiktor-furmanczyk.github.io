@@ -40,28 +40,47 @@
 .gallery-input-row input[aria-invalid="true"] { border-color: #e46457; }
 
 // One edge drives both the visible area and the gallery shutter, even during reversal.
-@property --sms-edge {
+@property --dialog-edge {
   syntax: "<percentage>";
   inherits: true;
   initial-value: 0%;
 }
-@property --sms-light {
+@property --dialog-light {
   syntax: "<number>";
   inherits: true;
   initial-value: 0;
 }
-.sms-dialog[open] {
+.sms-dialog[open], .privacy-notice[open] {
   display: flex; flex-direction: column; overflow: hidden;
-  clip-path: inset(var(--sms-edge, 0%) 0 0);
 }
 .sms-form { overflow: auto; overscroll-behavior: contain; }
 .sms-dialog.is-closing .sms-form { pointer-events: none; }
-.sms-dialog::after {
-  content: ''; position: absolute; inset: var(--sms-edge, 0%) 0 auto; height: 56px;
-  transform: scaleY(-1); pointer-events: none; opacity: var(--sms-light, 0);
+.sms-dialog::after, .privacy-notice::after {
+  content: ''; position: absolute; inset: var(--dialog-edge, 0%) 0 auto; height: 56px;
+  transform: scaleY(-1); pointer-events: none; opacity: var(--dialog-light, 0);
 }
 
 @media (prefers-reduced-motion: no-preference) {
+  .sms-dialog.sweeping, .privacy-notice.is-closing {
+    clip-path: inset(var(--dialog-edge) 0 0);
+    animation: dialog-sweep .76s cubic-bezier(.36,.06,.58,.98) backwards;
+  }
+  @keyframes dialog-sweep {
+    from { --dialog-edge: 100%; --dialog-light: 0; }
+    4%, 94% { --dialog-light: 1; }
+    to { --dialog-edge: 0%; --dialog-light: 0; }
+  }
+  .privacy-notice.is-closing {
+    animation-direction: reverse;
+    animation-fill-mode: both;
+    &::backdrop { animation: clear-backdrop .76s ease-in-out both; }
+  }
+  // The 8px preview and 6px backdrop blurs combine to 10px. Fade only the viewport.
+  @keyframes clear-backdrop {
+    from { opacity: 1; backdrop-filter: blur(10px); }
+    to { opacity: 0; backdrop-filter: blur(0); }
+  }
+
   .sms-dialog .access-icon { --pulse-start: .7s; }
   .sms-dialog[open] .access-icon circle,
   .gallery-contact:is(:hover, :focus-visible, :active) .access-icon circle {

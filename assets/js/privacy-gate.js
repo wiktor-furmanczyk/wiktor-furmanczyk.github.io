@@ -5,6 +5,8 @@
   const siteScript = document.currentScript.dataset.siteScript;
   const key = 'veltoweb.privacyAcknowledgement.v3';
   const accept = notice.querySelector('button');
+  const content = notice.querySelector('.notice-content');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const backdropRepair = document.createElement('style');
   backdropRepair.textContent = 'dialog.privacy-notice:modal::backdrop { -webkit-backdrop-filter: blur(6px) !important; backdrop-filter: blur(6px) !important; }';
   let liveContent;
@@ -12,7 +14,25 @@
   let locked = false;
   let checkTimer;
   let pageAccepted = false;
+  let nextTilt;
+  let tilt;
   template.remove();
+
+  function deferTilt() {
+    tilt?.cancel();
+    nextTilt = performance.now() + 6000 + Math.random() * 4000;
+  }
+
+  function remindIfIdle() {
+    if (performance.now() < nextTilt) return;
+    deferTilt();
+    if (reduced.matches || document.hidden || !notice.animate ||
+        content.querySelector(':is(button, a, label, input):is(:hover, :focus-visible)')) return;
+    tilt = notice.animate([
+      { rotate: '0deg' }, { rotate: '-.55deg' }, { rotate: '.45deg' },
+      { rotate: '-.15deg' }, { rotate: '0deg' }
+    ], { duration: 900, easing: 'ease-in-out' });
+  }
 
   function hasAcknowledgement() {
     if (pageAccepted) return true;
@@ -57,6 +77,8 @@
 
   function lock() {
     if (!locked) {
+      content.inert = false;
+      deferTilt();
       if (initialized) {
         main.querySelectorAll('dialog[open]').forEach(dialog => dialog.close());
         liveContent = document.createDocumentFragment();
@@ -67,19 +89,35 @@
       checkTimer = window.setInterval(sync, 500);
     }
     restoreGate();
+    remindIfIdle();
   }
 
-  function unlock() {
+  function finishUnlock() {
+    if (locked) return;
+    if (notice.open) notice.close();
+    notice.classList.remove('is-closing');
+    content.inert = false;
+    main.inert = false;
+  }
+
+  function unlock(animate = false) {
     if (!locked && initialized) return;
     window.clearInterval(checkTimer);
+    tilt?.cancel();
     backdropRepair.remove();
     locked = false;
-    if (notice.open) notice.close();
+    // Replace the scrambled preview while the backdrop is still fully blurred.
     main.replaceChildren(liveContent || document.importNode(template.content, true));
     liveContent = null;
     main.classList.remove('privacy-preview');
     main.style.removeProperty('filter');
-    main.inert = false;
+    if (animate && notice.open && !reduced.matches && notice.getAnimations && window.CSS?.registerProperty) {
+      content.inert = true;
+      notice.classList.add('is-closing');
+    }
+    const sweep = notice.getAnimations?.().find(animation => animation.animationName === 'dialog-sweep');
+    if (sweep) sweep.finished.then(finishUnlock, finishUnlock);
+    else finishUnlock();
     if (!initialized) {
       initialized = true;
       const script = document.createElement('script');
@@ -98,11 +136,18 @@
   notice.removeAttribute('open');
   notice.removeAttribute('data-pending');
   accept.hidden = false;
+  content.addEventListener('pointerdown', deferTilt);
+  content.addEventListener('focusin', deferTilt);
+  content.addEventListener('pointerover', event => {
+    if (event.target.closest('button, a, label')) deferTilt();
+  });
+  reduced.addEventListener('change', deferTilt);
+  document.addEventListener('visibilitychange', deferTilt);
   notice.addEventListener('cancel', event => event.preventDefault());
   accept.addEventListener('click', () => {
     pageAccepted = true;
     try { if (navigator.cookieEnabled) localStorage.setItem(key, 'accepted'); } catch { /* Current page only. */ }
-    unlock();
+    unlock(true);
   });
   window.addEventListener('storage', event => {
     if (event.key === key || event.key === null) {

@@ -71,7 +71,7 @@ import { trackPortfolio } from './portfolio-interactions.js?v=3';
       });
       notice.querySelector('button').addEventListener('click', () => send('polityka_potwierdzenie'));
       window.addEventListener('pagehide', () => {
-        if (notice.matches(':modal') && !readingPolicy) send('polityka_opuszczenie_okna');
+        if (notice.matches(':modal:not(.is-closing)') && !readingPolicy) send('polityka_opuszczenie_okna');
       });
       window.addEventListener('pageshow', () => { readingPolicy = false; });
     }

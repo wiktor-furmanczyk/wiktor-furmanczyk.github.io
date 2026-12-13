@@ -1077,7 +1077,7 @@ html[lang="zh-CN"] h1, html[lang="zh-CN"] h2, html[lang="zh-CN"] h3 { letter-spa
     inset: auto 0 0; height: 56px; border-radius: 0 0 6px 6px;
     opacity: 0; transition: opacity .16s ease-out;
   }
-  .gallery-reveal::after, .sms-dialog::after {
+  .gallery-reveal::after, .sms-dialog::after, .privacy-notice::after {
     background:
       linear-gradient(to top, var(--sage) 0 2px, var(--surface-strong) 2px 9px, transparent 9px),
       repeating-linear-gradient(to top, var(--line) 0 1px, var(--surface) 1px 3px, var(--surface-strong) 3px 10px);
