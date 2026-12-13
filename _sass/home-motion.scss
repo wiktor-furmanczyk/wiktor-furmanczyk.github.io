@@ -61,7 +61,14 @@
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .sms-dialog.sweeping, .privacy-notice.is-closing {
+  // Cache the blurred preview while the shutter moves instead of filtering
+  // the entire viewport again on every frame.
+  body:has(> .privacy-notice.is-closing):has(> .privacy-preview) {
+    > .privacy-preview { contain: paint; will-change: transform; filter: blur(10px); }
+    > .site-header, > .site-footer { filter: blur(6px); }
+    > .privacy-notice::backdrop { -webkit-backdrop-filter: none; backdrop-filter: none; }
+  }
+  .sms-dialog.sweeping {
     clip-path: inset(var(--dialog-edge) 0 0);
     animation: dialog-sweep .76s cubic-bezier(.36,.06,.58,.98) backwards;
   }
@@ -71,14 +78,29 @@
     to { --dialog-edge: 0%; --dialog-light: 0; }
   }
   .privacy-notice.is-closing {
-    animation-direction: reverse;
-    animation-fill-mode: both;
-    &::backdrop { animation: clear-backdrop .76s ease-in-out both; }
+    animation: notice-shutter .48s cubic-bezier(.36,.06,.58,.98) both;
+    &::after {
+      inset: 0; height: 100%; mask-image: linear-gradient(to top, black 8px, transparent 56px);
+      animation: notice-ray .48s cubic-bezier(.36,.06,.58,.98) both;
+    }
+    &.is-revealing::backdrop {
+      -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+      animation: clear-backdrop .32s ease-out both;
+    }
   }
-  // The 8px preview and 6px backdrop blurs combine to 10px. Fade only the viewport.
+  @keyframes notice-shutter {
+    from { clip-path: inset(0 0 0); }
+    to { clip-path: inset(100% 0 0); }
+  }
+  @keyframes notice-ray {
+    from { transform: translateY(0) scaleY(-1); opacity: 0; }
+    8%, 94% { opacity: 1; }
+    to { transform: translateY(100%) scaleY(-1); opacity: 0; }
+  }
+  // Fade a fixed blur without recalculating the filter radius on every frame.
   @keyframes clear-backdrop {
-    from { opacity: 1; backdrop-filter: blur(10px); }
-    to { opacity: 0; backdrop-filter: blur(0); }
+    from { opacity: 1; }
+    to { opacity: 0; }
   }
 
   .sms-dialog .access-icon { --pulse-start: .7s; }

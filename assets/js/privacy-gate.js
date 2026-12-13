@@ -5,6 +5,8 @@
   const siteScript = document.currentScript.dataset.siteScript;
   const key = 'veltoweb.privacyAcknowledgement.v3';
   const actions = notice.querySelector('.notice-actions');
+  const statistics = notice.querySelector('#notice-stats');
+  const analyticsKey = document.documentElement.dataset.analyticsKey;
   const content = notice.querySelector('.notice-content');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const backdropRepair = document.createElement('style');
@@ -14,6 +16,7 @@
   let locked = false;
   let checkTimer;
   let pageAccepted = false;
+  let transition = 0;
   template.remove();
 
   function hasAcknowledgement() {
@@ -59,8 +62,11 @@
 
   function lock() {
     if (!locked) {
+      transition++;
       content.inert = false;
-      if (initialized) {
+      try { statistics.checked = localStorage.getItem(analyticsKey) === 'granted'; }
+      catch { statistics.checked = false; }
+      if (initialized && !liveContent) {
         main.querySelectorAll('dialog[open]').forEach(dialog => dialog.close());
         liveContent = document.createDocumentFragment();
         while (main.firstChild) liveContent.append(main.firstChild);
@@ -72,31 +78,11 @@
     restoreGate();
   }
 
-  function finishUnlock() {
-    if (locked) return;
-    if (notice.open) notice.close();
-    notice.classList.remove('is-closing');
-    content.inert = false;
-    main.inert = false;
-  }
-
-  function unlock(animate = false) {
-    if (!locked && initialized) return;
-    window.clearInterval(checkTimer);
-    backdropRepair.remove();
-    locked = false;
-    // Replace the scrambled preview while the backdrop is still fully blurred.
+  function mountPortfolio() {
     main.replaceChildren(liveContent || document.importNode(template.content, true));
     liveContent = null;
     main.classList.remove('privacy-preview');
     main.style.removeProperty('filter');
-    if (animate && notice.open && !reduced.matches && notice.getAnimations && window.CSS?.registerProperty) {
-      content.inert = true;
-      notice.classList.add('is-closing');
-    }
-    const sweep = notice.getAnimations?.().find(animation => animation.animationName === 'dialog-sweep');
-    if (sweep) sweep.finished.then(finishUnlock, finishUnlock);
-    else finishUnlock();
     if (!initialized) {
       initialized = true;
       const script = document.createElement('script');
@@ -105,6 +91,59 @@
     }
     const target = document.getElementById(location.hash.slice(1));
     if (target) target.scrollIntoView();
+  }
+
+  function waitForAnimation(name) {
+    // Include ::backdrop, which runs its own fade after the shutter.
+    const animation = notice.getAnimations({ subtree: true }).find(item => item.animationName === name);
+    // A change to reduced motion can cancel either part of the transition.
+    return animation?.finished.catch(() => {});
+  }
+
+  async function unlock(confirmed = false) {
+    if (!locked && (initialized || content.inert)) return;
+    window.clearInterval(checkTimer);
+    backdropRepair.remove();
+    locked = false;
+    const current = ++transition;
+    const animate = confirmed && notice.open && !reduced.matches && notice.getAnimations;
+    if (animate) {
+      // Fetch the local scripts during the shutter, but don't execute them yet.
+      if (!initialized) {
+        const sources = [...template.content.querySelectorAll('script[src]')].map(script => script.src);
+        for (const href of [...sources, siteScript]) {
+          const hint = document.createElement('link');
+          hint.rel = 'preload';
+          hint.as = 'script';
+          hint.href = href;
+          document.head.append(hint);
+        }
+      }
+      content.inert = true;
+      notice.classList.add('is-closing');
+      await waitForAnimation('notice-shutter');
+      if (current !== transition) return;
+    }
+
+    // Keep the preview still during the shutter. Mount under a fully blurred backdrop.
+    mountPortfolio();
+    if (animate && !reduced.matches) {
+      // Allow the newly mounted controls to take their final size before fading.
+      await new Promise(resolve => requestAnimationFrame(() => requestAnimationFrame(resolve)));
+      if (current !== transition) return;
+      notice.classList.add('is-revealing');
+      await waitForAnimation('clear-backdrop');
+      if (current !== transition) return;
+    }
+    if (confirmed) {
+      notice.dispatchEvent(new CustomEvent('portfolio:privacy-choice', {
+        detail: { granted: statistics.checked }
+      }));
+    }
+    if (notice.open) notice.close();
+    notice.classList.remove('is-closing', 'is-revealing');
+    content.inert = false;
+    main.inert = false;
   }
 
   function sync() {
@@ -116,21 +155,21 @@
   notice.removeAttribute('data-pending');
   actions.hidden = false;
   notice.addEventListener('cancel', event => event.preventDefault());
-  actions.addEventListener('click', event => {
-    const button = event.target.closest('button[data-analytics]');
-    if (!button || !locked) return;
+  actions.querySelector('[data-exit]').addEventListener('click', () => {
+    if (locked) location.replace('about:blank');
+  });
+  actions.querySelector('[data-enter]').addEventListener('click', () => {
+    if (!locked) return;
     pageAccepted = true;
     // Persist the choice even if the analytics module is delayed or blocked.
     try {
-      localStorage.setItem(document.documentElement.dataset.analyticsKey, button.dataset.analytics);
+      localStorage.setItem(analyticsKey, statistics.checked ? 'granted' : 'denied');
       if (navigator.cookieEnabled) localStorage.setItem(key, 'accepted');
     } catch { /* Current page only. */ }
-    notice.dispatchEvent(new CustomEvent('portfolio:privacy-choice', {
-      detail: { granted: button.dataset.analytics === 'granted' }
-    }));
     unlock(true);
   });
   window.addEventListener('storage', event => {
+    if (event.key === analyticsKey && locked) statistics.checked = event.newValue === 'granted';
     if (event.key === key || event.key === null) {
       pageAccepted = false;
       sync();

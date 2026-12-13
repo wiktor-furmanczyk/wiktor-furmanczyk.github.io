@@ -134,6 +134,10 @@ body:has(.privacy-notice[data-pending]) > :not(.privacy-notice) { visibility: hi
   }
   a { color: var(--sage); text-underline-offset: .15em; padding-block: 8px; }
   .notice-actions:not([hidden]) { display: grid; gap: 10px; margin-top: 16px; }
+  .analytics-choice:not([hidden]) {
+    margin: 0 0 4px; padding: 10px 12px; font-size: .92rem; font-weight: 500;
+    background: var(--surface-soft); line-height: 1.4;
+  }
   button { padding: 10px 12px; min-height: 46px; cursor: pointer; line-height: 1.35; }
   button[hidden] { display: none; }
 }

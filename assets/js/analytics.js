@@ -101,13 +101,21 @@ import { trackPortfolio } from './portfolio-interactions.js?v=3';
       apply(granted);
       if (granted) reportConfirmation();
     });
-    notice.querySelector('[data-analytics="granted"]').hidden = false;
+    // Another tab can acknowledge the notice while this one is still locked.
+    notice.addEventListener('close', () => {
+      if (!started && readConsent()) apply(true);
+    });
+  }
+  function syncConsent() {
+    const granted = readConsent();
+    if (granted && notice?.open) return;
+    apply(granted);
   }
   window.addEventListener('storage', event => {
-    if (event.key === key || event.key === null) apply(readConsent());
+    if (event.key === key || event.key === null) syncConsent();
   });
   window.addEventListener('pageshow', event => {
-    if (event.persisted) apply(readConsent());
+    if (event.persisted) syncConsent();
   });
-  apply(readConsent());
+  syncConsent();
 })();
