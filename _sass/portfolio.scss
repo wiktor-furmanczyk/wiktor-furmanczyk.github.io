@@ -135,9 +135,13 @@ body:has(.privacy-notice[data-pending]) > :not(.privacy-notice) { visibility: hi
   }
   a { color: var(--sage); text-underline-offset: .15em; padding-block: 8px; }
   .notice-actions:not([hidden]) { display: grid; gap: 10px; margin-top: 16px; }
+  // The tint reflects the scope. The LED reflects confirmation of either choice.
+  .notice-actions { --scope-tint: 239, 177, 36; }
+  .notice-actions.with-analytics { --scope-tint: 26, 183, 122; }
   .analytics-choice:not([hidden]) {
     margin: 0 0 4px; padding: 12px 16px 12px 12px; font-size: .92rem; font-weight: 500;
-    background: var(--surface-soft); line-height: 1.4;
+    background: rgba(var(--scope-tint), .11); line-height: 1.4;
+    &:not(:hover):not(:focus-within) { border-color: rgba(var(--scope-tint), .5); }
   }
   button { padding: 10px 12px; min-height: 46px; cursor: pointer; line-height: 1.35; }
   button[data-enter]:disabled {

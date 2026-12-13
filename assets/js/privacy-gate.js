@@ -25,6 +25,7 @@
 
   function setScope(include) {
     includeAnalytics = include;
+    actions.classList.toggle('with-analytics', include);
     wording.textContent = include ? wording.dataset.withStats : wording.dataset.policyOnly;
     toggle.textContent = include ? toggle.dataset.reject : toggle.dataset.include;
     // A previous check must never confirm a different scope.
