@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="noindex, nofollow">
+  <meta name="theme-color" content="#000000">
+  <link rel="icon" href="data:,">
+  <title>VeltoWeb</title>
+  <style>
+    html { background: #000; color: #fff; }
+    body { margin: 0; height: 100vh; height: 100svh; display: grid; place-items: center; overflow: hidden; }
+    h1 {
+      margin: 0;
+      font: 700 clamp(28px, 4vmin, 42px)/1 Arial, sans-serif;
+      transform: rotate(90deg);
+    }
+    @media (prefers-reduced-motion: no-preference) {
+      h1 { animation: orbit 14s linear infinite; }
+    }
+    /* Counter-rotate the text so the eyes stay above the mouth. */
+    @keyframes orbit {
+      from { transform: rotate(0turn) translateY(-30vmin) rotate(90deg); }
+      to   { transform: rotate(1turn) translateY(-30vmin) rotate(-270deg); }
+    }
+  </style>
+</head>
+<body>
+  <h1 aria-label="Smutna buźka">:(</h1>
+</body>
+</html>

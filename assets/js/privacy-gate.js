@@ -176,8 +176,8 @@
   toggle.addEventListener('click', () => setScope(!includeAnalytics));
   confirmation.addEventListener('change', () => { enter.disabled = !confirmation.checked; });
   notice.addEventListener('cancel', event => event.preventDefault());
-  actions.querySelector('[data-exit]').addEventListener('click', () => {
-    if (locked) location.replace('about:blank');
+  actions.querySelector('[data-exit]').addEventListener('click', event => {
+    if (locked) location.replace(event.currentTarget.dataset.exit);
   });
   enter.addEventListener('click', () => {
     if (!locked || !confirmation.checked) return;

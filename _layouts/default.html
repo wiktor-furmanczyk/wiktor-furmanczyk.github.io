@@ -89,7 +89,7 @@
     {% if page.body_class contains 'privacy-page' %}
       <script src="{{ '/assets/js/site.js' | relative_url }}?v=9" defer></script>
     {% else %}
-      <script src="{{ '/assets/js/privacy-gate.js' | relative_url }}?v=12" data-site-script="{{ '/assets/js/site.js' | relative_url }}?v=9" defer></script>
+      <script src="{{ '/assets/js/privacy-gate.js' | relative_url }}?v=13" data-site-script="{{ '/assets/js/site.js' | relative_url }}?v=9" defer></script>
       <script src="{{ '/assets/js/dialog-reminder.js' | relative_url }}?v=2" defer></script>
     {% endif %}
     <script type="module" src="{{ '/assets/js/analytics.js' | relative_url }}?v=11"></script>
@@ -138,7 +138,7 @@
               <span class="policy-led" aria-hidden="true"></span>
             </label>
             <button type="button" class="button button-primary" data-enter disabled>{{ ui.notice_accept }}</button>
-            <button type="button" class="button button-secondary" data-exit>{{ ui.notice_exit }}</button>
+            <button type="button" class="button button-secondary" data-exit="{{ '/exit/' | relative_url }}">{{ ui.notice_exit }}</button>
           </div>
           <noscript><p>{{ ui.notice_nojs }}</p></noscript>
         </div>
