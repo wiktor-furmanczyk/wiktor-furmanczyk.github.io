@@ -125,7 +125,12 @@ body:has(.privacy-notice[data-pending]) > :not(.privacy-notice) { visibility: hi
   &:focus, h2[tabindex="-1"]:focus { outline: none; }
   p { margin: 12px 0 20px; color: var(--muted); line-height: 1.5; }
   .notice-policy { display: flex; flex-wrap: wrap; gap: 6px 12px; align-items: center; justify-content: space-between; font-size: .92rem; }
-  .notice-policy button { width: auto; font-size: inherit; padding: 8px 10px; min-height: 42px; }
+  .notice-policy button[data-reject] {
+    width: auto; min-height: 44px; padding: 6px;
+    font-size: .875rem; font-weight: 500; color: var(--muted);
+    background: transparent; border: 0; text-decoration: underline; text-underline-offset: .15em;
+    &:hover, &:focus-visible { color: var(--text); text-decoration-thickness: 2px; transform: none; }
+  }
   .policy-led {
     flex: none; width: 9px; height: 9px; margin-left: auto; border-radius: 50%;
     color: #eb4545; background: currentColor; box-shadow: 0 0 0 4px rgba(235,69,69,.12), 0 0 10px currentColor;
@@ -153,7 +158,6 @@ body:has(.privacy-notice[data-pending]) > :not(.privacy-notice) { visibility: hi
 @media (max-width: 380px) {
   .privacy-notice .notice-policy {
     display: grid; grid-template-columns: 1fr 1fr; text-align: center;
-    button { padding: 6px; }
   }
 }
 @media (max-height: 640px) {

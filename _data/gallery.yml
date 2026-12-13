@@ -10,9 +10,9 @@ pl:
   sms_open: Otwórz SMS
   privacy_label: Prywatność
   notice_title: Twoja prywatność
-  notice_text: Za Twoją zgodą Google Analytics użyje plików cookie, żeby mierzyć odwiedziny, kliknięcia, przewijanie i czas spędzony w sekcjach. Zgodę możesz wycofać w każdej chwili w ustawieniach prywatności.
+  notice_text: Dbam o Twoje dane i nie używam ich do reklam. Za Twoją zgodą Google Analytics użyje plików cookie do pomiaru wizyt, kliknięć, przewijania i czasu spędzonego w sekcjach. Dzięki temu mogę lepiej dopasować treści i uprościć nawigację. W polityce prywatności znajdziesz szczegóły i w każdej chwili wycofasz zgodę.
   analytics_choice: Zgadzam się na statystyki Google Analytics
-  notice_read: Polityka i ustawienia
+  notice_read: Polityka prywatności
   notice_stats: Akceptuję politykę prywatności i zgadzam się na analitykę.
   notice_policy_only: Akceptuję politykę prywatności. Analityka pozostaje wyłączona.
   notice_reject: Odrzuć analitykę
@@ -76,9 +76,9 @@ en:
   sms_open: Open messages
   privacy_label: Privacy
   notice_title: Your privacy
-  notice_text: With your permission, Google Analytics uses cookies to measure visits, clicks, scroll depth and time spent in each section. You can withdraw consent at any time in your privacy settings.
+  notice_text: I take care of your data and never use it for ads. With your permission, Google Analytics uses cookies to measure visits, clicks, scroll depth and time spent in each section. This helps me improve the content and make the site easier to navigate. See the privacy policy for details or to withdraw consent at any time.
   analytics_choice: Allow Google Analytics statistics
-  notice_read: Policy and settings
+  notice_read: Privacy policy
   notice_stats: I accept the privacy policy and consent to analytics.
   notice_policy_only: I accept the privacy policy. Analytics stays off.
   notice_reject: Reject analytics
@@ -142,7 +142,7 @@ zh:
   sms_open: 打开短信
   privacy_label: 隐私说明
   notice_title: 你的隐私
-  notice_text: 经你同意，Google Analytics 会使用 Cookie 统计访问次数、点击次数、滚动深度和各板块的停留时间。你可以随时在隐私设置中撤回同意。
+  notice_text: 我重视你的隐私，不会将你的数据用于广告。经你同意，Google Analytics 会使用 Cookie 统计访问次数、点击次数、滚动深度和各板块的停留时间。这能帮助我改进内容，让你更容易找到想看的信息。你可以在隐私政策中查看详情，随时撤回同意。
   analytics_choice: 允许 Google Analytics 进行访问统计
   notice_read: 隐私政策与设置
   notice_stats: 我接受隐私政策并同意访问统计。
