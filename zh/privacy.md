@@ -9,6 +9,12 @@ body_class: standard-page privacy-page
 
 # 隐私说明
 
+## 隐私设置
+
+访问统计为可选功能。**如需撤回同意，请取消勾选下方选项。** 更改将在此浏览器中立即生效。你仍可继续浏览作品集。
+
+{% include analytics-choice.html %}
+
 我是 Wiktor Furmańczyk（VeltoWeb），负责处理作品集访问申请中的个人信息。如有隐私问题，可以发短信至 [+48 690 531 704](sms:+48690531704) 联系我。
 
 ## 申请访问码
@@ -23,9 +29,7 @@ body_class: standard-page privacy-page
 
 在你同意后（《通用数据保护条例》第6条第1款第a项），我会使用 Google Analytics 4 统计访问次数、按钮点击以及滚动深度（25%、50%、75% 和 100%）。我会区分前往 LinkedIn 的不同按钮，统计工作经历和项目列表的滚动情况、开始填写表单的次数、打开作品展示的结果，以及选择缩略图或播放视频等操作。我还会统计各板块在活动标签页屏幕中央可见的秒数。一分钟无操作后暂停计时，下一次操作时恢复。统计启用时，我也会统计隐私说明的打开次数和访客确认隐私提示的次数。Google Ireland Limited 会收到不含查询参数的页面地址、浏览器和设备信息，以及来自 `_ga` Cookie 的假名标识符。这些 Cookie 设置为 90 天后到期。我不会将统计数据用于广告，也不会向 GA4 发送电话号码、表单内容、短信或访问码。
 
-你可以随时通过下方选项启用统计，也可以撤回同意，停止在此浏览器中进行后续统计。[了解 Google 如何处理数据](https://policies.google.com/technologies/partner-sites?hl=zh-CN)。
-
-{% include analytics-choice.html %}
+[了解 Google 如何处理数据](https://policies.google.com/technologies/partner-sites?hl=zh-CN)。
 
 ## 托管与浏览器存储
 

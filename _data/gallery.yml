@@ -10,11 +10,11 @@ pl:
   sms_open: Otwórz SMS
   privacy_label: Prywatność
   notice_title: Twoja prywatność
-  notice_text: Możesz wejść bez statystyk. Jeśli je włączysz, Google Analytics zacznie mierzyć odsłony, kliknięcia, przewijanie i czas spędzony w poszczególnych sekcjach.
-  notice_confirm: Akceptuję
-  analytics_choice: Zgadzam się na statystyki (opcjonalnie)
-  notice_read: politykę prywatności
-  notice_accept: Przejdź do portfolio
+  notice_text: Za Twoją zgodą Google Analytics użyje plików cookie, żeby mierzyć odwiedziny, kliknięcia, przewijanie i czas spędzony w sekcjach. Zgodę możesz wycofać w każdej chwili w ustawieniach prywatności.
+  analytics_choice: Zgadzam się na statystyki Google Analytics
+  notice_read: Polityka prywatności i ustawienia
+  notice_accept: Akceptuję politykę i statystyki
+  notice_decline: Wchodzę bez statystyk
   notice_nojs: Aby potwierdzić i otworzyć portfolio, włącz JavaScript w przeglądarce.
   privacy_path: /privacy/
   sms_privacy: Numer otrzymam po wysłaniu SMS-a. Użyję go tylko w sprawie dostępu do portfolio.
@@ -71,11 +71,11 @@ en:
   sms_open: Open messages
   privacy_label: Privacy
   notice_title: Your privacy
-  notice_text: You can continue without analytics. If you opt in, Google Analytics starts measuring page views, clicks, scroll depth and time spent in each section.
-  notice_confirm: I accept the
-  analytics_choice: Allow analytics (optional)
-  notice_read: privacy policy
-  notice_accept: Continue to the portfolio
+  notice_text: With your permission, Google Analytics uses cookies to measure visits, clicks, scroll depth and time spent in each section. You can withdraw consent at any time in your privacy settings.
+  analytics_choice: Allow Google Analytics statistics
+  notice_read: Privacy policy and settings
+  notice_accept: Accept policy and allow analytics
+  notice_decline: Continue without analytics
   notice_nojs: Enable JavaScript in your browser to confirm and open the portfolio.
   privacy_path: /en/privacy/
   sms_privacy: I receive your number when you send the text. I’ll use it only to contact you about portfolio access.
@@ -132,11 +132,11 @@ zh:
   sms_open: 打开短信
   privacy_label: 隐私说明
   notice_title: 你的隐私
-  notice_text: 你可以选择不开启统计功能。开启后，Google Analytics 将开始统计浏览量、点击次数、滚动深度和各板块的停留时间。
-  notice_confirm: 我接受
-  analytics_choice: 同意访问统计（可选）
-  notice_read: 隐私政策
-  notice_accept: 进入作品集
+  notice_text: 经你同意，Google Analytics 会使用 Cookie 统计访问次数、点击次数、滚动深度和各板块的停留时间。你可以随时在隐私设置中撤回同意。
+  analytics_choice: 允许 Google Analytics 进行访问统计
+  notice_read: 隐私政策与设置
+  notice_accept: 接受隐私政策并同意统计
+  notice_decline: 不开启统计，继续浏览
   notice_nojs: 请启用浏览器的 JavaScript 以确认并打开作品集。
   privacy_path: /zh/privacy/
   sms_privacy: 发送短信后我才会收到你的号码，仅用于与你联系作品集访问事宜。

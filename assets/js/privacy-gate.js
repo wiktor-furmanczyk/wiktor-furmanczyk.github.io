@@ -4,8 +4,7 @@
   const template = main.querySelector('#portfolio-content');
   const siteScript = document.currentScript.dataset.siteScript;
   const key = 'veltoweb.privacyAcknowledgement.v3';
-  const accept = notice.querySelector('button');
-  const acknowledgement = notice.querySelector('#policy-acknowledgement');
+  const actions = notice.querySelector('.notice-actions');
   const content = notice.querySelector('.notice-content');
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   const backdropRepair = document.createElement('style');
@@ -60,8 +59,6 @@
 
   function lock() {
     if (!locked) {
-      acknowledgement.checked = false;
-      accept.disabled = true;
       content.inert = false;
       if (initialized) {
         main.querySelectorAll('dialog[open]').forEach(dialog => dialog.close());
@@ -117,15 +114,20 @@
 
   notice.removeAttribute('open');
   notice.removeAttribute('data-pending');
-  accept.hidden = false;
-  acknowledgement.addEventListener('change', () => {
-    accept.disabled = !acknowledgement.checked;
-  });
+  actions.hidden = false;
   notice.addEventListener('cancel', event => event.preventDefault());
-  accept.addEventListener('click', () => {
-    if (!acknowledgement.checked) return;
+  actions.addEventListener('click', event => {
+    const button = event.target.closest('button[data-analytics]');
+    if (!button || !locked) return;
     pageAccepted = true;
-    try { if (navigator.cookieEnabled) localStorage.setItem(key, 'accepted'); } catch { /* Current page only. */ }
+    // Persist the choice even if the analytics module is delayed or blocked.
+    try {
+      localStorage.setItem(document.documentElement.dataset.analyticsKey, button.dataset.analytics);
+      if (navigator.cookieEnabled) localStorage.setItem(key, 'accepted');
+    } catch { /* Current page only. */ }
+    notice.dispatchEvent(new CustomEvent('portfolio:privacy-choice', {
+      detail: { granted: button.dataset.analytics === 'granted' }
+    }));
     unlock(true);
   });
   window.addEventListener('storage', event => {

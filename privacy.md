@@ -9,6 +9,12 @@ body_class: standard-page privacy-page
 
 # Prywatność
 
+## Ustawienia prywatności
+
+Zgoda na statystyki jest dobrowolna. **Aby ją wycofać, odznacz poniższe pole.** Zmiana działa od razu w tej przeglądarce. Nadal możesz korzystać z portfolio.
+
+{% include analytics-choice.html %}
+
 Administratorem danych związanych z kontaktem w sprawie portfolio jestem ja, Wiktor Furmańczyk (VeltoWeb). W sprawach prywatności możesz napisać do mnie SMS na numer [+48 690 531 704](sms:+48690531704).
 
 ## Gdy prosisz o kod dostępu
@@ -23,9 +29,7 @@ Podstawą przetwarzania jest mój prawnie uzasadniony interes w obsłudze próś
 
 Za Twoją zgodą (art. 6 ust. 1 lit. a RODO) używam Google Analytics 4, żeby policzyć odwiedziny, kliknięcia w przyciski i osiągnięte progi przewijania (25%, 50%, 75% i 100%). Rozróżniam przyciski prowadzące na LinkedIn i mierzę przewijanie list doświadczenia i projektów. Zliczam rozpoczęcie formularza, wynik próby otwarcia galerii oraz działania w prezentacjach, takie jak wybór miniatury czy odtworzenie filmu. Mierzę też, przez ile sekund dana sekcja znajduje się na środku ekranu w aktywnej karcie. Po minucie bez interakcji pomiar czasu zatrzymuje się do kolejnej aktywności. Raport pokazuje też otwarcia tej polityki i potwierdzenia komunikatu. Liczę je wyłącznie w czasie, gdy zgoda na statystyki jest aktywna. Google Ireland Limited otrzymuje adres oglądanej strony bez parametrów, informacje o przeglądarce i urządzeniu oraz pseudonimowy identyfikator z plików cookie `_ga`. Ustawiam te pliki na 90 dni. Statystyki nie służą reklamom. Do GA4 nie wysyłam numerów telefonu, treści formularza, SMS-ów ani kodów dostępu.
 
-Wybór jest dobrowolny. Poniżej możesz w każdej chwili włączyć statystyki lub wycofać zgodę na kolejne pomiary w tej przeglądarce. [Jak Google przetwarza dane](https://policies.google.com/technologies/partner-sites?hl=pl).
-
-{% include analytics-choice.html %}
+[Jak Google przetwarza dane](https://policies.google.com/technologies/partner-sites?hl=pl).
 
 ## Hosting i pamięć przeglądarki
 

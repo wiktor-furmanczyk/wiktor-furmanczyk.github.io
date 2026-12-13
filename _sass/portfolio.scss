@@ -104,8 +104,13 @@ a:focus-visible, button:focus-visible, summary:focus-visible, .sms-form textarea
 html:has(.privacy-notice[open]) { overscroll-behavior-y: contain; }
 body:has(.privacy-notice[data-pending]) > :not(.privacy-notice) { visibility: hidden; }
 .privacy-preview { filter: blur(8px); pointer-events: none; user-select: none; }
-.analytics-choice:not([hidden]) { display: flex; align-items: center; gap: .75rem; min-height: 44px; margin-block: .5rem 1rem; cursor: pointer; }
-.analytics-choice input, .policy-choice input { flex: none; width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--sage); cursor: pointer; }
+.analytics-choice:not([hidden]) {
+  display: flex; align-items: center; gap: .75rem; cursor: pointer;
+  margin: 1rem 0 2rem; padding: 14px 16px; border-radius: 10px;
+  background: var(--surface); border: 1px solid var(--line); font-weight: 600;
+  &:focus-within, &:hover { border-color: var(--sage); }
+}
+.analytics-choice input { flex: none; width: 1.15rem; height: 1.15rem; margin: 0; accent-color: var(--sage); cursor: pointer; }
 @media (max-width: 760px) {
   .privacy-preview .experience-list.vertical-track > li:nth-child(n + 3) { display: none; }
 }
@@ -119,32 +124,21 @@ body:has(.privacy-notice[data-pending]) > :not(.privacy-notice) { visibility: hi
   h2 { margin: 18px 0 0; font-size: clamp(1.55rem, 4vw, 2rem); }
   &:focus, h2[tabindex="-1"]:focus { outline: none; }
   p { margin: 12px 0 20px; color: var(--muted); line-height: 1.5; }
-  .policy-choice, .analytics-choice { padding: 10px 12px; line-height: 1.4; font-size: .95rem; }
-  .policy-choice {
-    position: relative; display: flex; gap: .75rem; align-items: center; min-height: 48px;
-    background: var(--surface-soft); border: 1px solid var(--line); border-radius: 10px;
-    label { cursor: pointer; }
-    label::before { content: ''; position: absolute; inset: 0; }
-    input, a { position: relative; z-index: 1; }
-  }
-  .analytics-choice { margin: 4px 1px 0; }
+  .notice-policy { display: flex; gap: 1rem; align-items: center; padding-right: 6px; font-size: .95rem; }
   .policy-led {
     flex: none; width: 9px; height: 9px; margin-left: auto; border-radius: 50%;
     color: #eb4545; background: currentColor; box-shadow: 0 0 0 4px rgba(235,69,69,.12), 0 0 10px currentColor;
   }
-  input:checked ~ .policy-led {
+  &.is-closing .policy-led {
     color: #16b474; box-shadow: 0 0 0 4px rgba(22,180,116,.14), 0 0 10px currentColor;
   }
-  a { color: var(--sage); text-underline-offset: .15em; }
-  button { margin-top: 16px; width: 100%; min-height: 44px; cursor: pointer; }
-  .notice-actions button:disabled {
-    cursor: not-allowed; transform: none; box-shadow: none; border-color: transparent;
-    background: #39403e; color: #ced2d0;
-  }
+  a { color: var(--sage); text-underline-offset: .15em; padding-block: 8px; }
+  .notice-actions:not([hidden]) { display: grid; gap: 10px; margin-top: 16px; }
+  button { padding: 10px 12px; min-height: 46px; cursor: pointer; line-height: 1.35; }
   button[hidden] { display: none; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  .privacy-notice[open]:not(.is-closing) input:not(:checked) ~ .policy-led {
+  .privacy-notice[open]:not(.is-closing) .policy-led {
     animation: policy-flicker 3.7s ease-in-out infinite;
   }
   @keyframes policy-flicker {
@@ -230,7 +224,6 @@ body:has(.privacy-notice[data-pending]) > :not(.privacy-notice) { visibility: hi
 
 :root[data-theme="light"] {
   color-scheme: light;
-  .privacy-notice .notice-actions button:disabled { background: #e2e6ec; color: #566374; }
   --bg: #f6faff;
   --bg-deep: #edf5ff;
   --surface: #fff;

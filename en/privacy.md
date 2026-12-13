@@ -9,6 +9,12 @@ body_class: standard-page privacy-page
 
 # Privacy
 
+## Privacy settings
+
+Analytics is optional. **To withdraw consent, clear the checkbox below.** The change takes effect immediately in this browser. You can still browse the portfolio.
+
+{% include analytics-choice.html %}
+
 I’m Wiktor Furmańczyk (VeltoWeb), the controller of personal data used to handle portfolio enquiries. You can text me about privacy at [+48 690 531 704](sms:+48690531704).
 
 ## When you request an access code
@@ -23,9 +29,7 @@ My legal basis is my legitimate interest in handling access requests and related
 
 With your consent (Article 6(1)(a) GDPR), I use Google Analytics 4 to count visits, button clicks and scroll milestones (25%, 50%, 75% and 100%). I distinguish the buttons that lead to LinkedIn and measure scrolling within the experience and project lists. I count form starts, the outcome of gallery access attempts, and actions such as selecting a thumbnail or playing a video. I also measure how many seconds a section occupies the centre of the screen in the active tab. Timing pauses after one minute without interaction and resumes on activity. Reports also count views of this policy and acknowledgements of the privacy notice while visitor statistics are enabled. Google Ireland Limited receives the page address without query parameters, browser and device information, and a pseudonymous identifier from `_ga` cookies. I set these cookies to expire after 90 days. I do not use analytics for advertising or send phone numbers, form entries, text messages or access codes to GA4.
 
-You can use the control below to allow statistics or withdraw consent for future measurements in this browser at any time. [How Google processes data](https://policies.google.com/technologies/partner-sites?hl=en).
-
-{% include analytics-choice.html %}
+[How Google processes data](https://policies.google.com/technologies/partner-sites?hl=en).
 
 ## Hosting and browser storage
 

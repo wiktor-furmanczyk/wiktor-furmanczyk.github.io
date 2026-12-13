@@ -2,10 +2,11 @@ import { trackPortfolio } from './portfolio-interactions.js?v=3';
 
 (() => {
   const id = 'G-HTF9S3GZJJ';
-  const key = 'veltoweb.analytics.v2';
+  const key = document.documentElement.dataset.analyticsKey;
   const choice = document.querySelector('[data-analytics-choice]');
   const notice = document.querySelector('.privacy-notice');
   let started = false;
+  let reportConfirmation;
 
   function readConsent() {
     try { return localStorage.getItem(key) === 'granted'; }
@@ -69,7 +70,7 @@ import { trackPortfolio } from './portfolio-interactions.js?v=3';
         readingPolicy = !(event.ctrlKey || event.metaKey || event.shiftKey || event.altKey);
         send('polityka_link_w_oknie');
       });
-      notice.querySelector('button').addEventListener('click', () => send('polityka_potwierdzenie'));
+      reportConfirmation = () => send('polityka_potwierdzenie');
       window.addEventListener('pagehide', () => {
         if (notice.matches(':modal:not(.is-closing)') && !readingPolicy) send('polityka_opuszczenie_okna');
       });
@@ -83,7 +84,7 @@ import { trackPortfolio } from './portfolio-interactions.js?v=3';
     document.head.append(tag);
   }
 
-  function save() {
+  function saveSettings() {
     const granted = choice.checked;
     try { localStorage.setItem(key, granted ? 'granted' : 'denied'); }
     catch { /* The choice applies to this page only. */ }
@@ -92,7 +93,15 @@ import { trackPortfolio } from './portfolio-interactions.js?v=3';
 
   if (choice) {
     choice.closest('label').hidden = false;
-    choice.addEventListener('change', save);
+    choice.addEventListener('change', saveSettings);
+  }
+  if (notice) {
+    notice.addEventListener('portfolio:privacy-choice', event => {
+      const { granted } = event.detail;
+      apply(granted);
+      if (granted) reportConfirmation();
+    });
+    notice.querySelector('[data-analytics="granted"]').hidden = false;
   }
   window.addEventListener('storage', event => {
     if (event.key === key || event.key === null) apply(readConsent());
