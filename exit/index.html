@@ -1,31 +1,137 @@
+---
+layout: null
+---
 <!doctype html>
 <html lang="pl">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="robots" content="noindex, nofollow">
-  <meta name="theme-color" content="#000000">
+  <meta name="theme-color" content="#030408">
   <link rel="icon" href="data:,">
   <title>VeltoWeb</title>
   <style>
-    html { background: #000; color: #fff; }
-    body { margin: 0; height: 100vh; height: 100svh; display: grid; place-items: center; overflow: hidden; }
+    :root {
+      --unit: min(1vmin, 12px);
+      --sun: clamp(150px, 26vmin, 280px);
+      --inner: 23;
+      --middle: 34;
+      --outer: 44.6;
+      background: #030408;
+      color: #fff;
+    }
+    @supports (width: 1svmin) {
+      :root { --unit: min(1svmin, 12px); }
+    }
+    body {
+      margin: 0; height: 100vh; height: 100svh; overflow: hidden;
+      display: grid; place-items: center;
+      background: radial-gradient(circle, #361704 0, #110d10 29vmin, #030408 60vmin, #000);
+    }
+    .stars { position: absolute; inset: 0; width: 100%; height: 100%; }
+    h1, .system, .orbit, .planet { grid-area: 1 / 1; display: grid; place-items: center; }
     h1 {
-      margin: 0;
-      font: 700 clamp(28px, 4vmin, 42px)/1 Arial, sans-serif;
-      transform: rotate(90deg);
+      margin: 0; position: relative; width: var(--sun); aspect-ratio: 1;
+      font: 700 clamp(14px, 2.15vmin, 22px)/1.22 system-ui, sans-serif;
+      letter-spacing: -.025em; text-align: center;
+    }
+    h1::before {
+      content: ""; position: absolute; inset: -23%; border-radius: 50%;
+      background: repeating-conic-gradient(#ffb22e55 0deg, transparent 2deg 5deg, #ff932c55 7deg, transparent 9deg 13deg);
+      mask-image: radial-gradient(circle, #000 48%, transparent 70%);
+      filter: blur(2px); pointer-events: none;
+    }
+    .sun {
+      position: relative; width: 100%; height: 100%; border-radius: 50%;
+      display: grid; justify-items: center; align-content: center; gap: .45em;
+      color: #482003; text-decoration: none; text-wrap: balance;
+      background: radial-gradient(circle at 42% 34%, #fff8b6, #ffda59 43%, #ff9a19 68%, #ff640c 85%);
+      box-shadow: inset 0 0 .4em #fff7ae, 0 0 .15em #fff5a0, 0 0 1.1em #ff9800cc, 0 0 4em #ff690060;
+    }
+    .sun span { width: 82%; }
+    .sun svg { width: 1.45em; height: 1.45em; }
+    .sun:hover, .sun:focus-visible { filter: brightness(1.1); }
+    .sun:focus-visible { outline: 2px solid #fff4bc; outline-offset: 4px; }
+    /* Only the matching return link is active. Direct visits default to the Polish homepage. */
+    .sun:not(:target):not(#pl), .sun:target ~ #pl { display: none; }
+
+    .system { position: relative; pointer-events: none; }
+    .orbit {
+      --radius: calc(var(--distance) * var(--unit));
+      width: calc(2 * var(--radius)); aspect-ratio: 1; border-radius: 50%;
+      box-shadow: inset 0 0 0 1px #e2e8ff21;
+    }
+    .inner { --distance: var(--inner); --period: 14s; }
+    .middle { --distance: var(--middle); --period: 23s; }
+    .outer { --distance: var(--outer); --period: 37s; }
+    .planet {
+      width: calc(var(--size) * var(--unit)); aspect-ratio: 1; border-radius: 50%;
+      background: radial-gradient(circle at 30% 20%, var(--light), var(--shade) 62%, #080912 96%);
+      box-shadow: inset 1px 1px 2px #ffffff90, 0 0 16px var(--glow);
+      transform: rotate(var(--angle)) translateY(calc(-1 * var(--radius))) rotate(calc(-1 * var(--angle)));
+    }
+    .planet::after {
+      content: ":("; transform: rotate(90deg);
+      font: 700 calc(var(--size) * var(--unit) * .63)/1 Arial, sans-serif;
+      text-shadow: 0 1px 3px #0007;
+    }
+    .blue { --size: 6.3; --angle: 43deg; --light: #77dcff; --shade: #1756ac; --glow: #3587ff55; }
+    .coral { --size: 8; --angle: 238deg; --light: #ffb389; --shade: #b64031; --glow: #ec442244; }
+    .violet { --size: 6.2; --angle: 153deg; --light: #c7a6ff; --shade: #6439ad; --glow: #8f53ff55; }
+    .mint { --size: 5; --angle: 302deg; --light: #7ee8d0; --shade: #167267; --glow: #29be9844; }
+    .violet::before {
+      content: ""; position: absolute; inset: 31% -23%;
+      border: calc(.37 * var(--unit)) solid #d5bcff; border-radius: 50%;
+      transform: rotate(-24deg);
+      mask-image: radial-gradient(circle, transparent calc(var(--size) * var(--unit) * .49), black calc(var(--size) * var(--unit) * .5));
+    }
+    @media (max-width: 520px), (max-height: 520px) {
+      :root { --sun: min(42vmin, 166px); --inner: 27; --middle: 36; }
+      h1 { font-size: clamp(12px, 3.6vmin, 15px); }
     }
     @media (prefers-reduced-motion: no-preference) {
-      h1 { animation: orbit 14s linear infinite; }
+      .planet { animation: orbit var(--period) linear infinite; }
+      .sun { transition: filter .2s, transform .2s; }
+      .sun:hover { transform: scale(1.035); }
+      .sun:active { transform: scale(.98); }
+      h1::before { animation: rays 90s linear infinite; }
     }
-    /* Counter-rotate the text so the eyes stay above the mouth. */
+    /* Cancel the orbital rotation so every face stays upright. */
     @keyframes orbit {
-      from { transform: rotate(0turn) translateY(-30vmin) rotate(90deg); }
-      to   { transform: rotate(1turn) translateY(-30vmin) rotate(-270deg); }
+      to { transform: rotate(calc(var(--angle) + 360deg)) translateY(calc(-1 * var(--radius))) rotate(calc(-1 * var(--angle) - 360deg)); }
     }
+    @keyframes rays { to { transform: rotate(1turn); } }
   </style>
 </head>
 <body>
-  <h1 aria-label="Smutna buźka">:(</h1>
+  <svg class="stars" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <pattern id="stars" width="487" height="353" patternUnits="userSpaceOnUse">
+      <path stroke="#bcd4ff" stroke-width="1.5" stroke-linecap="round" opacity=".55"
+        d="M22 71h0 M183 41h0 M97 92h0 M402 68h0 M225 282h0 M347 190h0 M140 310h0 M449 316h0 M34 234h0 M300 22h0 M268 146h0 M64 195h0 M190 165h0"/>
+      <path stroke="white" stroke-linecap="round" opacity=".32"
+        d="M80 9h0 M39 316h0 M375 299h0 M159 246h0 M322 127h0 M85 263h0 M136 115h0 M409 230h0 M246 224h0 M448 20h0 M217 79h0 M477 133h0"/>
+      <path fill="#fff3cd" opacity=".8" d="M112 188l.8 3.2 3.2.8-3.2.8-.8 3.2-.8-3.2-3.2-.8 3.2-.8z"/>
+      <circle cx="385" cy="106" r="1.2" fill="#def"/>
+    </pattern>
+    <rect width="100%" height="100%" fill="url(#stars)"/>
+  </svg>
+  <div class="system" aria-hidden="true">
+    <div class="orbit inner"><span class="planet blue"></span></div>
+    <div class="orbit middle"><span class="planet coral"></span></div>
+    <div class="orbit outer"><span class="planet violet"></span><span class="planet mint"></span></div>
+  </div>
+  <h1>
+    {% assign destinations = 'en,en-projects,zh,zh-projects,pl-projects,pl' | split: ',' %}
+    {% for destination in destinations %}
+      {% assign language = destination | slice: 0, 2 %}
+      {% assign path = '/' %}
+      {% unless language == 'pl' %}{% assign path = path | append: language | append: '/' %}{% endunless %}
+      {% if destination contains 'projects' %}{% assign path = path | append: 'projects/' %}{% endif %}
+      <a class="sun" id="{{ destination }}" lang="{{ language }}" href="{{ path | relative_url }}">
+        <svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 4 3 10l6 6M3 10h12a6 6 0 0 1 0 12h-2"/></svg>
+        <span>{{ site.data.gallery[language].exit_return }}</span>
+      </a>
+    {% endfor %}
+  </h1>
 </body>
 </html>

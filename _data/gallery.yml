@@ -20,6 +20,7 @@ pl:
   notice_return: Zapisz i wróć do portfolio
   notice_accept: Wchodzę
   notice_exit: Wychodzę
+  exit_return: Zmieniam decyzję i wracam na stronę
   notice_nojs: Aby potwierdzić i otworzyć portfolio, włącz JavaScript w przeglądarce.
   privacy_path: /privacy/
   sms_privacy: Numer otrzymam po wysłaniu SMS-a. Użyję go tylko w sprawie dostępu do portfolio.
@@ -86,6 +87,7 @@ en:
   notice_return: Save and return to the portfolio
   notice_accept: Enter
   notice_exit: Exit
+  exit_return: I changed my mind. Take me back.
   notice_nojs: Enable JavaScript in your browser to confirm and open the portfolio.
   privacy_path: /en/privacy/
   sms_privacy: I receive your number when you send the text. I’ll use it only to contact you about portfolio access.
@@ -152,6 +154,7 @@ zh:
   notice_return: 保存并返回作品集
   notice_accept: 进入
   notice_exit: 退出
+  exit_return: 我改变主意了，返回网站
   notice_nojs: 请启用浏览器的 JavaScript 以确认并打开作品集。
   privacy_path: /zh/privacy/
   sms_privacy: 发送短信后我才会收到你的号码，仅用于与你联系作品集访问事宜。
