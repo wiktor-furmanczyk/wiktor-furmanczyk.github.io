@@ -15,6 +15,149 @@
   const durations = [1400, 2050, 1550];
   const clock = demo.querySelector('.demo-clock');
   let ticker;
+  const setTools = setupDemoTools();
+
+  function setupDemoTools() {
+    const expand = demo.querySelector('.demo-try');
+    const panel = demo.querySelector('.demo-live');
+    const booking = panel.querySelector('.demo-booking');
+    const calculator = panel.querySelector('.demo-calculator');
+    const copy = demo.querySelector('.demo-copy');
+    const feedback = demo.querySelector('.demo-copied');
+    const fallback = demo.querySelector('.demo-copy-fallback');
+    let responseTimer;
+    let setup;
+
+    copy.addEventListener('click', async () => {
+      // Share a preset only. Leave custom values, query strings and other fragments behind.
+      const link = location.origin + location.pathname + '#demo-' + demo.dataset.topic + '-' + demo.dataset.example;
+      clearTimeout(responseTimer);
+      fallback.hidden = true;
+      try {
+        await navigator.clipboard.writeText(link);
+        feedback.textContent = copy.dataset.copied;
+        responseTimer = setTimeout(() => { feedback.textContent = ''; }, 2500);
+      } catch {
+        fallback.hidden = false;
+        const field = fallback.querySelector('input');
+        field.value = link;
+        field.select();
+      }
+    });
+
+    function openTools(open) {
+      panel.hidden = !open;
+      expand.setAttribute('aria-expanded', String(open));
+      expand.querySelector('span').textContent = open ? expand.dataset.close :
+        selected === 0 ? expand.dataset.booking : expand.dataset.calculator;
+    }
+    expand.addEventListener('click', () => {
+      if (!panel.hidden) return openTools(false);
+      setup();
+      openTools(true);
+      if (panel.getBoundingClientRect().bottom > innerHeight) {
+        expand.parentElement.scrollIntoView({ block: 'start', behavior: reduced.matches ? 'instant' : 'smooth' });
+      }
+    });
+
+    const days = JSON.parse(booking.dataset.days);
+    const times = booking.querySelector('.demo-times');
+    const confirm = booking.querySelector('.demo-confirm');
+    const again = booking.querySelector('.demo-again');
+    const booked = booking.querySelector('.demo-booked');
+    const day = booking.querySelector('.demo-day strong');
+    function setBooking(confirmed) {
+      const chosen = times.querySelector('[aria-pressed="true"]');
+      booking.classList.toggle('is-confirmed', confirmed);
+      confirm.hidden = confirmed;
+      again.hidden = !confirmed;
+      confirm.disabled = !chosen;
+      booked.textContent = confirmed ? booked.dataset.confirmed + ' · ' + day.textContent + ' ' + chosen.textContent : '';
+      for (const button of times.children) button.disabled = confirmed;
+    }
+    function setupBooking(slots, number) {
+      day.textContent = days[number];
+      times.replaceChildren();
+      for (const time of slots) {
+        const button = document.createElement('button');
+        button.type = 'button';
+        button.className = 'demo-time';
+        button.textContent = time;
+        button.setAttribute('aria-pressed', 'false');
+        button.addEventListener('click', () => {
+          for (const other of times.children) other.setAttribute('aria-pressed', String(other === button));
+          confirm.disabled = false;
+        });
+        times.append(button);
+      }
+      setBooking(false);
+    }
+    confirm.addEventListener('click', () => {
+      setBooking(true);
+      again.focus({ preventScroll: true });
+    });
+    again.addEventListener('click', () => {
+      setBooking(false);
+      times.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+    });
+
+    const fields = [...calculator.querySelectorAll('input')];
+    const rings = calculator.querySelectorAll('circle');
+    const language = document.documentElement.lang;
+    const money = new Intl.NumberFormat(language, { style: 'currency', currency: 'PLN', minimumFractionDigits: 0, maximumFractionDigits: 2 });
+    const duration = new Intl.NumberFormat(language, { style: 'unit', unit: 'hour' });
+    function calculate() {
+      const values = fields.map(field => field.valueAsNumber);
+      fields.forEach((field, i) => {
+        const formatted = (i === 3 ? duration : money).format(values[i]);
+        field.previousElementSibling.textContent = formatted;
+        field.setAttribute('aria-valuetext', formatted);
+        field.style.setProperty('--level', (values[i] - field.min) * 100 / (field.max - field.min) + '%');
+      });
+      const [price, materials, travel, hours] = values;
+      const balance = price - materials - travel;
+      calculator.classList.toggle('is-loss', balance < 0);
+      calculator.querySelector('.demo-balance strong').textContent = money.format(balance);
+      calculator.querySelector('.demo-rate strong').textContent = money.format(balance / hours);
+      // Each arc represents a positive part of the price, or of expenses when they exceed it.
+      const total = Math.max(1, price, materials + travel);
+      let offset = 0;
+      [Math.max(0, balance), materials, travel].forEach((amount, i) => {
+        const size = amount * 100 / total;
+        rings[i].style.strokeDasharray = size + ' 100';
+        rings[i].style.strokeDashoffset = -offset;
+        offset += size;
+      });
+    }
+    calculator.addEventListener('input', calculate);
+    calculator.querySelector('.demo-reset').addEventListener('click', () => setup());
+
+    return (flow, number) => {
+      demo.dataset.topic = flow.dataset.scene;
+      demo.dataset.example = number + 1;
+      fallback.hidden = true;
+      feedback.textContent = '';
+      openTools(false);
+      booking.hidden = !flow.dataset.times;
+      calculator.hidden = !flow.dataset.amounts;
+      expand.hidden = booking.hidden && calculator.hidden;
+      if (!booking.hidden) {
+        const slots = JSON.parse(flow.dataset.times)[number];
+        flow.querySelector('.demo-slot').textContent = slots.join(' · ');
+        setup = () => setupBooking(slots, number);
+      } else if (!calculator.hidden) {
+        const amounts = JSON.parse(flow.dataset.amounts)[number];
+        const [price, materials, travel] = amounts;
+        flow.style.setProperty('--balance', Math.max(0, price - materials - travel));
+        flow.style.setProperty('--materials', materials);
+        flow.style.setProperty('--travel', travel);
+        setup = () => {
+          fields.forEach((field, i) => { field.value = amounts[i]; });
+          calculate();
+        };
+      }
+    };
+  }
 
   // Let the browser wrap every candidate at the actual width and font size.
   // Only the active text belongs to the heading, live region or animated step.
@@ -59,13 +202,7 @@
     const flow = flows[index];
     steps.forEach((step, i) => { step.querySelector('span').textContent = examples[index][number][i]; });
     demo.querySelector('.demo-count').textContent = (number + 1) + '/' + examples[index].length;
-    if (flow.dataset.times) flow.querySelector('.demo-slot').textContent = JSON.parse(flow.dataset.times)[number];
-    if (flow.dataset.amounts) {
-      const [price, materials, travel] = JSON.parse(flow.dataset.amounts)[number];
-      flow.style.setProperty('--balance', Math.max(0, price - materials - travel));
-      flow.style.setProperty('--materials', materials);
-      flow.style.setProperty('--travel', travel);
-    }
+    setTools(flow, number);
     const instant = reduced.matches;
     for (const step of steps) step.dataset.state = instant ? 'done' : 'waiting';
     status.textContent = instant ? demo.dataset.ready : '';
@@ -112,6 +249,21 @@
     show(selected, true);
   });
   show(0, false);
+  function followExampleLink() {
+    const match = /^#demo-([1-4])-([1-4])$/.exec(location.hash);
+    if (!match || !demo.isConnected || document.querySelector('.privacy-notice[open]')) return;
+    const index = Number(match[1]) - 1;
+    currentExample[index] = Number(match[2]) - 1;
+    show(index, true);
+    controls[index].focus({ preventScroll: true });
+    demo.parentElement.querySelector('.about-strengths').scrollIntoView({
+      block: 'start', behavior: reduced.matches ? 'instant' : 'smooth'
+    });
+  }
+  window.addEventListener('hashchange', followExampleLink);
+  const gate = document.querySelector('.privacy-notice[open]');
+  if (gate) gate.addEventListener('close', followExampleLink, { once: true });
+  else followExampleLink();
   reduced.addEventListener('change', () => show(selected, true));
   const entrance = new IntersectionObserver(entries => {
     for (const entry of entries) {
@@ -154,20 +306,10 @@
   mobileBeam.addEventListener('change', sizeBeam);
   if ('ResizeObserver' in window) new ResizeObserver(sizeBeam).observe(footer);
   let previousPosition;
-  function updateBeam(bounds) {
+  function updateBeam() {
     if (reduced.matches || !beam.isConnected) return;
     const extent = Math.max(1, document.documentElement.scrollHeight - beamViewport);
-    let progress = window.scrollY / extent;
-    // Count the mobile list as extra travel. Ease in its saved offset on
-    // entry and count any skipped rows as the list leaves the viewport.
-    const range = track.scrollHeight - track.clientHeight;
-    if (range > 0 && bounds.height > 0) {
-      const entered = Math.max(0, Math.min(1, 1 - bounds.top / beamViewport));
-      const exited = Math.max(0, Math.min(1, -bounds.top / bounds.height));
-      const offset = Math.max(0, Math.min(range, track.scrollTop));
-      progress = (window.scrollY + entered * offset + exited * (range - offset)) / (extent + range);
-    }
-    progress = Math.max(0, Math.min(1, progress));
+    const progress = Math.max(0, Math.min(1, window.scrollY / extent));
     const position = Math.round(progress * 994);
     if (position === previousPosition) return;
     const delta = position - (previousPosition ?? 0);
@@ -209,14 +351,14 @@
       // Card positions relative to the list only change when its layout changes.
       if (!boundaries) {
         centers = jobs.map(job => job.offsetTop + job.offsetHeight / 2);
-        boundaries = jobs.slice(1).map((next, i) =>
+        boundaries = jobs.filter(job => !job.hidden).slice(1).map((next, i) =>
           (jobs[i].offsetTop + jobs[i].offsetHeight + next.offsetTop) / 2);
       }
-      const localY = marker - bounds.top + track.scrollTop;
+      const localY = marker - bounds.top;
       active = 0;
       while (active < boundaries.length && localY >= boundaries[active]) active++;
     }
-    updateBeam(bounds);
+    updateBeam();
     if (active === lastActive) return;
     lastActive = active;
     if (jobs[active]) track.style.setProperty('--job-center', centers[active] + 'px');
@@ -234,7 +376,6 @@
     lastActive = undefined;
     scheduleTimeline();
   }
-  track.addEventListener('scroll', scheduleTimeline, { passive: true });
   window.addEventListener('scroll', scheduleTimeline, { passive: true });
   window.addEventListener('resize', invalidateTimeline);
   viewport?.addEventListener('resize', scheduleTimeline);

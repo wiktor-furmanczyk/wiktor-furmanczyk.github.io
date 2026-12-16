@@ -1,10 +1,26 @@
-booking_times: ["16:30", "10:15", "09:00", "17:45"]
+booking_times: [["16:30", "18:00"], ["10:15"], ["09:00"], ["17:45"]]
+# Price, materials, total travel (including return visits), hours.
 finance:
-  - [650, 140, 40]
-  - [250, 72, 28]
-  - [380, 55, 25]
-  - [100, 80, 35]
+  - [650, 140, 40, 5]
+  - [250, 72, 56, 2]
+  - [380, 55, 25, 3]
+  - [100, 80, 35, 1]
 pl:
+  copy: Kopiuj link do przykładu
+  copied: Link skopiowany
+  manual_copy: Skopiuj link ręcznie
+  close: Zamknij
+  try_booking: Wybierz godzinę
+  days: ["Jutro", "Piątek", "Sobota", "Jutro"]
+  confirm: Potwierdź wybór
+  confirmed: Termin w symulacji
+  again: Zmień wybór
+  sandbox: To tylko symulacja. Żadna wizyta nie zostanie umówiona.
+  try_calculator: Przelicz zlecenie
+  sliders: ["Cena zlecenia", "Materiały", "Dojazdy łącznie", "Czas pracy"]
+  balance: Po kosztach
+  rate: Za godzinę przed podatkiem
+  reset: Przywróć dane z przykładu
   label: Symulacja
   titles: ["Od wiadomości do terminu", "Od tematu do listy filmów", "Ile zostaje ze zlecenia?", "Od dyktowania do wiadomości"]
   working: ["Odczytuję wiadomość", "Sprawdzam kalendarz", "Układam odpowiedź", "Odczytuję temat", "Wyszukuję filmy", "Porównuję wyniki", "Odczytuję zlecenie", "Sumuję koszty", "Obliczam wynik", "Rozpoznaję mowę", "Stosuję wybrany tryb", "Składam wiadomość"]
@@ -37,6 +53,21 @@ pl:
         - ["„I’m by the side entrance, next to the bike rack.”","Przetłumacz na polski","„Jestem przy bocznym wejściu, obok stojaka na rowery.”"]
         - ["„piszę tylko żeby dać znać że półki są już gotowe i można je odebrać dzisiaj do osiemnastej”","Skróć i zachowaj godzinę odbioru","„Półki gotowe. Odbiór dziś do 18:00.”"]
 en:
+  copy: Copy example link
+  copied: Link copied
+  manual_copy: Copy the link manually
+  close: Close
+  try_booking: Choose a time
+  days: ["Tomorrow", "Friday", "Saturday", "Tomorrow"]
+  confirm: Confirm time
+  confirmed: Simulated appointment
+  again: Change time
+  sandbox: This is a simulation. No appointment will be booked.
+  try_calculator: Adjust job costs
+  sliders: ["Quoted price", "Materials", "Total travel", "Working time"]
+  balance: After costs
+  rate: Per hour before tax
+  reset: Restore example values
   label: Simulation
   titles: ["From message to booking", "From topic to shortlist", "What’s left after costs?", "From dictation to message"]
   working: ["Reading the message", "Checking the calendar", "Preparing the reply", "Reading the topic", "Searching for videos", "Comparing matches", "Reading the job", "Adding up costs", "Calculating the result", "Recognizing speech", "Applying the selected mode", "Composing the message"]
@@ -69,6 +100,21 @@ en:
         - ["“Jestem przy bocznym wejściu, obok stojaka na rowery.”","Translate into English","“I’m by the side entrance, next to the bike rack.”"]
         - ["“just writing to let you know the shelves are ready and you can pick them up today until six”","Shorten it and keep the pickup time","“Shelves ready for pickup today until 6 pm.”"]
 zh:
+  copy: 复制示例链接
+  copied: 链接已复制
+  manual_copy: 手动复制链接
+  close: 关闭
+  try_booking: 选择时间
+  days: ["明天", "周五", "周六", "明天"]
+  confirm: 确认选择
+  confirmed: 模拟预约时间
+  again: 重新选择
+  sandbox: 这只是模拟，不会实际预约。
+  try_calculator: 调整报价和成本
+  sliders: ["报价", "材料费", "交通费合计", "工作时长"]
+  balance: 扣除成本后
+  rate: 每小时税前收入
+  reset: 还原示例数据
   label: 流程模拟
   titles: ["从消息到预约", "从主题到视频清单", "扣除成本后还剩多少？", "从口述到消息"]
   working: ["正在读取消息", "正在查询日历", "正在生成回复", "正在读取主题", "正在搜索视频", "正在比较结果", "正在读取订单", "正在汇总成本", "正在计算收益", "正在识别语音", "正在应用所选模式", "正在生成消息"]

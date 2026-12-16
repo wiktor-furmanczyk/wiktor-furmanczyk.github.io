@@ -1,0 +1,51 @@
+{% case ui_language %}
+  {% when 'en' %}
+    {% assign theme_title = 'Theme' %}
+    {% assign theme_names = 'Automatic|Day|Dusk|Night' | split: '|' %}
+    {% assign theme_hint = 'Local time' %}
+  {% when 'zh' %}
+    {% assign theme_title = '主题' %}
+    {% assign theme_names = '自动|白天|黄昏|夜间' | split: '|' %}
+    {% assign theme_hint = '当地时间' %}
+  {% else %}
+    {% assign theme_title = 'Motyw' %}
+    {% assign theme_names = 'Automatycznie|Dzień|Zmierzch|Noc' | split: '|' %}
+    {% assign theme_hint = 'Czas lokalny' %}
+{% endcase %}
+{% assign theme_modes = 'auto|light|dusk|dark' | split: '|' %}
+<div class="theme-picker" hidden>
+  <button class="theme-toggle" type="button" aria-controls="theme-options" aria-expanded="false" aria-label="{{ theme_title }}">
+    <svg viewBox="0 0 24 24" aria-hidden="true">
+      <g data-sky="light"><circle cx="12" cy="12" r="4"/><path d="M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5"/></g>
+      <g data-sky="dusk"><path d="M2 16h20M6 20h12M6.5 16a5.5 5.5 0 0 1 11 0M12 3v3M3.3 7l2 2m15.4-2-2 2"/></g>
+      <g data-sky="dark"><path d="M20.5 14a8.8 8.8 0 0 1-10.6-10.5A9 9 0 1 0 20.5 14Z"/></g>
+    </svg>
+  </button>
+  <div class="theme-options" id="theme-options" role="group" aria-labelledby="theme-title" hidden>
+    <strong id="theme-title">{{ theme_title }}</strong>
+    <div class="sky-window" aria-hidden="true">
+      <svg viewBox="0 0 240 60" preserveAspectRatio="xMidYMid slice">
+        <path class="sky-orbit" d="M24 50Q120 -34 216 50"/>
+        <g class="sky-body">
+          <circle r="8" class="sky-disc"/>
+          <path d="M0 -12V-15M12 0H15M0 12V15M-12 0H-15M9 9L11 11M-9 -9L-11 -11M9 -9L11 -11M-9 9L-11 11"/>
+        </g>
+        <path class="sky-moon" d="M63 14a10 10 0 1 0 11 13A10 10 0 0 1 63 14Z"/>
+        <path class="sky-stars" d="M22 18h1m19 12h1m52-14h1m12 13h1m39-17h1m21 10h1m36-8h1m17 11h1"/>
+        <path class="sky-ridge" d="M0 46L28 36L64 47L95 39L120 44L148 36L162 39L192 28L240 42V60H0Z"/>
+        <path class="sky-front" d="M0 43L46 50L60 47L85 51L132 44L172 49L211 42L240 49V61H0Z"/>
+      </svg>
+    </div>
+    {% for mode in theme_modes %}
+      <button type="button" data-mode="{{ mode }}" aria-pressed="false">
+        {% if mode == 'auto' %}
+          <svg class="theme-clock" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 6v6l4 2"/></svg>
+        {% else %}
+          <span class="theme-swatch" aria-hidden="true"></span>
+        {% endif %}
+        <span><span class="theme-name">{{ theme_names[forloop.index0] }}</span><small>{% if mode == 'auto' %}{{ theme_hint }} · <time></time>{% endif %}</small></span>
+        <svg class="theme-check" viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 4 4L19 6"/></svg>
+      </button>
+    {% endfor %}
+  </div>
+</div>

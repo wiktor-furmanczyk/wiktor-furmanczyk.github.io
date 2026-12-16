@@ -5,12 +5,8 @@
     {% if include.standalone %}<h1 id="gallery-title">{{ copy.title }} <span class="text-gradient">{{ copy.accent }}</span></h1>{% else %}<h2 id="gallery-title">{{ copy.title }} <span class="text-gradient">{{ copy.accent }}</span></h2>{% endif %}
     {% if copy.projects.size > 3 %}
     <button class="gallery-more" type="button" aria-expanded="false" aria-controls="gallery-extra" hidden>
-      <svg class="gallery-gear" viewBox="0 0 24 24" width="25" height="25" aria-hidden="true">
-        <circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="2.5"/>
-        <circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="3.5" pathLength="16" stroke-dasharray="1 1"/>
-        <circle cx="12" cy="12" r="3" fill="currentColor"/>
-      </svg>
-      <span class="sr-only when-closed">{{ copy.expand }}</span><span class="sr-only when-open">{{ copy.collapse }}</span>
+      <span class="when-closed">{{ copy.expand }} ({{ copy.projects.size }})</span>
+      <span class="when-open">{{ copy.collapse }}</span>
       <span class="gallery-chevron" aria-hidden="true"></span>
     </button>
     {% endif %}
@@ -60,4 +56,4 @@
   <p id="gallery-message" class="gallery-message" role="status" aria-live="polite"></p>
 </section>
 <script src="{{ '/assets/js/gallery.js' | relative_url }}?v=15" defer></script>
-<script src="{{ '/assets/js/access-request.js' | relative_url }}?v=6" defer></script>
+<script src="{{ '/assets/js/access-request.js' | relative_url }}?v=7" defer></script>

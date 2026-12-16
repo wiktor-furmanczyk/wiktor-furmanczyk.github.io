@@ -1,6 +1,12 @@
 // Only these public controls and section names can appear in Analytics.
 const controls = [
   ['.header-contact', 'linkedin_kontakt_naglowek'],
+  ['.sms-linkedin', 'linkedin_prosba_o_kod'],
+  ['.experience-more[aria-expanded="true"]', 'zwin_doswiadczenie'],
+  ['.experience-more', 'rozwin_doswiadczenie'],
+  ['.desk-toggle[aria-expanded="true"], .desk-close', 'biurko_powrot'],
+  ['.desk-toggle', 'biurko_przyklad'], ['.desk-next', 'biurko_kolejny'],
+  ['.desk-more', 'biurko_symulacja'], ['.desk-pin', 'biurko_punkt'],
   ['.experience-source--desktop', 'linkedin_historia_desktop'],
   ['.experience-source--mobile', 'linkedin_historia_mobile'],
   ['.experience-contact .button', 'linkedin_otworz_profil'],
@@ -42,7 +48,7 @@ function galleryPosition(element) {
 
 const sections = [
   ['.hero', 'wstep'], ['.invited-gallery', 'projekty'], ['.expertise-strip', 'obszary_pracy'],
-  ['.about-section', 'jak_pracuje'], ['.experience-section', 'doswiadczenie'],
+  ['.about-section', 'jak_pracuje'], ['.profile-section', 'o_mnie'], ['.experience-section', 'doswiadczenie'],
   ['.blog-section', 'blog'], ['.site-footer', 'stopka'], ['.privacy-page main', 'prywatnosc']
 ];
 
@@ -134,6 +140,19 @@ export function trackPortfolio(send, enabled) {
     if (!button || (event.type === 'auxclick' && !button.matches('a'))) return;
     if (button.matches('.gallery-more')) {
       send(button.getAttribute('aria-expanded') === 'true' ? 'klik_zwin_projekty' : 'klik_rozwin_projekty');
+    } else if (button.matches('.demo-choice')) {
+      const position = [...document.querySelectorAll('.demo-choice')].indexOf(button) + 1;
+      if (position >= 1 && position <= 4) send('demo_temat_' + position);
+    } else if (button.closest('.work-demo')) {
+      const demo = button.closest('.work-demo');
+      const preset = demo.dataset.topic + '_' + demo.dataset.example;
+      const action = [
+        ['.demo-next', 'dalej'], ['.demo-repeat', 'powtorz'], ['.demo-copy', 'link'],
+        ['.demo-try[aria-expanded="true"]', 'zamknij'], ['.demo-try', 'wyprobuj'],
+        ['.demo-time', 'termin'], ['.demo-confirm', 'potwierdz'], ['.demo-again', 'zmien'],
+        ['.demo-reset', 'reset']
+      ].find(([selector]) => button.matches(selector));
+      if (action && /^[1-4]_[1-4]$/.test(preset)) send('demo_' + action[1] + '_' + preset);
     } else {
       const match = controls.find(([selector]) => button.matches(selector));
       if (match) {
@@ -162,6 +181,7 @@ export function trackPortfolio(send, enabled) {
     if (!enabled() || !event.isTrusted) return;
     if (event.target.matches('#sms-intro')) once('formularz_sms_rozpoczety');
     if (event.target.matches('#gallery-code')) once('formularz_kodu_rozpoczety');
+    if (event.target.matches('.demo-calculator input[type="range"]')) once('demo_uzycie_kalkulatora');
   });
   const videoEvents = { play: 'start', pause: 'pauza', ended: 'koniec', seeked: 'przewiniecie' };
   const outcomes = {

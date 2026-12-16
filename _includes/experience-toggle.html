@@ -1,0 +1,6 @@
+{% assign experience_ui = site.data.gallery[include.language] %}
+<button type="button" class="experience-more" aria-expanded="false" aria-controls="experience-track" hidden>
+  <span class="when-closed">{{ experience_ui.experience_expand }}</span>
+  <span class="when-open">{{ experience_ui.experience_collapse }}</span>
+  <span class="gallery-chevron" aria-hidden="true"></span>
+</button>

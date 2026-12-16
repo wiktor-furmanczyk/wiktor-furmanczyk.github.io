@@ -1,0 +1,50 @@
+{% assign demos = site.data.work_demos[include.language] %}
+<section class="hero section-shell" aria-labelledby="hero-title">
+  <div class="hero-copy">
+    <p class="section-kicker hero-name">{{ site.author }}</p>
+    <h1 id="hero-title">{{ studio.title }}<span class="text-gradient">{{ studio.accent }}</span></h1>
+    <p class="hero-description">{{ studio.intro }}</p>
+    <button class="button button-primary desk-toggle" type="button" aria-controls="desk-preview" aria-expanded="false" data-back="{{ studio.desk }}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v16l13-8Z"/></svg>
+      <span>{{ studio.see }}</span>
+    </button>
+  </div>
+  <div class="workstation">
+    <div class="desk-scene">
+      <figure class="hero-art">
+        <img src="{{ '/assets/images/hero-workstation-rgb.webp' | relative_url }}" srcset="{{ '/assets/images/hero-workstation-480.webp' | relative_url }} 480w, {{ '/assets/images/hero-workstation-768.webp' | relative_url }} 768w, {{ '/assets/images/hero-workstation-1152.webp' | relative_url }} 1152w, {{ '/assets/images/hero-workstation-rgb.webp' | relative_url }} 1536w" sizes="(max-width: 760px) calc(100vw - 32px), (max-width: 1260px) 42vw, 512px" alt="{{ studio.alt }}" width="1536" height="1024" fetchpriority="high" decoding="async">
+        {% for label in studio.labels %}
+        <button type="button" class="desk-pin" data-station="{{ forloop.index }}" aria-label="{{ label }}" aria-controls="desk-preview"><span></span></button>
+        {% endfor %}
+        <svg class="desk-circuits" viewBox="0 0 600 400" preserveAspectRatio="none" aria-hidden="true">
+          <path pathLength="100" d="M0 64H64L96 96V126L126 156H153"/>
+          <path pathLength="100" d="M118 0V16L134 32H203L231 60H256"/>
+          <path pathLength="100" d="M414 0V32L377 69H344L300 113V130"/>
+          <path pathLength="100" d="M600 83H566L540 109V130L506 164H468"/>
+        </svg>
+      </figure>
+      <div class="desk-hint" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="7"/><path d="M12 2v5m0 10v5M2 12h5m10 0h5"/><circle cx="12" cy="12" r="1"/></svg>
+        <span>{{ studio.pick }}</span>
+      </div>
+    </div>
+    <div id="desk-preview" role="region" aria-labelledby="desk-title" hidden>
+      <div class="desk-toolbar">
+        <h2 id="desk-title" tabindex="-1"></h2>
+        <button type="button" class="desk-close" aria-label="{{ studio.desk }}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18"/></svg></button>
+      </div>
+      <div class="desk-example">
+        <div class="desk-progress"><span>{{ demos.label }}</span><span class="desk-number"></span></div>
+        <div class="desk-step"><small></small><p></p></div>
+        <div class="desk-step desk-result" aria-live="polite" aria-atomic="true"><small></small><p></p></div>
+        <div class="desk-actions">
+          <button type="button" class="desk-next">{{ studio.another }} <span aria-hidden="true">→</span></button>
+          <a class="desk-more" href="#demo">{{ studio.more }}</a>
+        </div>
+      </div>
+      <div class="desk-note" hidden><p>{{ studio.story }}</p><a href="#{{ studio.anchors[2] }}">{{ studio.links[2] }} <span aria-hidden="true">↓</span></a></div>
+      <div class="desk-note" hidden><p>{{ studio.web }}</p><a href="#{{ studio.anchors[0] }}">{{ studio.links[0] }} <span aria-hidden="true">↓</span></a></div>
+    </div>
+  </div>
+</section>
+<script src="{{ '/assets/js/studio.js' | relative_url }}?v=1" defer></script>

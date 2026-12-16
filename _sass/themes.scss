@@ -1,0 +1,168 @@
+// The three palettes share the roles used by the home, gallery and privacy pages.
+:root { --on-accent: #14251a; }
+:root[data-theme="light"] { --on-accent: #fff; }
+:root[data-theme="dusk"] {
+  color-scheme: dark;
+  --bg: #394962;
+  --bg-deep: #35455c;
+  --surface: #42536b;
+  --surface-soft: #3b4b64;
+  --surface-strong: #4a5871;
+  --text: #fff8f1;
+  --muted: #e4e9f2;
+  --sage: #ffca91;
+  --on-accent: #352535;
+  --line: #78849b;
+  --border-soft: #566580;
+
+  ::selection { color: var(--on-accent); background: var(--sage); }
+  .skip-link { color: var(--on-accent); }
+  .site-header { background: #324056; }
+  .language-switch:hover, .language-switch.is-active, .languages-menu div {
+    background: #39465e; border-color: var(--line);
+  }
+  .footer-social { color: var(--text); border-color: var(--line); }
+  .footer-social:hover { color: var(--sage); border-color: var(--sage); }
+
+  .home-page { --signal-ink: 255, 182, 117; }
+  @media (min-width: 761px) {
+    .home-page .hero { background: linear-gradient(112deg, #42536b 5%, #685a6d); }
+  }
+  .home-page .hero-art, .home-page .blog-art {
+    --grid-line: rgba(255, 209, 178, .14);
+    background-color: #505670;
+    box-shadow: inset 0 0 0 1px rgba(255, 212, 178, .32);
+    // Keep the sunset over the moving grid lens but below the individual lights.
+    &::before {
+      display: block; content: ""; position: absolute; z-index: -1;
+      inset: 0; width: auto; height: auto; border-radius: inherit; filter: none; pointer-events: none;
+      background: radial-gradient(ellipse at 75% 48%, rgba(255, 178, 113, .74), transparent 60%),
+                  linear-gradient(172deg, transparent 20%, rgba(215, 125, 111, .55) 78%, transparent);
+    }
+    &::after { background: radial-gradient(ellipse at 54% 73%, rgba(50, 37, 61, .48), transparent 62%); }
+    img { filter: saturate(.92) sepia(.08); }
+  }
+  .home-page .work-demo { --grid-line: rgba(255, 212, 179, .1); }
+  .gallery-preview {
+    --glint: var(--sage);
+    background: linear-gradient(122deg, #5e526a, #324056);
+    &::before { background: linear-gradient(to top, #29354b, rgba(47, 54, 75, .9) 50%, rgba(74, 56, 76, .25)); }
+    &:not(:has(> .preview-art))::before {
+      background: repeating-radial-gradient(ellipse at 115% -50%, transparent 0 16px, rgba(255, 202, 145, .11) 17px, transparent 18px 34px);
+    }
+    .gallery-lock { color: var(--glint); border-color: #97869a; background: #393649; }
+  }
+  .gallery-contact, .sms-launch, .button-primary {
+    color: var(--on-accent); background: var(--sage);
+    &:hover { color: var(--on-accent); background: #ffdcaf; }
+  }
+  .button-secondary, .gallery-input-row input, .sms-form textarea, .text-link { border-color: #a0aac0; }
+  .gallery-input-row input[aria-invalid="true"] { border-color: #ffa39b; }
+  .sms-dialog, .experience-contact {
+    border-color: var(--line); background: linear-gradient(140deg, #554e66, #3c4b65 78%);
+  }
+  .sms-dialog::backdrop, .privacy-notice::backdrop { background: rgba(30, 26, 47, .62); }
+  .portfolio-icon, .blog-topics .portfolio-icon, .sms-icon, .experience-contact-icon, .sms-preview, .experience-period {
+    background: #36435b; border-color: var(--line);
+  }
+  .sms-preview { border-inline-start-color: var(--sage); }
+  .experience-company a { text-decoration-color: #d3b798; }
+  .experience-list::before, .experience-list.vertical-track .experience-card::after { background: #b6a1a0; }
+  .gallery-track, .experience-list.vertical-track { scrollbar-color: #b8acb6 transparent; }
+}
+
+.theme-picker { flex: none; }
+.theme-options .sky-window {
+  position:relative; border-radius:9px; overflow:hidden; margin:4px 4px 6px;
+  background:linear-gradient(#79bcef,#e5f4ff 85%);
+  svg { display:block; width:100%; height:58px; stroke:none; }
+  .sky-orbit { fill:none; stroke:white; opacity:.65; stroke-width:1; stroke-dasharray:2 4; }
+  .sky-body { transform:translate(104px,15px); fill:#fff4af; stroke:#fff4af; filter: drop-shadow(0 0 5px #ffe599); }
+  .sky-moon, .sky-stars { opacity:0; }
+  .sky-ridge { fill:#679cc4; }
+  .sky-front { fill:#346492; }
+  &[data-preview="dusk"] {
+    background:linear-gradient(#565880, #d5847c 50%, #ffcf8a 78%);
+    .sky-body { transform:translate(176px,32px); }
+    .sky-ridge { fill:#655974; }
+    .sky-front { fill:#3b3e5b; }
+  }
+  &[data-preview="dark"] {
+    background:linear-gradient(#0e171c,#264037);
+    .sky-body { transform:translate(218px,55px); opacity:0; }
+    .sky-moon { fill:#d2f3df; opacity:1; }
+    .sky-stars { stroke:#eefeed; opacity:.8; }
+    .sky-ridge { fill:#254d43; }
+    .sky-front { fill:#101d1c; }
+  }
+}
+@media (max-height:465px) { .theme-options .sky-window { display:none; } }
+@media (prefers-reduced-motion:no-preference) {
+  .sky-body, .sky-moon, .sky-stars, .sky-ridge, .sky-front { transition:transform .38s ease, opacity .28s, fill .32s; }
+}
+.theme-picker [data-sky] { display: none; }
+@each $sky in light, dusk, dark {
+  :root[data-theme="#{$sky}"] .theme-picker [data-sky="#{$sky}"] { display: inline; }
+}
+.theme-picker .theme-toggle { position: relative; color: var(--sage); }
+.theme-picker .theme-toggle::after {
+  content: ""; position: absolute; right: 5px; bottom: 6px;
+  width: 4px; height: 4px; border: solid currentColor; border-width: 0 1.5px 1.5px 0;
+  transform: rotate(45deg);
+}
+.theme-picker .theme-toggle[aria-expanded="true"] {
+  border-color: var(--sage); box-shadow: inset 0 -2px var(--sage);
+  &::after { transform: rotate(225deg); }
+}
+// Anchor to the header shell so the entire panel fits at 320px and on desktop.
+.theme-options {
+  position: absolute; z-index: 3; top: calc(100% + 8px); right: 112px;
+  width: min(16rem, 100%); padding: 8px;
+  max-height: calc(100vh - var(--header-height) - 24px);
+  max-height: calc(100dvh - var(--header-height) - 24px);
+  overflow: auto; overscroll-behavior: contain;
+  color: var(--text); background: var(--surface);
+  border: 1px solid var(--line); border-radius: 15px; box-shadow: 0 14px 36px rgba(8, 16, 29, .23);
+  strong { display: block; padding: 4px 10px 6px; font-size: .82rem; color: var(--muted); }
+  button {
+    display: grid; grid-template-columns: 22px minmax(0, 1fr) 18px; align-items: center; gap: 10px;
+    width: 100%; min-height: 46px; padding: 8px 10px;
+    color: var(--text); background: transparent; border: 1px solid transparent; border-radius: 9px;
+    font: inherit; font-size: .94rem; font-weight: 600; line-height: 1.32; text-align: start;
+    overflow-wrap: anywhere; cursor: pointer;
+    &:hover { background: var(--surface-soft); }
+    &:focus-visible { outline: 2px solid var(--sage); outline-offset: -2px; }
+    &[aria-pressed="true"] { color: var(--sage); background: var(--surface-strong); }
+    &[aria-pressed="true"] .theme-check { visibility: visible; }
+  }
+  small { display: block; margin-top: 2px; color: var(--muted); font-weight: 400; }
+  svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+  .theme-check { visibility: hidden; width: 18px; stroke-width: 2.5; }
+  .theme-swatch { width: 21px; height: 21px; border-radius: 50%; border: 1px solid var(--line); }
+  [data-mode="light"] .theme-swatch { background: linear-gradient(135deg, #edf5ff 54%, #0959ac 55%); }
+  [data-mode="dusk"] .theme-swatch { background: linear-gradient(135deg, #505670 54%, #ffca91 55%); }
+  [data-mode="dark"] .theme-swatch { background: linear-gradient(135deg, #111512 54%, #b6d7bd 55%); }
+}
+@media (max-width: 760px) {
+  .theme-options { right: 0; }
+}
+@media (max-width: 355px) {
+  .header-inner .brand { font-size: 1rem; }
+  .header-inner .brand::before { width: 17px; height: 18px; margin-right: 5px; }
+  .header-inner .header-contact { font-size: .8rem; }
+  .header-inner .languages-menu summary { padding-inline: 8px; }
+}
+@media (prefers-reduced-motion: no-preference) {
+  .theme-options:not([hidden]) { animation: theme-open .18s ease-out; }
+  @keyframes theme-open {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  // Cross-fade gradients and the canvas together, without restarting their motion.
+  ::view-transition-group(root) { animation-duration: .42s; animation-timing-function: ease-in-out; }
+  @supports not (view-transition-name: root) {
+    body, .site-header .theme-toggle, .theme-options, .home-page .hero-copy {
+      transition: background-color .32s ease, color .32s ease;
+    }
+  }
+}

@@ -1,0 +1,63 @@
+pl:
+  menu: Nawigacja
+  anchors: [projekty, demo, o-mnie, doswiadczenie]
+  links: [Projekty, Symulacje, O mnie, Doświadczenie]
+  title: "Automatyzuję to, co "
+  accent: robimy ręcznie.
+  intro: W Dealavo wdrażam monitoring cen dla sklepów internetowych. W VeltoWeb z pomocą AI tworzę własne aplikacje na komputer i telefon oraz rozszerzenia przeglądarki.
+  see: Zobacz przykład
+  desk: Wróć do biurka
+  pick: Wybierz punkt na biurku
+  alt: Moje wirtualne biurko z mikrofonem, dwoma monitorami i laptopem
+  labels: [Aplikacje na komputer, Klawiatura AI, Historia VeltoWeb, W przeglądarce]
+  web: Tworzę rozszerzenia Chrome i narzędzia działające w przeglądarce. Jednym z moich projektów jest strona „Dzisiaj nie palę”, którą można otworzyć na telefonie w chwili ochoty na papierosa.
+  story: Prowadząc własną sprzedaż internetową, poznałem pracę sklepu od środka. Od grudnia 2024 roku pod nazwą VeltoWeb rozwijam własne narzędzia i automatyzacje.
+  more: Przejdź do symulacji
+  another: Inny przykład
+  bio: Pomagałem sklepom rozwiązywać problemy z integracjami, płatnościami i zamówieniami. Sam też sprzedawałem na Allegro i prowadziłem sklep na platformie Shoper. Dziś łączę to doświadczenie z pracą nad własnymi narzędziami.
+  current: Nad czym teraz pracuję
+  work:
+    - [W budowie, Asystent rozmów, Tworzę aplikację na telefon do rozmów z osobami mówiącymi w innym języku.]
+    - [Na co dzień, Klawiatura AI, Dyktuję wiadomości na Androidzie. Przed wysłaniem wybieram styl i sprawdzam poprawioną treść.]
+en:
+  menu: Navigation
+  anchors: [projects, demo, about, experience]
+  links: [Projects, Demos, About me, Experience]
+  title: "I automate the things "
+  accent: we do by hand.
+  intro: At Dealavo, I set up price monitoring for online stores. At VeltoWeb, I use AI to help me build desktop and mobile apps and browser extensions.
+  see: See an example
+  desk: Back to the desk
+  pick: Select a point on the desk
+  alt: My virtual desk with a microphone, two monitors and a laptop
+  labels: [Desktop apps, AI keyboard, The VeltoWeb story, In the browser]
+  web: I build Chrome extensions and web tools. One of my projects is “I’m not smoking today”, a mobile site people can open when they feel the urge to smoke.
+  story: Running my own online store gave me a firsthand look at e-commerce operations. Since December 2024, I’ve been building my own tools and automations under the VeltoWeb name.
+  more: Explore the demo
+  another: Another example
+  bio: I’ve helped online stores resolve issues with integrations, payments and orders. I’ve also sold on Allegro and run my own store on Shoper. Today I draw on both experiences when I build my own tools.
+  current: What I’m working on
+  work:
+    - [In development, Conversation assistant, I’m building a mobile app for conversations with people who speak a different language.]
+    - [Daily use, AI keyboard, I dictate messages on Android. Before sending I choose a tone and review the edited text.]
+zh:
+  menu: 页面导航
+  anchors: [projects, demo, about, experience]
+  links: [项目, 模拟演示, 关于我, 工作经历]
+  title: 我把重复的手工操作
+  accent: 交给工具。
+  intro: 在 Dealavo，我为网店部署价格监测系统。在 VeltoWeb，我借助 AI 开发自己的电脑应用、手机应用和浏览器扩展。
+  see: 查看示例
+  desk: 返回工作台
+  pick: 选择工作台上的光点
+  alt: 我的虚拟工作台，上面有麦克风、两台显示器和笔记本电脑
+  labels: [桌面应用, AI 键盘, VeltoWeb 的故事, 浏览器工具]
+  web: 我开发 Chrome 扩展和网页工具。例如，「今天不抽烟」是一个手机网站，想抽烟时可以打开它查看相关内容。
+  story: 自己经营网店让我了解了电商的日常运作。从 2024 年 12 月起，我开始以 VeltoWeb 的名义开发自己的工具和自动化方案。
+  more: 进入模拟演示
+  another: 换个示例
+  bio: 我曾帮助网店解决系统集成、支付和订单方面的问题，也曾在 Allegro 上销售商品，并通过 Shoper 经营自己的网店。如今，我把这两方面的经验运用到自己的工具开发中。
+  current: 我最近在做什么
+  work:
+    - [开发中, 对话助手, 我正在开发一款手机应用，帮助使用不同语言的人交流。]
+    - [日常使用, AI 键盘, 我在安卓手机上口述消息，发送前选择语气并检查修改后的内容。]

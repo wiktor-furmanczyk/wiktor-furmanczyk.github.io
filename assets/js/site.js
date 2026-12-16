@@ -31,8 +31,42 @@ function scheduleStartupFallback() {
   clearTimeout(startupScrollTimer);
   startupScrollTimer = setTimeout(releaseStartupScroll, 3000);
 }
+
+// Keep the full list in normal page flow. Small screens start with two entries.
+const experienceTrack = document.getElementById('experience-track');
+const experienceMore = document.querySelector('.experience-more');
+if (experienceTrack && experienceMore && experienceTrack.children.length > 2) {
+  const narrow = matchMedia('(max-width: 760px)');
+  const remaining = [...experienceTrack.children].slice(2);
+  function syncExperience(change) {
+    experienceMore.hidden = !narrow.matches;
+    if (change?.matches && remaining.some(job => job.contains(document.activeElement))) {
+      experienceMore.setAttribute('aria-expanded', 'true');
+    }
+    const collapsed = narrow.matches && experienceMore.getAttribute('aria-expanded') === 'false';
+    for (const job of remaining) job.hidden = collapsed;
+  }
+  experienceMore.addEventListener('click', event => {
+    const expand = experienceMore.getAttribute('aria-expanded') === 'false';
+    experienceMore.setAttribute('aria-expanded', String(expand));
+    syncExperience();
+    if (expand && event.detail === 0) {
+      // The toggle follows the list, so keyboard users would otherwise skip the new jobs.
+      const firstNewJob = remaining[0];
+      firstNewJob.tabIndex = -1;
+      firstNewJob.focus({ preventScroll: true });
+      firstNewJob.addEventListener('blur', () => firstNewJob.removeAttribute('tabindex'), { once: true });
+      firstNewJob.scrollIntoView({ block: 'nearest' });
+    } else if (!expand && experienceMore.getBoundingClientRect().top < 70) {
+      experienceMore.scrollIntoView({ block: 'center', behavior: 'instant' });
+    }
+  });
+  narrow.addEventListener('change', syncExperience);
+  syncExperience();
+}
+
 const languageScrollKey = 'veltoweb-language-scroll';
-const pageHeadings = () => [...document.querySelectorAll('main h1, main h2')]
+const pageHeadings = () => [...document.querySelectorAll('main h1, main h2:not(#desk-title)')]
   .filter((heading) => heading.getClientRects().length && !heading.closest('[hidden]'));
 document.querySelectorAll('.language-switch').forEach((link) => {
   link.addEventListener('click', () => {
@@ -188,9 +222,6 @@ window.addEventListener('wheel', releaseStartupScroll, { passive: true });
         event.shiftKey || event.altKey || event.deltaX || !delta || mode === 2 || nativeGesture ||
         event.target.closest?.('dialog, input, textarea, select, [contenteditable]') ||
         document.querySelector('dialog[open]')) return stop();
-    const track = event.target.closest?.('.vertical-track');
-    if (track && track.scrollHeight > track.clientHeight) return stop();
-
     event.preventDefault();
     if (steps.length && steps[0].distance * delta < 0) stop();
     steps.push({ start: performance.now(), distance: delta * (mode === 1 ? 16 : 1) * .68, progress: 0 });
@@ -267,30 +298,4 @@ if (projectGrid && projectDots.length) {
   }, { passive: true });
   window.addEventListener('resize', updateProjectDots);
   updateProjectDots();
-}
-
-const verticalTracks = document.querySelectorAll('.vertical-track');
-const mobileTracks = matchMedia('(max-width: 760px)');
-function syncTrackFocus() {
-  verticalTracks.forEach(track => {
-    if (mobileTracks.matches) track.tabIndex = 0;
-    else track.removeAttribute('tabindex');
-  });
-}
-syncTrackFocus();
-mobileTracks.addEventListener('change', syncTrackFocus);
-
-const experienceTrack = document.querySelector('.experience-list.vertical-track');
-if (experienceTrack && experienceTrack.children.length >= 2 && 'ResizeObserver' in window) {
-  const [first, second] = experienceTrack.children;
-  function sizeExperienceTrack() {
-    if (!mobileTracks.matches) return;
-    const height = second.getBoundingClientRect().bottom - first.getBoundingClientRect().top;
-    experienceTrack.style.setProperty('--two-entry-height', Math.ceil(height) + 'px');
-  }
-  const entryObserver = new ResizeObserver(sizeExperienceTrack);
-  entryObserver.observe(first);
-  entryObserver.observe(second);
-  mobileTracks.addEventListener('change', sizeExperienceTrack);
-  sizeExperienceTrack();
 }

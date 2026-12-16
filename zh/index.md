@@ -9,17 +9,8 @@ image: /assets/images/veltoweb-social-2026-10-26.png
 image_alt: VeltoWeb：解决技术问题并改进工作流程
 ---
 
-<section class="hero section-shell" aria-labelledby="hero-title">
-  <div class="hero-copy">
-    <p class="section-kicker hero-name">Wiktor Furmańczyk</p>
-    <h1 id="hero-title">我把重复的手工操作<span class="text-gradient">交给工具。</span></h1>
-    <p class="hero-description">在 Dealavo，我为多家网店部署价格监测系统。借助 AI 开发实用工具，既是我的工作，也是我的爱好。在 VeltoWeb，我开发手机应用、桌面软件和浏览器扩展。</p>
-  </div>
-
-  <figure class="hero-art">
-    <img src="{{ '/assets/images/hero-workstation-rgb.webp' | relative_url }}" srcset="{{ '/assets/images/hero-workstation-480.webp' | relative_url }} 480w, {{ '/assets/images/hero-workstation-768.webp' | relative_url }} 768w, {{ '/assets/images/hero-workstation-1152.webp' | relative_url }} 1152w, {{ '/assets/images/hero-workstation-rgb.webp' | relative_url }} 1536w" sizes="(max-width: 760px) calc(100vw - 28px), (max-width: 1050px) min(100vw, 720px), 680px" alt="霓虹色工作台：主显示器上的皇冠图案、麦克风和座椅" width="1536" height="1024" fetchpriority="high" decoding="async">
-  </figure>
-</section>
+{% assign studio = site.data.studio.zh %}
+{% include workstation.html language="zh" %}
 
 {% include gallery.html language="zh" section_id="projects" %}
 
@@ -32,7 +23,7 @@ image_alt: VeltoWeb：解决技术问题并改进工作流程
   <div>{% include portfolio-icon.html name='ai' %}AI 集成</div>
 </section>
 
-<section class="about-section section-shell" aria-labelledby="about-title">
+<section id="demo" class="about-section section-shell" aria-labelledby="about-title">
   <div class="about-intro">
     <div>
       <p class="section-kicker">我的工作方式</p>
@@ -48,6 +39,8 @@ image_alt: VeltoWeb：解决技术问题并改进工作流程
   </div>
   {% include work-demo.html language="zh" %}
 </section>
+
+{% include profile.html %}
 
 <section id="experience" class="experience-section section-shell" aria-labelledby="experience-title">
   <div class="section-heading"><div>
@@ -99,6 +92,7 @@ image_alt: VeltoWeb：解决技术问题并改进工作流程
         <p class="experience-summary">我会根据任务选择工具的形式。我用桌面应用规划财务，用自己开发的手机键盘编写消息。</p>
       </li>
     </ol>
+    {% include experience-toggle.html language="zh" %}
     </div>
     <aside class="experience-contact" aria-label="通过 LinkedIn 联系我">
       <span class="experience-contact-icon" aria-hidden="true">in</span>

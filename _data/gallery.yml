@@ -2,7 +2,10 @@ pl:
   label: Portfolio VeltoWeb
   title: Projekty na
   accent: zaproszenie
-  contact: Dostęp do portfolio
+  contact: Poproś o kod
+  sms_alternative: lub wyślij SMS
+  experience_expand: Pokaż całe doświadczenie
+  experience_collapse: Zwiń doświadczenie
   request_intro: Przedstaw się i napisz, w jakiej sprawie się odzywasz.
   sms_hint: Hej, jestem… Piszę w sprawie…
   sms_preview: Treść SMS-a
@@ -52,8 +55,8 @@ pl:
     - title: Asystent rozmów między językami
       summary: Pomaga rozmawiać z osobami mówiącymi w innym języku dzięki wsparciu AI.
       abstract_preview: true
-  expand: Pokaż wszystkie projekty
-  collapse: Zwiń galerię
+  expand: Pokaż wszystkie
+  collapse: Zwiń zapowiedzi
   placeholder: Kod dostępu
   have_code: Mam kod
   code: Kod dostępu od Wiktora
@@ -69,7 +72,10 @@ en:
   label: VeltoWeb portfolio
   title: Projects by
   accent: invitation
-  contact: Portfolio access
+  contact: Request a code
+  sms_alternative: or send a text message
+  experience_expand: Show full experience
+  experience_collapse: Show less
   request_intro: Introduce yourself and say why you’re getting in touch.
   sms_hint: Hi, I’m… I’m reaching out about…
   sms_preview: Text message
@@ -119,8 +125,8 @@ en:
     - title: Cross-language Conversation Assistant
       summary: Uses AI to help people who speak different languages talk to each other.
       abstract_preview: true
-  expand: Show all projects
-  collapse: Collapse gallery
+  expand: Show all
+  collapse: Show fewer
   placeholder: Access code
   have_code: I have a code
   code: Access code from Wiktor
@@ -136,7 +142,10 @@ zh:
   label: VeltoWeb 作品集
   title: 受邀查看
   accent: 项目展示
-  contact: 作品集访问
+  contact: 申请访问码
+  sms_alternative: 或发送短信
+  experience_expand: 展开全部工作经历
+  experience_collapse: 收起工作经历
   request_intro: 请简单介绍一下自己，并说明来意。
   sms_hint: 你好，我是……这次联系你是想……
   sms_preview: 短信内容
@@ -187,7 +196,7 @@ zh:
       summary: 借助 AI，帮助使用不同语言的人交流。
       abstract_preview: true
   expand: 查看所有项目
-  collapse: 收起图库
+  collapse: 收起项目
   placeholder: 访问码
   have_code: 我有访问码
   code: Wiktor 提供的访问码

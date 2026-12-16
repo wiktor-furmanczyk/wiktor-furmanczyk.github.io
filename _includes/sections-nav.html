@@ -1,0 +1,9 @@
+{% assign nav = site.data.studio[ui_language] %}
+<nav class="sections-nav" aria-label="{{ nav.menu }}">
+  <button type="button" class="sections-toggle" aria-expanded="false" aria-controls="sections-links" aria-label="{{ nav.menu }}">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+  </button>
+  <div id="sections-links">
+    {% for item in nav.links %}<a href="#{{ nav.anchors[forloop.index0] }}">{{ item }}</a>{% endfor %}
+  </div>
+</nav>

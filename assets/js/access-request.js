@@ -32,6 +32,7 @@
     if (dialog.open) return;
     refresh();
     dialog.showModal();
+    dialog.querySelector('.sms-form').scrollTop = 0;
     dialog.querySelector('h2').focus({preventScroll:true});
     reveal();
   }

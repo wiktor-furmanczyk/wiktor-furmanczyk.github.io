@@ -24,6 +24,48 @@
     <button class="demo-repeat demo-replay" type="button" aria-label="{{ demo.replay }}"><span class="action-icon" aria-hidden="true">↻</span><span class="replay-label">{{ demo.replay }}</span></button>
     <div class="demo-stack"><span class="demo-status" role="status"></span></div>
   </div>
+  <div class="demo-tools">
+    <button class="demo-try" type="button" aria-expanded="false" aria-controls="demo-live" data-booking="{{ demo.try_booking }}" data-calculator="{{ demo.try_calculator }}" data-close="{{ demo.close }}">
+      <span>{{ demo.try_booking }}</span>
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+    </button>
+    <button class="demo-copy" type="button" data-copied="{{ demo.copied }}" aria-label="{{ demo.copy }}" title="{{ demo.copy }}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M10 14a5 5 0 0 0 7 0l3-3a5 5 0 0 0-7-7l-2 2M14 10a5 5 0 0 0-7 0l-3 3a5 5 0 0 0 7 7l2-2"/></svg>
+      <span>{{ demo.copy }}</span>
+    </button>
+    <span class="demo-copied" role="status"></span>
+  </div>
+  <label class="demo-copy-fallback" hidden>{{ demo.manual_copy }}<input readonly type="text"></label>
+  <div class="demo-live" id="demo-live" hidden>
+    <div class="demo-booking" data-days="{{ demo.days | jsonify | escape }}" hidden>
+      <div class="demo-day">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M7 3v4m10-4v4M3 10h18"/><path class="demo-tick" pathLength="1" d="m8 15 3 3 5-5"/></svg>
+        <strong></strong>
+      </div>
+      <div class="demo-times" role="group" aria-label="{{ demo.try_booking }}"></div>
+      <button type="button" class="demo-confirm" disabled>{{ demo.confirm }}</button>
+      <button type="button" class="demo-again" hidden>{{ demo.again }}</button>
+      <p class="demo-booked" role="status" data-confirmed="{{ demo.confirmed }}"></p>
+      <p class="demo-disclaimer">{{ demo.sandbox }}</p>
+    </div>
+    <div class="demo-calculator" hidden>
+      <div class="demo-fields">
+        {% for label in demo.sliders %}
+          <label><span>{{ label }}</span><b></b>
+            <input type="range" min="{% if forloop.last %}0.5{% else %}0{% endif %}" max="{% if forloop.last %}16{% elsif forloop.first %}2000{% else %}500{% endif %}" step="{% if forloop.last %}0.5{% else %}1{% endif %}" aria-label="{{ label }}">
+          </label>
+        {% endfor %}
+      </div>
+      <div class="demo-totals" role="status" aria-atomic="true">
+        <svg class="demo-ring" viewBox="0 0 100 100" aria-hidden="true">
+          {% for segment in (1..3) %}<circle cx="50" cy="50" r="44" pathLength="100"/>{% endfor %}
+        </svg>
+        <div class="demo-balance">{{ demo.balance }}<strong></strong></div>
+        <div class="demo-rate">{{ demo.rate }}<strong></strong></div>
+      </div>
+      <button type="button" class="demo-reset">{{ demo.reset }}</button>
+    </div>
+  </div>
 </div>
 <svg class="reading-beam" aria-hidden="true" focusable="false" viewBox="0 0 20 500" preserveAspectRatio="none">
   <defs><path id="reading-circuit" pathLength="1000" d="M4 0V73l12 9v49l-12 9v94l12 10v40l-12 10v77l12 8v55l-12 8v58"/></defs>
@@ -32,4 +74,4 @@
   <use class="beam-tip" href="#reading-circuit"/>
 </svg>
 <script src="{{ '/assets/js/grid-lights.js' | relative_url }}?v=5" defer></script>
-<script src="{{ '/assets/js/home-motion.js' | relative_url }}?v=14" defer></script>
+<script src="{{ '/assets/js/home-motion.js' | relative_url }}?v=15" defer></script>

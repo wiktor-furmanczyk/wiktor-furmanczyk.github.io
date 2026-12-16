@@ -5,6 +5,10 @@
       <button class="sms-close" type="button" aria-label="{{ copy.close }}">×</button>
     </div>
     <h2 id="request-title" tabindex="-1">{{ copy.contact }}</h2>
+    <a class="button button-secondary sms-linkedin" href="https://www.linkedin.com/in/wiktorfurmanczyk/" target="_blank" rel="noopener noreferrer">
+      {{ copy.footer_contact }} <span aria-hidden="true">↗</span>
+    </a>
+    <div class="sms-alternative">{{ copy.sms_alternative }}</div>
     <label for="sms-intro">{{ copy.request_intro }}</label>
     <textarea id="sms-intro" rows="3" placeholder="{{ copy.sms_hint }}" maxlength="500" required></textarea>
     <div class="sms-preview">

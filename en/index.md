@@ -9,17 +9,8 @@ image: /assets/images/veltoweb-social-2026-10-26.png
 image_alt: VeltoWeb - solving technical problems and improving processes
 ---
 
-<section class="hero section-shell" aria-labelledby="hero-title">
-  <div class="hero-copy">
-    <p class="section-kicker hero-name">Wiktor Furmańczyk</p>
-    <h1 id="hero-title">I automate the things <span class="text-gradient">we do by hand.</span></h1>
-    <p class="hero-description">At Dealavo, I set up price monitoring for a range of online stores. Building tools with AI is both part of my work and a personal passion. Through VeltoWeb, I create mobile apps, desktop software and browser extensions.</p>
-  </div>
-
-  <figure class="hero-art">
-    <img src="{{ '/assets/images/hero-workstation-rgb.webp' | relative_url }}" srcset="{{ '/assets/images/hero-workstation-480.webp' | relative_url }} 480w, {{ '/assets/images/hero-workstation-768.webp' | relative_url }} 768w, {{ '/assets/images/hero-workstation-1152.webp' | relative_url }} 1152w, {{ '/assets/images/hero-workstation-rgb.webp' | relative_url }} 1536w" sizes="(max-width: 760px) calc(100vw - 28px), (max-width: 1050px) min(100vw, 720px), 680px" alt="Neon desk setup with a crown on the main monitor, a microphone, and a chair" width="1536" height="1024" fetchpriority="high" decoding="async">
-  </figure>
-</section>
+{% assign studio = site.data.studio.en %}
+{% include workstation.html language="en" %}
 
 {% include gallery.html language="en" section_id="projects" %}
 
@@ -32,7 +23,7 @@ image_alt: VeltoWeb - solving technical problems and improving processes
   <div>{% include portfolio-icon.html name='ai' %}AI integrations</div>
 </section>
 
-<section class="about-section section-shell" aria-labelledby="about-title">
+<section id="demo" class="about-section section-shell" aria-labelledby="about-title">
   <div class="about-intro">
     <div>
       <p class="section-kicker">How I work</p>
@@ -48,6 +39,8 @@ image_alt: VeltoWeb - solving technical problems and improving processes
   </div>
   {% include work-demo.html language="en" %}
 </section>
+
+{% include profile.html %}
 
 <section id="experience" class="experience-section section-shell" aria-labelledby="experience-title">
   <div class="section-heading"><div>
@@ -99,6 +92,7 @@ image_alt: VeltoWeb - solving technical problems and improving processes
         <p class="experience-summary">I choose the format to fit the task. I plan my finances in a desktop app and write messages with my own keyboard on my phone.</p>
       </li>
     </ol>
+    {% include experience-toggle.html language="en" %}
     </div>
     <aside class="experience-contact" aria-label="Connect on LinkedIn">
       <span class="experience-contact-icon" aria-hidden="true">in</span>

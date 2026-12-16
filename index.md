@@ -8,17 +8,8 @@ image: /assets/images/veltoweb-social-2026-10-26.png
 image_alt: VeltoWeb - rozwiązuję problemy techniczne i usprawniam procesy
 ---
 
-<section class="hero section-shell" aria-labelledby="hero-title">
-  <div class="hero-copy">
-    <p class="section-kicker hero-name">Wiktor Furmańczyk</p>
-    <h1 id="hero-title">Automatyzuję to, co <span class="text-gradient">robimy ręcznie.</span></h1>
-    <p class="hero-description">W Dealavo wdrażam monitoring cen dla wielu sklepów internetowych. Moją pracą i pasją jest też budowanie narzędzi z pomocą AI. W VeltoWeb tworzę aplikacje na telefon i komputer oraz rozszerzenia przeglądarki.</p>
-  </div>
-
-  <figure class="hero-art">
-    <img src="{{ '/assets/images/hero-workstation-rgb.webp' | relative_url }}" srcset="{{ '/assets/images/hero-workstation-480.webp' | relative_url }} 480w, {{ '/assets/images/hero-workstation-768.webp' | relative_url }} 768w, {{ '/assets/images/hero-workstation-1152.webp' | relative_url }} 1152w, {{ '/assets/images/hero-workstation-rgb.webp' | relative_url }} 1536w" sizes="(max-width: 760px) calc(100vw - 28px), (max-width: 1050px) min(100vw, 720px), 680px" alt="Neonowe stanowisko pracy z koroną na monitorze, mikrofonem i fotelem" width="1536" height="1024" fetchpriority="high" decoding="async">
-  </figure>
-</section>
+{% assign studio = site.data.studio.pl %}
+{% include workstation.html language="pl" %}
 
 {% include gallery.html language="pl" section_id="projekty" %}
 
@@ -31,7 +22,7 @@ image_alt: VeltoWeb - rozwiązuję problemy techniczne i usprawniam procesy
   <div>{% include portfolio-icon.html name='ai' %}AI i integracje</div>
 </section>
 
-<section class="about-section section-shell" aria-labelledby="about-title">
+<section id="demo" class="about-section section-shell" aria-labelledby="about-title">
   <div class="about-intro">
     <div>
       <p class="section-kicker">Jak pracuję</p>
@@ -47,6 +38,8 @@ image_alt: VeltoWeb - rozwiązuję problemy techniczne i usprawniam procesy
   </div>
   {% include work-demo.html language="pl" %}
 </section>
+
+{% include profile.html %}
 
 <section id="doswiadczenie" class="experience-section section-shell" aria-labelledby="experience-title">
   <div class="section-heading">
@@ -100,6 +93,7 @@ image_alt: VeltoWeb - rozwiązuję problemy techniczne i usprawniam procesy
         <p class="experience-summary">Dobieram formę narzędzia do zadania. Finanse planuję w aplikacji na komputer, a wiadomości redaguję własną klawiaturą na telefonie.</p>
       </li>
     </ol>
+    {% include experience-toggle.html language="pl" %}
     </div>
     <aside class="experience-contact" aria-label="Skontaktuj się na LinkedIn">
       <span class="experience-contact-icon" aria-hidden="true">in</span>
