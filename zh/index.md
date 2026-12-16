@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Wiktor Furmańczyk – VeltoWeb 作品集
-description: Wiktor Furmańczyk 的 VeltoWeb 作品集：借助 AI 开发客户沟通、内容搜索、数据管理工具和移动应用，以及为多家网店部署系统的工作经历。
+description: 从 2019 年起，我一直在 IT 和电商领域工作。我为客户部署价格监测系统，排查系统对接问题，还借助 AI 开发自己的应用和自动化工具。
 permalink: /zh/
 lang: zh-CN
 body_class: home-page
@@ -106,20 +106,20 @@ image_alt: VeltoWeb：解决技术问题并改进工作流程
 </section>
 
 <section id="blog" class="blog-section section-shell" aria-labelledby="blog-title">
-  <a class="blog-art" href="https://www.facebook.com/VeltoWeb" target="_blank" rel="noopener noreferrer" aria-label="在新标签页打开 Facebook 上的 VeltoWeb 博客">
-    <img src="{{ '/assets/images/veltoweb-blog-showcase.webp' | relative_url }}" srcset="{{ '/assets/images/veltoweb-blog-showcase-724.webp' | relative_url }} 724w, {{ '/assets/images/veltoweb-blog-showcase.webp' | relative_url }} 1448w" sizes="(max-width: 760px) 100vw, 720px" alt="介绍 AI 自动化和项目开发的 VeltoWeb 博客" loading="lazy" width="1448" height="1086" decoding="async">
+  <a class="blog-art" href="https://www.facebook.com/VeltoWeb" target="_blank" rel="noopener noreferrer" aria-label="在新标签页打开 VeltoWeb 的 Facebook 主页">
+    <img src="{{ '/assets/images/veltoweb-blog-showcase.webp' | relative_url }}" srcset="{{ '/assets/images/veltoweb-blog-showcase-724.webp' | relative_url }} 724w, {{ '/assets/images/veltoweb-blog-showcase.webp' | relative_url }} 1448w" sizes="(max-width: 760px) 100vw, 720px" alt="显示器上的 VeltoWeb Facebook 主页" loading="lazy" width="1448" height="1086" decoding="async">
   </a>
   <div class="blog-heading">
-    <p class="section-kicker">VeltoWeb 博客</p>
-    <h2 id="blog-title">我的工作方式与<span class="text-gradient">项目开发</span></h2>
+    <p class="section-kicker">Facebook 上的 VeltoWeb</p>
+    <h2 id="blog-title">最近有哪些<span class="text-gradient"> AI 新动态？</span></h2>
   </div>
 
   <div class="blog-details">
-    <p>我在 Facebook 上分享正在测试的应用功能、还需要改进的地方，以及调整功能的原因。</p>
-    <div class="blog-topics" aria-label="博客主题">
-      <span>{% include portfolio-icon.html name='growth' %}成长</span>
-      <span>{% include portfolio-icon.html name='layers' %}项目</span>
-      <span>{% include portfolio-icon.html name='process' %}幕后故事</span>
+    <p>我会精选值得关注的 AI 新模型、新工具和新功能，尤其关注它们在电商中的实际用途。偶尔我也会分享自己的看法和手头项目的进展。</p>
+    <div class="blog-topics" aria-label="Facebook 上的话题">
+      <span>{% include portfolio-icon.html name='ai' %}AI 新动态</span>
+      <span>{% include portfolio-icon.html name='comment' %}我的看法</span>
+      <span>{% include portfolio-icon.html name='layers' %}我的项目</span>
     </div>
   </div>
   <a class="button button-primary blog-cta" href="https://www.facebook.com/VeltoWeb" target="_blank" rel="noopener noreferrer">在 Facebook 访问 VeltoWeb <span aria-hidden="true">↗</span></a>

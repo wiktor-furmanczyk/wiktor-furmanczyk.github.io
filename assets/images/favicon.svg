@@ -1,4 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect x="1" y="1" width="62" height="62" rx="14" fill="#151c17" stroke="#435447" stroke-width="2"/>
-  <path d="M9 14h13l11 25 11-25h11L36 54h-8Z" fill="#b6d7bd"/>
+  <linearGradient id="velto" x2="0" y2="1">
+    <stop stop-color="#85ecff"/>
+    <stop offset=".5" stop-color="#1cd8fe"/>
+    <stop offset="1" stop-color="#00a4fd"/>
+  </linearGradient>
+  <rect x="1" y="1" width="62" height="62" rx="14" fill="#010d1e" stroke="#1a87f2" stroke-width="2"/>
+  <path d="M9 14h13l11 25 11-25h11L36 54h-8Z" fill="url(#velto)"/>
 </svg>

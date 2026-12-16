@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 480" preserveAspectRatio="none">
+  <defs>
+    <linearGradient id="silk" x1="0" x2="0.05" y1="0" y2="1">
+      <stop stop-color="#1cd8fe" stop-opacity=".54"/>
+      <stop offset=".35" stop-color="#0c78e5" stop-opacity=".3"/>
+      <stop offset="1" stop-color="#034bcc" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="strand">
+      <stop stop-color="#0c78e5" stop-opacity=".4"/>
+      <stop offset=".22" stop-color="#1a87f2"/>
+      <stop offset=".32" stop-color="#85ecff"/>
+      <stop offset=".35" stop-color="#fff"/>
+      <stop offset=".4" stop-color="#00baff"/>
+      <stop offset=".64" stop-color="#0c78e5" stop-opacity=".18"/>
+      <stop offset=".87" stop-color="#1cd8fe"/>
+      <stop offset="1" stop-color="#0c78e5" stop-opacity=".4"/>
+    </linearGradient>
+    <radialGradient id="flare">
+      <stop stop-color="#fff"/>
+      <stop offset=".08" stop-color="#85ecff" stop-opacity=".85"/>
+      <stop offset=".4" stop-color="#1a87f2" stop-opacity=".45"/>
+      <stop offset="1" stop-color="#0052ff" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="dots" width="6" height="6" patternUnits="userSpaceOnUse" patternTransform="rotate(-15)">
+      <circle cx="2" cy="2" r=".75" fill="#85ecff" opacity=".58"/>
+    </pattern>
+    <g id="wave">
+      <path d="M-50 126C106 20 238 26 364 77S606 177 770 62V138C474 273 350 -36 -50 174Z" fill="url(#silk)"/>
+      <path d="M-50 126C106 20 238 26 364 77S606 177 770 62C488 287 289 -8 -50 173Z" fill="url(#dots)"/>
+      <g fill="none" stroke="url(#strand)">
+        <path d="M-50 126C106 20 238 26 364 77S606 177 770 62" stroke-width="1.7"/>
+        <path d="M-50 150C180 2 300 92 456 107S660 99 770 31" opacity=".77"/>
+        <path d="M-50 134C117 24 225 18 372 77S636 167 770 64" stroke-width=".65"/>
+        <path d="M-50 173C289 -8 488 287 770 62" opacity=".8"/>
+      </g>
+      <ellipse cx="227" cy="44" rx="91" ry="17" transform="rotate(6 227 44)" fill="url(#flare)"/>
+    </g>
+  </defs>
+  <use href="#wave"/>
+  <use href="#wave" transform="translate(720 486) scale(-1 -.76)" opacity=".85"/>
+</svg>

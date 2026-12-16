@@ -2,8 +2,8 @@
   const key = 'veltoweb.theme';
   const root = document.documentElement;
   const chromeColor = document.querySelector('meta[name="theme-color"]');
-  const colors = { light: '#edf5ff', dusk: '#324056', dark: '#111512' };
-  const schedule = [[7, 'light'], [17, 'dusk'], [21, 'dark']];
+  const colors = { morning: '#fff8f1', light: '#ffffff', dusk: '#324056', dark: '#0b142b' };
+  const schedule = [[6, 'morning'], [11, 'light'], [17, 'dusk'], [21, 'dark']];
   const reduced = matchMedia('(prefers-reduced-motion: reduce)');
   let choice = readChoice();
   let timer;
@@ -61,6 +61,101 @@
     if (event.persisted) sync();
   });
 
+  function createLandscape(panel, names) {
+    const sky = panel.querySelector('.sky-window');
+    const label = panel.querySelector('.sky-phase');
+    const phases = schedule.map(([, mode]) => mode);
+    const sun = sky.querySelector('.sky-sun');
+    const moon = sky.querySelector('.sky-moon');
+    const stars = sky.querySelector('.sky-stars');
+    const clouds = sky.querySelector('.sky-clouds');
+    const birds = sky.querySelector('.sky-birds');
+    const reflection = sky.querySelector('.sky-reflection');
+    const layers = [...sky.querySelectorAll('[data-palette]')].map(element => ({
+      element,
+      attribute: element.localName === 'stop' ? 'stop-color' : 'fill',
+      colors: element.dataset.palette.split(' ').map(hex =>
+        hex.match(/../g).map(channel => parseInt(channel, 16)))
+    }));
+    const wrap = value => (value + phases.length) % phases.length;
+    const ease = t => t * t * (3 - 2 * t);
+    let frame;
+    let position = 0;
+
+    // One unit is the distance between two consecutive times of day.
+    function draw(value) {
+      position = wrap(value);
+      const start = Math.floor(position);
+      const end = wrap(start + 1);
+      const mix = ease(position - start);
+      for (const { element, attribute, colors } of layers) {
+        const rgb = colors[start].map((c, i) => Math.round(c + (colors[end][i] - c) * mix));
+        element.setAttribute(attribute, 'rgb(' + rgb.join(',') + ')');
+      }
+      const mode = phases[wrap(Math.round(position))];
+      if (sky.dataset.preview !== mode) {
+        sky.dataset.preview = mode;
+        label.textContent = names[mode];
+      }
+
+      // Each body crosses the horizon behind the mountains, then resets out of view.
+      const day = position - 1 - (position > 3 ? 4 : 0);
+      const night = position - 3 + (position < 1 ? 4 : 0);
+      const darkness = ease(Math.max(0, 1 - Math.abs(night)));
+      const sunX = 120 + 77 * day;
+      const moonX = 120 + 93 * night;
+      sun.setAttribute('transform', 'translate(' + sunX + ' ' + (17 + 27 * day * day) + ')');
+      moon.setAttribute('transform', 'translate(' + moonX + ' ' + (19 + 65 * night * night) + ')');
+      moon.style.opacity = stars.style.opacity = darkness;
+      clouds.style.opacity = .66 * (1 - darkness);
+      clouds.setAttribute('transform', 'translate(' + (day * 13) + ' 0)');
+      birds.style.opacity = 1 - darkness;
+      birds.setAttribute('transform', 'translate(' + (day * 18) + ' ' + (5 * day * day) + ')');
+      reflection.style.opacity = Math.abs(1 - darkness * 2) * .85;
+      reflection.setAttribute('transform', 'translate(' + (darkness > .5 ? moonX : sunX) + ' 0)');
+    }
+
+    function stop() {
+      cancelAnimationFrame(frame);
+    }
+    function animate(duration, step, done) {
+      stop();
+      const start = performance.now();
+      function tick(now) {
+        const t = Math.min(1, Math.max(0, (now - start) / duration));
+        draw(step(t));
+        if (t < 1) frame = requestAnimationFrame(tick);
+        else done?.();
+      }
+      frame = requestAnimationFrame(tick);
+    }
+    function preview(mode, forward = false) {
+      const target = phases.indexOf(mode === 'auto' ? localTheme(false) : mode);
+      const from = position;
+      let distance = wrap(target - from);
+      if (!forward && distance > phases.length / 2) distance -= phases.length;
+      stop();
+      if (reduced.matches || Math.abs(distance) < .01) return draw(target);
+      const duration = forward ? 390 * distance : 320 + Math.abs(distance) * 120;
+      animate(duration, t => from + distance * ease(t));
+    }
+    function play() {
+      if (reduced.matches) return preview(choice);
+      draw(-.3);
+      // Start just below the eastern ridge. Linger at each phase, then restore the selection.
+      animate(3800, t => {
+        const step = t * 3.5 - .35;
+        const whole = Math.floor(step);
+        if (step < 0) return step * .86;
+        return Math.min(3, whole + ease(step - whole));
+      }, () => preview(choice, true));
+    }
+
+    panel.querySelector('.sky-replay').addEventListener('click', play);
+    reduced.addEventListener('change', () => { if (!panel.hidden) preview(choice); });
+    return { play, preview, stop };
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     const picker = document.querySelector('.theme-picker');
     if (!picker) return;
@@ -72,22 +167,32 @@
       [option.dataset.mode, option.querySelector('.theme-name').textContent]));
     const pad = number => String(number).padStart(2, '0');
     const clock = panel.querySelector('time');
-    const sky = panel.querySelector('.sky-window');
+    const landscape = createLandscape(panel, names);
     let ticking;
-    function showSky(mode) {
-      sky.dataset.preview = mode === 'auto' ? localTheme(false) : mode;
-    }
+    let opening = false;
+    let hovered;
     function updateClock() {
       const now = new Date();
       clock.textContent = pad(now.getHours()) + ':' + pad(now.getMinutes());
       ticking = setTimeout(updateClock, 60000 - now.getSeconds() * 1000 - now.getMilliseconds());
     }
     for (const option of options) {
-      for (const event of ['pointerenter', 'focus']) {
-        option.addEventListener(event, () => showSky(option.dataset.mode));
-      }
+      // Touch browsers can synthesize a mouse entry on the programmatically focused row.
+      option.addEventListener('pointermove', event => {
+        if (event.pointerType === 'touch' || hovered === option) return;
+        hovered = option;
+        landscape.preview(option.dataset.mode);
+      });
+      option.addEventListener('pointerleave', event => {
+        if (event.pointerType === 'touch' || hovered !== option) return;
+        hovered = null;
+        if (!panel.hidden) landscape.preview(choice);
+      });
+      option.addEventListener('focus', () => {
+        if (!opening) landscape.preview(option.dataset.mode);
+      });
     }
-    panel.addEventListener('pointerleave', () => showSky(choice));
+    panel.querySelector('.sky-replay').addEventListener('focus', () => landscape.preview(choice));
     schedule.forEach(([hour, mode], index) => {
       const end = schedule[(index + 1) % schedule.length][0];
       const range = panel.querySelector('[data-mode="' + mode + '"] small');
@@ -96,6 +201,7 @@
 
     updatePicker = theme => {
       const current = choice === 'auto' ? names.auto + ' (' + names[theme] + ')' : names[theme];
+      if (!panel.hidden) landscape.preview(choice);
       button.title = title + ' · ' + current;
       button.setAttribute('aria-label', button.title);
       for (const option of options) {
@@ -107,6 +213,8 @@
 
     function close(restoreFocus = false) {
       if (panel.hidden) return;
+      hovered = null;
+      landscape.stop();
       clearTimeout(ticking);
       button.setAttribute('aria-expanded', 'false');
       panel.hidden = true;
@@ -116,10 +224,13 @@
       if (!panel.hidden) return close();
       document.querySelector('.languages-menu')?.removeAttribute('open');
       updateClock();
-      showSky(choice);
       panel.hidden = false;
       button.setAttribute('aria-expanded', 'true');
-      panel.querySelector('[aria-pressed="true"]').focus();
+      opening = true;
+      panel.querySelector('[aria-pressed="true"]').focus({ preventScroll: true });
+      opening = false;
+      panel.scrollTop = 0;
+      landscape.play();
     });
     panel.addEventListener('click', event => {
       const option = event.target.closest('[data-mode]');

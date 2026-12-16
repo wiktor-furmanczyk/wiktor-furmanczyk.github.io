@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Wiktor Furmańczyk – VeltoWeb portfolio
-description: Wiktor Furmańczyk and VeltoWeb. AI-assisted tools for customer conversations, content discovery and data management, mobile apps and technical implementations for online stores.
+description: I’ve worked in IT and e-commerce since 2019. I set up price monitoring, troubleshoot integrations and use AI to build my own apps and automations.
 permalink: /en/
 lang: en-US
 body_class: home-page
@@ -106,20 +106,20 @@ image_alt: VeltoWeb - solving technical problems and improving processes
 </section>
 
 <section id="blog" class="blog-section section-shell" aria-labelledby="blog-title">
-  <a class="blog-art" href="https://www.facebook.com/VeltoWeb" target="_blank" rel="noopener noreferrer" aria-label="Visit the VeltoWeb blog on Facebook, opens in a new tab">
-    <img src="{{ '/assets/images/veltoweb-blog-showcase.webp' | relative_url }}" srcset="{{ '/assets/images/veltoweb-blog-showcase-724.webp' | relative_url }} 724w, {{ '/assets/images/veltoweb-blog-showcase.webp' | relative_url }} 1448w" sizes="(max-width: 760px) 100vw, 720px" alt="VeltoWeb blog with posts about AI automation and portfolio development" loading="lazy" width="1448" height="1086" decoding="async">
+  <a class="blog-art" href="https://www.facebook.com/VeltoWeb" target="_blank" rel="noopener noreferrer" aria-label="Visit VeltoWeb on Facebook, opens in a new tab">
+    <img src="{{ '/assets/images/veltoweb-blog-showcase.webp' | relative_url }}" srcset="{{ '/assets/images/veltoweb-blog-showcase-724.webp' | relative_url }} 724w, {{ '/assets/images/veltoweb-blog-showcase.webp' | relative_url }} 1448w" sizes="(max-width: 760px) 100vw, 720px" alt="The VeltoWeb Facebook page on a monitor" loading="lazy" width="1448" height="1086" decoding="async">
   </a>
   <div class="blog-heading">
-    <p class="section-kicker">VeltoWeb blog</p>
-    <h2 id="blog-title">How I work and build <span class="text-gradient">projects</span></h2>
+    <p class="section-kicker">VeltoWeb on Facebook</p>
+    <h2 id="blog-title">What’s new in <span class="text-gradient">AI?</span></h2>
   </div>
 
   <div class="blog-details">
-    <p>On Facebook, I share what I’m testing in my apps, what still needs work and why I change particular features.</p>
-    <div class="blog-topics" aria-label="Blog topics">
-      <span>{% include portfolio-icon.html name='growth' %}Growth</span>
-      <span>{% include portfolio-icon.html name='layers' %}Projects</span>
-      <span>{% include portfolio-icon.html name='process' %}Behind the scenes</span>
+    <p>I pick out the most interesting new AI models, tools and features, with a special interest in how they can be used in e-commerce. Every so often I share my own take or an update on something I’m building.</p>
+    <div class="blog-topics" aria-label="Topics on Facebook">
+      <span>{% include portfolio-icon.html name='ai' %}AI news</span>
+      <span>{% include portfolio-icon.html name='comment' %}My take</span>
+      <span>{% include portfolio-icon.html name='layers' %}My projects</span>
     </div>
   </div>
   <a class="button button-primary blog-cta" href="https://www.facebook.com/VeltoWeb" target="_blank" rel="noopener noreferrer">Visit VeltoWeb on Facebook <span aria-hidden="true">↗</span></a>

@@ -14,7 +14,10 @@ pl:
   story: Prowadząc własną sprzedaż internetową, poznałem pracę sklepu od środka. Od grudnia 2024 roku pod nazwą VeltoWeb rozwijam własne narzędzia i automatyzacje.
   more: Przejdź do symulacji
   another: Inny przykład
-  bio: Pomagałem sklepom rozwiązywać problemy z integracjami, płatnościami i zamówieniami. Sam też sprzedawałem na Allegro i prowadziłem sklep na platformie Shoper. Dziś łączę to doświadczenie z pracą nad własnymi narzędziami.
+  bio:
+    - Od 2019 roku pracuję w IT i e-commerce. Zaczynałem od hostingu w home.pl. W IdoSell i Base.com diagnozowałem błędy integracji, a dziś w Dealavo wdrażam monitoring cen.
+    - Gdy zamówienie utknęło między systemami, szukałem przyczyny w logach i odpowiedziach API. Wiedziałem, co taki przestój oznacza dla sprzedawcy, bo sam sprzedawałem na Allegro i prowadziłem sklep na platformie Shoper.
+    - Coraz bardziej wciąga mnie sztuczna inteligencja. Z jej pomocą tworzę własne aplikacje. Sam wybieram, co warto zautomatyzować, projektuję działanie narzędzia i sprawdzam je w codziennej pracy.
   current: Nad czym teraz pracuję
   work:
     - [W budowie, Asystent rozmów, Tworzę aplikację na telefon do rozmów z osobami mówiącymi w innym języku.]
@@ -35,7 +38,10 @@ en:
   story: Running my own online store gave me a firsthand look at e-commerce operations. Since December 2024, I’ve been building my own tools and automations under the VeltoWeb name.
   more: Explore the demo
   another: Another example
-  bio: I’ve helped online stores resolve issues with integrations, payments and orders. I’ve also sold on Allegro and run my own store on Shoper. Today I draw on both experiences when I build my own tools.
+  bio:
+    - I’ve worked in IT and e-commerce since 2019. I started in web hosting at home.pl, then diagnosed integration issues at IdoSell and Base.com. Today I set up price monitoring at Dealavo.
+    - When an order got stuck between systems, I traced it through logs and API responses. I’ve been on the seller’s side of that problem too, selling on Allegro and running my own store on Shoper.
+    - My fascination with AI keeps growing. I use it to help me build my own apps. I decide what’s worth automating, design how each tool should work and put it to the test in my day-to-day work.
   current: What I’m working on
   work:
     - [In development, Conversation assistant, I’m building a mobile app for conversations with people who speak a different language.]
@@ -56,7 +62,10 @@ zh:
   story: 自己经营网店让我了解了电商的日常运作。从 2024 年 12 月起，我开始以 VeltoWeb 的名义开发自己的工具和自动化方案。
   more: 进入模拟演示
   another: 换个示例
-  bio: 我曾帮助网店解决系统集成、支付和订单方面的问题，也曾在 Allegro 上销售商品，并通过 Shoper 经营自己的网店。如今，我把这两方面的经验运用到自己的工具开发中。
+  bio:
+    - 从 2019 年起，我一直在 IT 和电商领域工作。我先在 home.pl 从事网站托管技术支持，后来在 IdoSell 和 Base.com 排查系统对接问题。现在我在 Dealavo 为客户部署价格监测系统。
+    - 如果订单在系统之间传递时出了问题，我会查看日志和 API 响应，找出原因。我也在 Allegro 上卖过商品，还用 Shoper 经营过自己的网店，知道遇到这种情况时卖家有多着急。
+    - 我对人工智能越来越着迷。我借助 AI 开发自己的应用，自己判断哪些任务值得自动化，设计工具的工作方式，再在日常工作中检验效果。
   current: 我最近在做什么
   work:
     - [开发中, 对话助手, 我正在开发一款手机应用，帮助使用不同语言的人交流。]

@@ -1,6 +1,6 @@
-// The three palettes share the roles used by the home, gallery and privacy pages.
-:root { --on-accent: #14251a; }
-:root[data-theme="light"] { --on-accent: #fff; }
+// All four palettes share the roles used by the home, gallery and privacy pages.
+:root { --on-accent: #041429; }
+:root[data-theme="light"], :root[data-theme="morning"] { --on-accent: #fff; }
 :root[data-theme="dusk"] {
   color-scheme: dark;
   --bg: #394962;
@@ -72,36 +72,28 @@
 }
 
 .theme-picker { flex: none; }
-.theme-options .sky-window {
-  position:relative; border-radius:9px; overflow:hidden; margin:4px 4px 6px;
-  background:linear-gradient(#79bcef,#e5f4ff 85%);
-  svg { display:block; width:100%; height:58px; stroke:none; }
-  .sky-orbit { fill:none; stroke:white; opacity:.65; stroke-width:1; stroke-dasharray:2 4; }
-  .sky-body { transform:translate(104px,15px); fill:#fff4af; stroke:#fff4af; filter: drop-shadow(0 0 5px #ffe599); }
-  .sky-moon, .sky-stars { opacity:0; }
-  .sky-ridge { fill:#679cc4; }
-  .sky-front { fill:#346492; }
-  &[data-preview="dusk"] {
-    background:linear-gradient(#565880, #d5847c 50%, #ffcf8a 78%);
-    .sky-body { transform:translate(176px,32px); }
-    .sky-ridge { fill:#655974; }
-    .sky-front { fill:#3b3e5b; }
+.theme-options .theme-heading {
+  display: flex; align-items: center; margin: 0 4px 6px 9px;
+  strong { margin-right: auto; font-size: .85rem; }
+  .sky-phase { color: var(--muted); font-size: .8rem; }
+  .sky-replay {
+    display: grid; place-items: center; padding: 0; margin-left: 6px; width: 32px; height: 32px;
+    color: var(--sage); background: transparent; cursor: pointer; border: 0; border-radius: 50%;
+    svg { width: 17px; height: 17px; }
+    &:hover { background: var(--surface-strong); }
+    &:focus-visible { outline: 2px solid currentColor; }
   }
-  &[data-preview="dark"] {
-    background:linear-gradient(#0e171c,#264037);
-    .sky-body { transform:translate(218px,55px); opacity:0; }
-    .sky-moon { fill:#d2f3df; opacity:1; }
-    .sky-stars { stroke:#eefeed; opacity:.8; }
-    .sky-ridge { fill:#254d43; }
-    .sky-front { fill:#101d1c; }
+  @media (prefers-reduced-motion: reduce) {
+    min-height: 32px; margin-right: 10px;
+    .sky-replay { display: none; }
   }
 }
-@media (max-height:465px) { .theme-options .sky-window { display:none; } }
-@media (prefers-reduced-motion:no-preference) {
-  .sky-body, .sky-moon, .sky-stars, .sky-ridge, .sky-front { transition:transform .38s ease, opacity .28s, fill .32s; }
+.theme-options .sky-window {
+  display: block; width: calc(100% - 8px); height: auto;
+  margin: 0 4px 7px; border-radius: 10px; overflow: hidden; stroke: none;
 }
 .theme-picker [data-sky] { display: none; }
-@each $sky in light, dusk, dark {
+@each $sky in morning, light, dusk, dark {
   :root[data-theme="#{$sky}"] .theme-picker [data-sky="#{$sky}"] { display: inline; }
 }
 .theme-picker .theme-toggle { position: relative; color: var(--sage); }
@@ -117,16 +109,15 @@
 // Anchor to the header shell so the entire panel fits at 320px and on desktop.
 .theme-options {
   position: absolute; z-index: 3; top: calc(100% + 8px); right: 112px;
-  width: min(16rem, 100%); padding: 8px;
+  width: min(17rem, 100%); padding: 8px;
   max-height: calc(100vh - var(--header-height) - 24px);
   max-height: calc(100dvh - var(--header-height) - 24px);
   overflow: auto; overscroll-behavior: contain;
   color: var(--text); background: var(--surface);
   border: 1px solid var(--line); border-radius: 15px; box-shadow: 0 14px 36px rgba(8, 16, 29, .23);
-  strong { display: block; padding: 4px 10px 6px; font-size: .82rem; color: var(--muted); }
-  button {
+  [data-mode] {
     display: grid; grid-template-columns: 22px minmax(0, 1fr) 18px; align-items: center; gap: 10px;
-    width: 100%; min-height: 46px; padding: 8px 10px;
+    width: 100%; min-height: 46px; padding: 6px 10px;
     color: var(--text); background: transparent; border: 1px solid transparent; border-radius: 9px;
     font: inherit; font-size: .94rem; font-weight: 600; line-height: 1.32; text-align: start;
     overflow-wrap: anywhere; cursor: pointer;
@@ -139,9 +130,20 @@
   svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
   .theme-check { visibility: hidden; width: 18px; stroke-width: 2.5; }
   .theme-swatch { width: 21px; height: 21px; border-radius: 50%; border: 1px solid var(--line); }
-  [data-mode="light"] .theme-swatch { background: linear-gradient(135deg, #edf5ff 54%, #0959ac 55%); }
+  [data-mode="morning"] .theme-swatch { background: linear-gradient(135deg, #ffdfc7 54%, #a03d25 55%); }
+  [data-mode="light"] .theme-swatch { background: linear-gradient(135deg, #a6eeff 54%, #0052d9 55%); }
   [data-mode="dusk"] .theme-swatch { background: linear-gradient(135deg, #505670 54%, #ffca91 55%); }
-  [data-mode="dark"] .theme-swatch { background: linear-gradient(135deg, #111512 54%, #b6d7bd 55%); }
+  [data-mode="dark"] .theme-swatch { background: linear-gradient(135deg, #070e20 54%, #7cdeff 55%); }
+}
+@media (max-height: 500px) and (min-width: 540px) {
+  .theme-options {
+    width: min(32rem, 100%);
+    &:not([hidden]) { display: grid; grid-template-columns: 1fr 1fr; column-gap: 8px; align-items: center; }
+    .theme-heading { grid-column: 1; grid-row: 1; }
+    .sky-window { grid-column: 1; grid-row: 2 / span 2; }
+    [data-mode] { grid-column: 2; }
+    [data-mode="auto"] { grid-column: 1; grid-row: 4; }
+  }
 }
 @media (max-width: 760px) {
   .theme-options { right: 0; }

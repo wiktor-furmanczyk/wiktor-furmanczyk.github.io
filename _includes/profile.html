@@ -4,7 +4,9 @@
     <div>
       <p class="section-kicker">{{ studio.links[2] }}</p>
       <h2 id="profile-title">Wiktor <span class="text-gradient">Furmańczyk</span></h2>
-      <p>{{ studio.bio }}</p>
+      {% for paragraph in studio.bio %}
+      <p>{{ paragraph }}</p>
+      {% endfor %}
     </div>
   </div>
   <div class="profile-now">

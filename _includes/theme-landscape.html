@@ -1,0 +1,62 @@
+{% comment %}Palette columns follow the sun from morning to noon, evening and night.{% endcomment %}
+<svg class="sky-window" aria-hidden="true" viewBox="0 0 240 84">
+  <defs>
+    <linearGradient id="sky-light" x2="0" y2="1">
+      <stop data-palette="ee9285 3c9ce8 463e80 080f28"/>
+      <stop offset=".58" data-palette="ffbd84 93ddff ed7368 173261"/>
+      <stop offset="1" data-palette="fff6b8 eefaff ffd885 428385"/>
+    </linearGradient>
+    <linearGradient id="sky-lake" x2="0" y2="1">
+      <stop data-palette="ffe1a0 bdeeff f8aa77 4b8689"/>
+      <stop offset="1" data-palette="db7370 3686be 6e518e 12234d"/>
+    </linearGradient>
+    <radialGradient id="sky-halo">
+      <stop stop-color="#fffdb8"/>
+      <stop offset=".38" stop-color="#ffe686" stop-opacity=".6"/>
+      <stop offset="1" stop-color="#ffdf92" stop-opacity="0"/>
+    </radialGradient>
+    <path id="sky-pine" d="M0 0l-2.6 7 1.4-.5-2.8 6 1.7-.5-3 6H5l-3-6 1.8.5-2.7-6 1.5.5Z"/>
+  </defs>
+
+  <rect width="240" height="62" fill="url(#sky-light)"/>
+  <g class="sky-stars" fill="#fff" stroke="#fff" stroke-width=".8">
+    <path d="M8 16h.4m12 13h.3M29 9h.4M48 20h.3M64 8h.4M68 29h.4M82 15h.3M100 6h.4M109 31h.3M139 8h.4M151 25h.3M172 14h.4M193 29h.4M207 7h.4M229 21h.3"/>
+    <path d="M34 22v4m-2-2h4M90 26v3m-1.5-1.5h3M182 7v4m-2-2h4M218 29v3m-1.5-1.5h3"/>
+  </g>
+  <g class="sky-sun">
+    <circle r="42" fill="url(#sky-halo)"/>
+    <circle r="9" fill="#fffce1"/>
+  </g>
+  <g class="sky-moon">
+    <circle r="21" fill="url(#sky-halo)" opacity=".15"/>
+    <path d="M-1-10a10 10 0 1 0 11 13A10 10 0 0 1-1-10Z" fill="#fffde1"/>
+  </g>
+  <g class="sky-clouds" fill="#fff" opacity=".62">
+    <path d="M1 22q3-3 10-3a7 7 0 0 1 13-1q8-1 13 4Zm25 3h25l-12-1.6Z"/>
+    <path d="M133 27q6-3 17-3a5 5 0 0 1 8-2 8 8 0 0 1 15 1q8 0 14 4Zm42 3 19-1 6 1Z"/>
+    <path d="M189 13q4-3 11-2 6-7 11 0l10 2Z"/>
+    <path d="M55 32l11-2 14 2ZM39 35l25-1.5 16 1.5Z"/>
+  </g>
+  <path class="sky-birds" d="M74 19q2-1 4 1 1-3 4-3m3 7q1-1 3 .5 1-2 3-2M87 14q2-1 3 .5 1-2 3-2" fill="none" stroke="#373351" stroke-width="1"/>
+
+  <path data-palette="e08473 75bce0 b1586a 2d5672" d="M0 53 24 48 39 51 60 41 70 44 97 33 125 48 145 38 181 53 214 48 240 40V61H0Z"/>
+  <path data-palette="aa5662 447faa 684576 193954" d="M0 38 20 48 29 54 48 49 69 37 81 44 85 43 112 56 136 50 145 51 170 34 197 51 211 54 240 41V62H0Z"/>
+  <path opacity=".6" data-palette="ffbd94 d6faff e59691 517594" d="M54 46 69 37 81 44 69 40 62 45 64 42ZM154 45 170 34 182 42 171 38 164 44 166 40Z"/>
+  <path data-palette="793e53 225c83 3f3261 122d3b" d="M0 44 19 50 46 54 59 51 94 58 116 60 157 55 171 50 199 57 217 50 240 44V63H0Z"/>
+  <rect y="61" width="240" height="23" fill="url(#sky-lake)"/>
+  <g stroke="#fff" opacity=".5" stroke-width=".7">
+    <path d="M36 63h23m20 1h16m5-2h27m29 3h11m7-2h24m-75 4h15m-64 3h15m7 4h11m38-3h17m-32 6h8m-67-9h8"/>
+  </g>
+  <path class="sky-reflection" stroke="#fff9cd" stroke-width="1.5" d="M-13 62h26m-19 2h13m-10 2h12m-22 2h16m-9 3h10m-9 3h5m-4 4h5"/>
+  <g data-palette="592f44 153e60 271e44 09182b">
+    <path d="M0 53 19 61 24 63 58 67 34 68 64 73 90 76 112 84H0ZM240 51 219 59 203 63 185 66 215 68 185 71 165 78 148 84H240Z"/>
+    <use href="#sky-pine" transform="translate(6 31) scale(1.7)"/>
+    <use href="#sky-pine" transform="translate(17 42) scale(1.2)"/>
+    <use href="#sky-pine" transform="translate(25 50) scale(.8)"/>
+    <use href="#sky-pine" transform="translate(32 54) scale(.6)"/>
+    <use href="#sky-pine" transform="translate(212 53) scale(.6)"/>
+    <use href="#sky-pine" transform="translate(219 45) scale(.9)"/>
+    <use href="#sky-pine" transform="translate(228 32) scale(1.5)"/>
+    <use href="#sky-pine" transform="translate(236 38) scale(1.1)"/>
+  </g>
+</svg>

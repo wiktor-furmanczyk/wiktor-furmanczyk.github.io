@@ -1,7 +1,7 @@
 ---
 layout: default
 title: Wiktor Furmańczyk – portfolio VeltoWeb
-description: Wiktor Furmańczyk i VeltoWeb. Automatyzacja obsługi klientów, wyszukiwanie treści, zarządzanie danymi i aplikacje mobilne tworzone z pomocą AI. Doświadczenie we wdrożeniach dla sklepów internetowych.
+description: Od 2019 roku pracuję w IT i e-commerce. Wdrażam monitoring cen, diagnozuję integracje, a z pomocą AI tworzę własne aplikacje i automatyzacje.
 permalink: /
 body_class: home-page
 image: /assets/images/veltoweb-social-2026-10-26.png
@@ -107,20 +107,20 @@ image_alt: VeltoWeb - rozwiązuję problemy techniczne i usprawniam procesy
 </section>
 
 <section id="blog" class="blog-section section-shell" aria-labelledby="blog-title">
-  <a class="blog-art" href="https://www.facebook.com/VeltoWeb" target="_blank" rel="noopener noreferrer" aria-label="Odwiedź blog VeltoWeb na Facebooku (otwiera się w nowej karcie)">
-    <img src="{{ '/assets/images/veltoweb-blog-showcase.webp' | relative_url }}" srcset="{{ '/assets/images/veltoweb-blog-showcase-724.webp' | relative_url }} 724w, {{ '/assets/images/veltoweb-blog-showcase.webp' | relative_url }} 1448w" sizes="(max-width: 760px) 100vw, 720px" alt="Wizualizacja bloga VeltoWeb z wpisami o automatyzacji z AI i rozwoju portfolio" loading="lazy" width="1448" height="1086" decoding="async">
+  <a class="blog-art" href="https://www.facebook.com/VeltoWeb" target="_blank" rel="noopener noreferrer" aria-label="Odwiedź VeltoWeb na Facebooku (otwiera się w nowej karcie)">
+    <img src="{{ '/assets/images/veltoweb-blog-showcase.webp' | relative_url }}" srcset="{{ '/assets/images/veltoweb-blog-showcase-724.webp' | relative_url }} 724w, {{ '/assets/images/veltoweb-blog-showcase.webp' | relative_url }} 1448w" sizes="(max-width: 760px) 100vw, 720px" alt="Strona VeltoWeb na Facebooku wyświetlona na monitorze" loading="lazy" width="1448" height="1086" decoding="async">
   </a>
   <div class="blog-heading">
-    <p class="section-kicker">Blog VeltoWeb</p>
-    <h2 id="blog-title">Kulisy pracy i rozwój <span class="text-gradient">projektów</span></h2>
+    <p class="section-kicker">VeltoWeb na Facebooku</p>
+    <h2 id="blog-title">Co nowego w świecie <span class="text-gradient">AI?</span></h2>
   </div>
 
   <div class="blog-details">
-    <p>Na Facebooku pokazuję, co właśnie testuję w moich aplikacjach, co wymaga poprawy i dlaczego zmieniam konkretne funkcje.</p>
-    <div class="blog-topics" aria-label="Tematy bloga">
-      <span>{% include portfolio-icon.html name='growth' %}Rozwój</span>
-      <span>{% include portfolio-icon.html name='layers' %}Projekty</span>
-      <span>{% include portfolio-icon.html name='process' %}Kulisy pracy</span>
+    <p>Wybieram najciekawsze premiery modeli, narzędzi i funkcji AI. Szczególnie interesuje mnie, jak można je wykorzystać w e-commerce. Od czasu do czasu dzielę się też własnymi przemyśleniami i pokazuję, nad czym pracuję.</p>
+    <div class="blog-topics" aria-label="Tematy na Facebooku">
+      <span>{% include portfolio-icon.html name='ai' %}Nowości AI</span>
+      <span>{% include portfolio-icon.html name='comment' %}Mój komentarz</span>
+      <span>{% include portfolio-icon.html name='layers' %}Moje projekty</span>
     </div>
   </div>
   <a class="button button-primary blog-cta" href="https://www.facebook.com/VeltoWeb" target="_blank" rel="noopener noreferrer">Odwiedź VeltoWeb na Facebooku <span aria-hidden="true">↗</span></a>
