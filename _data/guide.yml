@@ -1,0 +1,432 @@
+pl:
+  signature: IT i e-commerce od 2019 roku
+  prompt: Opisz zadanie lub zapytaj
+  follow: Dopytaj albo zmień temat
+  send: Pokaż odpowiedź
+  back: Poprzednia odpowiedź
+  reset: Wróć do początku
+  privacy: Pytania zostają w tej karcie. Odpowiedzi pochodzą z portfolio.
+  map: Mapa pomysłów
+  desk: Moje biurko
+  switch: Wybierz widok
+  pause: Wstrzymaj animację mapy
+  play: Wznów animację mapy
+  resume: Wróć do rozmowy
+  nodes: [Rezerwacje, Filmy, Wiadomości, Finanse]
+  hints:
+    - Ciągle umawiam klientów
+    - Szukam filmów na konkretny temat
+    - Jak szybciej odpisywać klientom?
+    - 900 zł za 5 godzin
+  estimate:
+    title: "{rate} za godzinę"
+    text: Dzielę {price} przez czas pracy ({time}). To stawka przed kosztami i podatkiem. W kalkulatorze możesz doliczyć materiały i dojazdy.
+    own: Twoja wycena
+    reset: Przywróć moją wycenę
+    limits: Kalkulator obsługuje kwoty do 2000 zł i czas od 0,5 do 16 godzin, co pół godziny. Spróbuj np. „900 zł za 5 godzin”.
+    cta: Uwzględnij koszty
+    longer: Godzinę dłużej
+    shorter: Godzinę krócej
+  try: Sprawdź symulację
+  surprise: Zaskocz mnie
+  another: Kolejny przykład
+  earlier: A wcześniej?
+  bioLink: Zobacz doświadczenie
+  demoTitle: Zobacz, jak to działa
+  demoIntro: Wybierz zadanie. Możesz zmienić przykład, zarezerwować fikcyjny termin albo sprawdzić, ile zostaje ze zlecenia.
+  after:
+    - Co zrobisz, gdy po ustaleniu terminu klient poprosi o wycenę?
+    - Masz już materiał. Jak szybko przekazać najważniejszą myśl?
+    - Wycena gotowa? Zobacz, jak ją przekazać klientowi.
+    - A jeśli w wiadomości pada pytanie o wolny termin?
+  afterBooking: Termin wybrany. Ile zostanie z takiego zlecenia po odjęciu kosztów?
+  afterLoss: Koszty przekroczyły cenę. Podnieś wycenę albo sprawdź inny przykład.
+  topics:
+    tour:
+      label: Jak działa ta strona?
+      title: Mapa reaguje na to, co piszesz.
+      text: Kiedy wpisujesz „termin”, podświetla się kalendarz. Spróbuj teraz „900 zł za 5 godzin”. Strona rozpoznaje wybrane tematy i liczy w Twojej przeglądarce. Nie wysyła pytań do modelu AI.
+      cta: Wypróbuj symulacje
+    booking:
+      label: Umów wizytę
+      title: Zaczynam od kalendarza.
+      text: Klient pyta o jutro po 16. Asystent sprawdza wolne godziny i proponuje dwie. W symulacji wybierzesz jedną z nich i zobaczysz potwierdzenie.
+      cta: Wybierz godzinę
+    video:
+      label: Wyszukaj film
+      title: Który film warto otworzyć?
+      text: W YouTube Hunter określam, czego chcę się nauczyć. Narzędzie pobiera wyniki przez API i porównuje je z moim celem. Zobacz, na co zwracam uwagę przy wyborze poradnika.
+      cta: Zobacz wybór filmu
+    keyboard:
+      label: Ułóż wiadomość
+      title: Dyktuję, potem wybieram ton.
+      text: Na telefonie mówię tak, jak mi wygodnie. Moja klawiatura z pomocą AI poprawia tekst, skraca go albo tłumaczy. Przed wysłaniem czytam wynik i sam decyduję, co trafi do odbiorcy.
+      cta: Porównaj dwie wersje
+    finance:
+      label: Policz zlecenie
+      title: Ile naprawdę zostaje?
+      text: Za montaż dostajesz 650 zł. Po odjęciu 140 zł za materiały i 40 zł za dojazd zostaje 470 zł. Chcesz sprawdzić własną stawkę? Wpisz np. „900 zł za 5 godzin”.
+      cta: Otwórz kalkulator
+    work:
+      label: Moje projekty
+      title: Od telefonu po własną firmę.
+      text: Tworzę narzędzia, których sam potrzebuję. Wśród nich są klawiatura na Androida, wyszukiwarka filmów i aplikacja do rozliczania zleceń. Możesz przejrzeć zapowiedzi lub wypróbować symulacje bez kodu.
+      cta: Zobacz projekty
+    experience:
+      label: Doświadczenie
+      title: Od hostingu po wdrożenia.
+      text: W 2019 roku zacząłem w home.pl. W IdoSell i Base.com diagnozowałem problemy sklepów i integracji API. Dziś w Dealavo wdrażam monitoring cen i sprawdzam, czy system poprawnie łączy oferty.
+      cta: Poznaj przebieg pracy
+    ecommerce:
+      label: E-commerce i API
+      title: Gdzie utknęło zamówienie?
+      text: Porównuję dane ze sklepu z logami i odpowiedzią API. Sprawdzam konfigurację i ustalam, w którym miejscu dane przestały się zgadzać. Znam też perspektywę sprzedawcy z własnego sklepu i Allegro.
+      cta: Zobacz doświadczenie
+    ai:
+      label: Jak używasz AI?
+      title: Najpierw wybieram problem.
+      text: Chciałem móc podyktować wiadomość i od razu dopasować jej ton do odbiorcy. Z pomocą AI stworzyłem własną klawiaturę. Sam zaprojektowałem, kiedy ma poprawiać tekst i kiedy oddaje mi decyzję.
+      cta: Zobacz przykład z AI
+    automation:
+      label: Co automatyzujesz?
+      title: Zacznijmy od jednej czynności.
+      text: Gdy coś ciągle się powtarza, rozdzielam pracę między człowieka i narzędzie. Na przykład asystent wyszukuje wolne terminy, a klient podejmuje decyzję. Które zadanie zajmuje Ci czas?
+      cta: Zobacz cztery symulacje
+    about:
+      label: Kim jesteś?
+      title: Cześć, jestem Wiktor.
+      text: Od 2019 roku pracuję w IT i e-commerce. Prowadziłem też własną sprzedaż. Dziś coraz bardziej wciąga mnie AI. W VeltoWeb łączę te doświadczenia, tworząc narzędzia do codziennej pracy.
+      cta: Więcej o mnie
+    contact:
+      label: Kontakt
+      title: Porozmawiajmy na LinkedIn.
+      text: Napisz, z jakim zadaniem się mierzysz, co dziś robisz ręcznie i jaki efekt chcesz uzyskać. Jeśli chodzi o rekrutację, chętnie poznam rolę i zakres odpowiedzialności.
+      cta: Otwórz LinkedIn
+    access:
+      label: Jak uzyskać dostęp?
+      title: Prezentacje są na zaproszenie.
+      text: W galerii wybierz „Poproś o kod” i napisz, który projekt Cię interesuje. Jeśli masz już kod, wpisz go w polu „Mam kod”. Publiczne symulacje możesz uruchomić od razu.
+      cta: Przejdź do galerii
+    conversation:
+      label: Rozmowa w innym języku
+      title: Dwa języki, jedna rozmowa.
+      text: Pracuję nad mobilnym asystentem, który ma ułatwiać rozmowę osobom mówiącym w różnych językach. Do tłumaczenia wiadomości tekstowych już teraz używam własnej klawiatury.
+      cta: Zobacz tłumaczenie
+    web:
+      label: W przeglądarce
+      title: Pod ręką, bez instalowania aplikacji.
+      text: Tworzę rozszerzenia Chrome i strony mobilne. Przykładem jest „Dzisiaj nie palę”. Stronę można otworzyć na telefonie w chwili ochoty na papierosa, żeby od razu sięgnąć po przygotowane materiały.
+      cta: Zobacz zapowiedzi
+    blog:
+      label: Nowości AI
+      title: Co ostatnio przykuło moją uwagę?
+      text: Na Facebooku wybieram najciekawsze premiery modeli i narzędzi AI. Patrzę na nie z perspektywy e-commerce. Czasem pokazuję też, nad czym pracuję w VeltoWeb.
+      cta: Poznaj VeltoWeb
+    hello:
+      label: Poznajmy się
+      title: Cześć! Co Cię tu sprowadza?
+      text: Mogę pokazać, jak wykorzystuję AI, opowiedzieć o wdrożeniach w e-commerce albo przejść z Tobą przez przykład. Wybierz obszar na mapie lub napisz, co chcesz usprawnić.
+      cta: Poznaj mnie
+    unknown:
+      label: Inny temat
+      title: Potrzebuję wskazówki.
+      text: Odpowiadam na pytania o moje portfolio. Spróbuj „Jak pracujesz z API?” albo „Ile zostaje ze zlecenia?”. Możesz też wybrać obszar na mapie.
+      cta: Przejrzyj symulacje
+    thanks:
+      label: Dziękuję
+      title: Dzięki za odwiedziny!
+      text: Jeśli masz już pomysł na usprawnienie albo chcesz porozmawiać o współpracy, odezwij się do mnie na LinkedIn.
+      cta: Otwórz LinkedIn
+    demo:
+      label: Pokaż przykład
+      title: Sprawdźmy to na przykładzie.
+      text: Wybierz zadanie i prześledź kolejne kroki w symulacji.
+      cta: Uruchom symulację
+en:
+  signature: IT and e-commerce since 2019
+  prompt: Describe a task or ask me
+  follow: Ask another question
+  send: Show answer
+  back: Previous answer
+  reset: Start over
+  privacy: Questions stay in this tab. Answers come from my portfolio.
+  map: Idea map
+  desk: My desk
+  switch: Choose a view
+  pause: Pause map animation
+  play: Resume map animation
+  resume: Back to the conversation
+  nodes: [Bookings, Videos, Messages, Finances]
+  hints:
+    - I spend too much time booking visits
+    - I need videos on a specific topic
+    - How can I reply to clients faster?
+    - 900 PLN for 5 hours
+  estimate:
+    title: "{rate} per hour"
+    text: I divided {price} by the time worked ({time}). This rate is before expenses and tax. Add materials and travel in the calculator.
+    own: Your quote
+    reset: Restore my quote
+    limits: The calculator accepts up to PLN 2,000 and 0.5 to 16 hours in half-hour steps. Try “900 PLN for 5 hours”.
+    cta: Include expenses
+    longer: One more hour
+    shorter: One hour less
+  try: Try the demo
+  surprise: Surprise me
+  another: Another example
+  earlier: Before that?
+  bioLink: See my experience
+  demoTitle: See how it works
+  demoIntro: Pick a task. Try a different example, book a simulated appointment or find out what’s left after expenses.
+  after:
+    - What if your customer asks for a quote after settling on a time?
+    - Found the right video? Try putting your main point into a message.
+    - Got your quote? See how to write it up for a client.
+    - What if the message is a request for an appointment?
+  afterBooking: Time selected. What will you earn from this job after expenses?
+  afterLoss: Costs exceed the price. Raise the quote or try another example.
+  topics:
+    tour:
+      label: How does this work?
+      title: The map reacts as you type.
+      text: Type “appointment” and the calendar lights up. Now try “900 PLN for 5 hours”. This page matches topics and does the maths in your browser. Questions aren’t sent to an AI model.
+      cta: Explore the demos
+    booking:
+      label: Book a visit
+      title: I start with the calendar.
+      text: A customer asks about tomorrow after 4 pm. My assistant checks the calendar and offers two times. Pick one and see the confirmation in a simulation.
+      cta: Pick a time
+    video:
+      label: Find a video
+      title: Which video is worth opening?
+      text: I tell YouTube Hunter what I want to learn. It retrieves results through the API and checks them against my goal. See what I look for in a tutorial.
+      cta: See how I choose
+    keyboard:
+      label: Draft a message
+      title: I dictate, then choose the tone.
+      text: I speak naturally into my phone. My AI keyboard can correct, shorten or translate the text. I review the result and decide what to send.
+      cta: Compare the two versions
+    finance:
+      label: Price a job
+      title: What’s left after expenses?
+      text: Start with a PLN 650 installation. After PLN 140 for materials and PLN 40 for travel, you have PLN 470 left. To check your own hourly rate, try typing “900 PLN for 5 hours”.
+      cta: Open the calculator
+    work:
+      label: My projects
+      title: From my phone to my business.
+      text: I build tools I need myself, including an Android keyboard, a video finder and an app to track job costs. Explore the previews or try a demo without a code.
+      cta: Browse projects
+    experience:
+      label: Experience
+      title: From hosting to implementation.
+      text: I started at home.pl in 2019. At IdoSell and Base.com I diagnosed issues with stores and API integrations. Now I set up price monitoring at Dealavo and check how the system matches offers.
+      cta: See my work history
+    ecommerce:
+      label: E-commerce and APIs
+      title: Where did the order get stuck?
+      text: I compare the store’s data with logs and API responses and trace where they diverge. Running my own store and selling on Allegro taught me what that delay means to a seller.
+      cta: See my experience
+    ai:
+      label: How I use AI
+      title: I start with the problem.
+      text: I wanted to dictate a message and adapt its tone to the recipient right away. AI helped me build my keyboard. I decided when it should edit the text and when I should have the final say.
+      cta: See AI in use
+    automation:
+      label: Automation
+      title: Let’s start with one task.
+      text: I separate repetitive steps from decisions. For example, the assistant can check availability while the customer chooses the time. Which task takes up your day?
+      cta: Explore four demos
+    about:
+      label: Who are you?
+      title: Hi, I’m Wiktor.
+      text: I’ve worked in IT and e-commerce since 2019, and I’ve run my own store. My growing interest in AI brings those experiences together in the everyday tools I build at VeltoWeb.
+      cta: More about me
+    contact:
+      label: Contact
+      title: Let’s talk on LinkedIn.
+      text: Tell me what you’re working on, what you still do by hand and what outcome you want. If you’re hiring, I’d love to hear about the role and its responsibilities.
+      cta: Open LinkedIn
+    access:
+      label: How do I get access?
+      title: Presentations are by invitation.
+      text: Request a code in the gallery and tell me which project interests you. Already have a code? Enter it in the gallery. The public demos are available right away.
+      cta: Go to the gallery
+    conversation:
+      label: Talk across languages
+      title: Two languages, one conversation.
+      text: I’m building a mobile assistant to help people who speak different languages talk to each other. For text messages I already use my own keyboard to translate.
+      cta: See a translation
+    web:
+      label: In the browser
+      title: No app to install.
+      text: I build Chrome extensions and mobile sites. One example is “I’m not smoking today”. You can open it on a phone for support when you feel an urge to smoke.
+      cta: Explore previews
+    blog:
+      label: AI news
+      title: What caught my eye?
+      text: On Facebook I cover new AI models and tools through the lens of e-commerce. Sometimes I share an update on what I’m building at VeltoWeb.
+      cta: Explore VeltoWeb
+    hello:
+      label: Meet Wiktor
+      title: Hi! What brings you here?
+      text: I can show you how I use AI, talk about e-commerce implementations or walk you through an example. Pick a point on the map or describe a task.
+      cta: About me
+    unknown:
+      label: Something else
+      title: Give me a hint.
+      text: I answer questions about my portfolio. Try “How do you work with APIs?” or “How much do I earn on a job?”. You can also pick a topic on the map.
+      cta: Browse demos
+    thanks:
+      label: Thanks
+      title: Thanks for visiting!
+      text: If you have an idea for an improvement or want to talk about working together, get in touch on LinkedIn.
+      cta: Open LinkedIn
+    demo:
+      label: Show an example
+      title: Let’s try an example.
+      text: Pick a task and follow each step in a simulation.
+      cta: Run the demo
+zh:
+  signature: 2019 年起从事 IT 和电商工作
+  prompt: 描述任务或提问
+  follow: 继续提问或换个话题
+  send: 查看回答
+  back: 上一个回答
+  reset: 重新开始
+  privacy: 问题仅保留在当前标签页，回答来自作品集。
+  map: 灵感地图
+  desk: 我的工作台
+  switch: 切换视图
+  pause: 暂停地图动画
+  play: 继续播放地图动画
+  resume: 返回对话
+  nodes: [预约, 视频, 消息, 财务]
+  hints:
+    - 我经常帮客户预约
+    - 我想找特定主题的视频
+    - 怎样更快地回复客户？
+    - 5 小时 900 兹罗提
+  estimate:
+    title: "每小时 {rate}"
+    text: 将 {price} 除以工作时间（{time}），得到扣除成本和税费之前的时薪。可以在计算器中添加材料费和交通费。
+    own: 你的报价
+    reset: 还原我的报价
+    limits: 计算器支持最高 2000 兹罗提，工时范围为 0.5 至 16 小时，以半小时为单位。试试“5 小时 900 兹罗提”。
+    cta: 计入成本
+    longer: 多一小时
+    shorter: 少一小时
+  try: 试试模拟演示
+  surprise: 给我惊喜
+  another: 再看一个例子
+  earlier: 在那之前呢？
+  bioLink: 查看工作经历
+  demoTitle: 看看实际效果
+  demoIntro: 选一项任务，切换不同的示例。你也可以模拟预约或算一算扣除成本后还剩多少钱。
+  after:
+    - 定好时间后，客户又问起报价，该怎么算？
+    - 找到合适的视频了。怎样用一条消息说清重点？
+    - 报价算好了？看看怎么写给客户。
+    - 如果客户发来的消息是想约个时间呢？
+  afterBooking: 时间选好了。扣除成本后，这一单还能赚多少？
+  afterLoss: 成本已经超过报价。可以提高报价或试试另一个示例。
+  topics:
+    tour:
+      label: 这是如何运作的？
+      title: 地图会随你的输入而变化。
+      text: 输入“预约”，日历就会亮起。再试试“5 小时 900 兹罗提”。页面在你的浏览器中匹配话题和计算，不会把问题发给 AI 模型。
+      cta: 体验模拟演示
+    booking:
+      label: 预约服务
+      title: 我先查看日历。
+      text: 客户想约明天下午四点以后。助手查看日历，找出两个空闲时段。你可以在模拟演示中选一个，看看确认结果。
+      cta: 选择时间
+    video:
+      label: 查找视频
+      title: 哪个视频值得看？
+      text: 我先在 YouTube Hunter 中说明想学什么。它通过 API 获取搜索结果，再根据目标判断匹配程度。看看我会怎样选择教程。
+      cta: 看看如何选择
+    keyboard:
+      label: 撰写消息
+      title: 先口述，再选择语气。
+      text: 我对着手机自然地说话。我的 AI 键盘可以修改、精简或翻译文本。发送之前，我会检查结果，自己决定发什么。
+      cta: 比较两个版本
+    finance:
+      label: 核算收入
+      title: 扣除成本后还剩多少？
+      text: 以一单 650 兹罗提的安装服务为例。扣除 140 的材料费和 40 的交通费，还剩 470 兹罗提。想试算自己的时薪？输入“5 小时 900 兹罗提”。
+      cta: 打开计算器
+    work:
+      label: 我的项目
+      title: 从手机工具到业务管理。
+      text: 我为自己的实际需求开发工具，包括安卓键盘、视频搜索工具和订单成本管理应用。你可以浏览项目简介，或直接试用无需访问码的模拟演示。
+      cta: 浏览项目
+    experience:
+      label: 工作经历
+      title: 从网站托管到系统部署。
+      text: 2019 年，我在 home.pl 开始工作。后来我在 IdoSell 和 Base.com 排查网店和 API 对接问题。现在我在 Dealavo 部署价格监测系统，检查商品报价是否匹配。
+      cta: 查看工作经历
+    ecommerce:
+      label: 电商与 API
+      title: 订单卡在哪里了？
+      text: 我对照网店数据、日志和 API 响应，检查配置，找出数据开始不一致的环节。我自己也经营过网店，在 Allegro 上卖过商品，理解延迟对卖家的影响。
+      cta: 查看相关经历
+    ai:
+      label: 我怎样使用 AI
+      title: 先找到问题。
+      text: 我希望口述消息后就能根据收件人调整语气。于是我借助 AI 开发了自己的键盘，亲自设计何时修改文字，何时交给我决定。
+      cta: 查看 AI 实例
+    automation:
+      label: 自动化
+      title: 从一件重复的事开始。
+      text: 我会区分重复的步骤和需要人做的决定。例如，助手查找空闲时段，由客户选择具体时间。你在哪项任务上花的时间最多？
+      cta: 查看四个演示
+    about:
+      label: 你是谁？
+      title: 你好，我是 Wiktor。
+      text: 2019 年以来，我一直从事 IT 和电商工作，也开过自己的网店。现在我对 AI 越来越感兴趣，在 VeltoWeb 把这些经验用在日常工具的开发上。
+      cta: 进一步了解我
+    contact:
+      label: 联系我
+      title: 在 LinkedIn 上聊聊吧。
+      text: 欢迎告诉我你遇到的任务、目前还在手动完成的步骤和期待的结果。如果你在招聘，我也很乐意了解职位和职责。
+      cta: 打开 LinkedIn
+    access:
+      label: 如何获取访问权限？
+      title: 完整展示仅限受邀访客。
+      text: 在项目区申请访问码，告诉我你对哪个项目感兴趣。已有访问码可以直接输入。公开演示随时可以体验。
+      cta: 前往项目区
+    conversation:
+      label: 跨语言交流
+      title: 两种语言，一场对话。
+      text: 我正在开发一款手机助手，让使用不同语言的人更方便地交谈。翻译文字消息时，我已经在用自己的键盘了。
+      cta: 看翻译示例
+    web:
+      label: 浏览器工具
+      title: 随时打开，无需安装应用。
+      text: 我开发 Chrome 扩展和移动网站。例如「今天不抽烟」，想抽烟时可以用手机打开它，马上查看准备好的内容。
+      cta: 查看项目简介
+    blog:
+      label: AI 新动态
+      title: 最近有哪些值得关注的事？
+      text: 我在 Facebook 上从电商视角分享 AI 新模型和工具的动态，偶尔也会聊聊我在 VeltoWeb 做的项目。
+      cta: 了解 VeltoWeb
+    hello:
+      label: 认识一下
+      title: 你好！想了解什么？
+      text: 我可以介绍我怎样使用 AI、分享电商项目的实施经验，也可以带你看一个实例。选一个地图上的主题，或描述你想改善的任务。
+      cta: 关于我
+    unknown:
+      label: 其他话题
+      title: 请给我一点提示。
+      text: 我会回答与作品集相关的问题。试着问问「你怎样使用 API？」或「一单能赚多少钱？」。也可以直接选择地图上的主题。
+      cta: 浏览演示
+    thanks:
+      label: 谢谢
+      title: 感谢来访！
+      text: 如果你有改进业务的想法，或希望讨论合作，欢迎在 LinkedIn 上联系我。
+      cta: 打开 LinkedIn
+    demo:
+      label: 看个例子
+      title: 试试具体的例子。
+      text: 选择一项任务，看看模拟演示中的每个步骤。
+      cta: 运行演示

@@ -2,9 +2,9 @@ pl:
   menu: Nawigacja
   anchors: [projekty, demo, o-mnie, doswiadczenie]
   links: [Projekty, Symulacje, O mnie, Doświadczenie]
-  title: "Automatyzuję to, co "
-  accent: robimy ręcznie.
-  intro: W Dealavo wdrażam monitoring cen dla sklepów internetowych. W VeltoWeb z pomocą AI tworzę własne aplikacje na komputer i telefon oraz rozszerzenia przeglądarki.
+  title: "Co chcesz dziś "
+  accent: usprawnić?
+  intro: W Dealavo wdrażam monitoring cen dla sklepów. Z pomocą AI tworzę narzędzia, które przejmują powtarzalne zadania.
   see: Zobacz przykład
   desk: Wróć do biurka
   pick: Wybierz punkt na biurku
@@ -26,9 +26,9 @@ en:
   menu: Navigation
   anchors: [projects, demo, about, experience]
   links: [Projects, Demos, About me, Experience]
-  title: "I automate the things "
-  accent: we do by hand.
-  intro: At Dealavo, I set up price monitoring for online stores. At VeltoWeb, I use AI to help me build desktop and mobile apps and browser extensions.
+  title: "What would you "
+  accent: like to simplify?
+  intro: I set up price monitoring for online stores at Dealavo. I use AI to build my own tools for repetitive tasks.
   see: See an example
   desk: Back to the desk
   pick: Select a point on the desk
@@ -50,9 +50,9 @@ zh:
   menu: 页面导航
   anchors: [projects, demo, about, experience]
   links: [项目, 模拟演示, 关于我, 工作经历]
-  title: 我把重复的手工操作
-  accent: 交给工具。
-  intro: 在 Dealavo，我为网店部署价格监测系统。在 VeltoWeb，我借助 AI 开发自己的电脑应用、手机应用和浏览器扩展。
+  title: 你想让哪项工作
+  accent: 更轻松？
+  intro: 我在 Dealavo 为网店部署价格监测系统，也借助 AI 开发自己的工具，处理重复的日常任务。
   see: 查看示例
   desk: 返回工作台
   pick: 选择工作台上的光点

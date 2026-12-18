@@ -10,7 +10,25 @@ image_alt: VeltoWeb：解决技术问题并改进工作流程
 ---
 
 {% assign studio = site.data.studio.zh %}
-{% include workstation.html language="zh" %}
+{% include guide.html language="zh" %}
+
+<section id="demo" class="about-section section-shell" aria-labelledby="about-title">
+  {% assign guide = site.data.guide.zh %}
+  <div class="about-intro">
+    <div>
+      <p class="section-kicker">我的工作方式</p>
+      <h2 id="about-title">{{ guide.demoTitle }}</h2>
+    </div>
+    <p>{{ guide.demoIntro }}</p>
+  </div>
+  <div class="about-strengths" aria-label="我的经验领域">
+    <div class="about-strength">{% include portfolio-icon.html name='process' %}<h3>客户沟通与预约</h3><p>预约助手负责与客户交谈，并与客户约定服务时间。</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='analysis' %}<h3>查找视频</h3><p>在 YouTube Hunter 中设好主题和筛选条件后，应用会通过 API 搜索视频，帮我挑出值得看的内容。</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='layers' %}<h3>数据与财务</h3><p>我用 Finance Manager 汇总每单业务的成本和收付款记录，查看这单业务赚了多少，以及哪些凭证还需要交给会计。</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='mobile' %}<h3>移动应用</h3><p>在 Android 上，我用自己开发的键盘口述或修改消息。我还在开发另一款应用，用于和说不同语言的人交流。</p></div>
+  </div>
+  {% include work-demo.html language="zh" %}
+</section>
 
 {% include gallery.html language="zh" section_id="projects" %}
 
@@ -21,23 +39,6 @@ image_alt: VeltoWeb：解决技术问题并改进工作流程
   <div>{% include portfolio-icon.html name='web' %}网页工具</div>
   <div>{% include portfolio-icon.html name='automation' %}自动化</div>
   <div>{% include portfolio-icon.html name='ai' %}AI 集成</div>
-</section>
-
-<section id="demo" class="about-section section-shell" aria-labelledby="about-title">
-  <div class="about-intro">
-    <div>
-      <p class="section-kicker">我的工作方式</p>
-      <h2 id="about-title">哪些步骤适合<span class="text-gradient">交给应用？</span></h2>
-    </div>
-    <p>我先找出一件耗时的事，再梳理哪些步骤可以由工具自动完成、哪些信息需要保存，以及哪一步该由我自己决定。下面是我工作中的几个例子。</p>
-  </div>
-  <div class="about-strengths" aria-label="我的经验领域">
-    <div class="about-strength">{% include portfolio-icon.html name='process' %}<h3>客户沟通与预约</h3><p>预约助手负责与客户交谈，并与客户约定服务时间。</p></div>
-    <div class="about-strength">{% include portfolio-icon.html name='analysis' %}<h3>查找视频</h3><p>在 YouTube Hunter 中设好主题和筛选条件后，应用会通过 API 搜索视频，帮我挑出值得看的内容。</p></div>
-    <div class="about-strength">{% include portfolio-icon.html name='layers' %}<h3>数据与财务</h3><p>我用 Finance Manager 汇总每单业务的成本和收付款记录，查看这单业务赚了多少，以及哪些凭证还需要交给会计。</p></div>
-    <div class="about-strength">{% include portfolio-icon.html name='mobile' %}<h3>移动应用</h3><p>在 Android 上，我用自己开发的键盘口述或修改消息。我还在开发另一款应用，用于和说不同语言的人交流。</p></div>
-  </div>
-  {% include work-demo.html language="zh" %}
 </section>
 
 {% include profile.html %}

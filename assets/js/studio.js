@@ -71,8 +71,6 @@
   }
 
   const toggle = section.querySelector('.desk-toggle');
-  const label = toggle.querySelector('span');
-  const initial = label.textContent;
   const preview = section.querySelector('#desk-preview');
   const title = preview.querySelector('h2');
   const scene = section.querySelector('.desk-scene');
@@ -122,7 +120,6 @@
     example.hidden = index > 1;
     notes.forEach((el, i) => el.hidden = index !== i + 2);
     title.textContent = pins[index].getAttribute('aria-label');
-    label.textContent = toggle.dataset.back;
     toggle.setAttribute('aria-expanded', 'true');
     if (!example.hidden) {
       topic = index === 0 ? 2 : 3;
@@ -138,7 +135,6 @@
   function hide() {
     preview.hidden = true;
     scene.hidden = false;
-    label.textContent = initial;
     hint.textContent = prompt;
     toggle.setAttribute('aria-expanded', 'false');
     opener.focus({preventScroll:true});
@@ -150,10 +146,10 @@
     for (const event of ['focus','pointerenter']) pin.addEventListener(event, () => { hint.textContent = name; });
     for (const event of ['blur','pointerleave']) pin.addEventListener(event, () => { hint.textContent = prompt; });
   });
-  toggle.addEventListener('click', () => preview.hidden ? show(1, toggle) : hide());
+  toggle.addEventListener('click', () => show(1, toggle));
   preview.querySelector('.desk-close').addEventListener('click', hide);
   section.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && !preview.hidden) hide();
+    if (e.key === 'Escape' && !preview.hidden && preview.contains(e.target)) hide();
   });
   more.addEventListener('click', e => {
     if (!e.ctrlKey && !e.metaKey && !e.shiftKey && more.hash === location.hash) {

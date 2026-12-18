@@ -23,6 +23,9 @@
     const booking = panel.querySelector('.demo-booking');
     const calculator = panel.querySelector('.demo-calculator');
     const copy = demo.querySelector('.demo-copy');
+    const ownTitle = demo.querySelector('.demo-own-title');
+    const reset = demo.querySelector('.demo-reset');
+    const presetReset = reset.textContent;
     const feedback = demo.querySelector('.demo-copied');
     const fallback = demo.querySelector('.demo-copy-fallback');
     let responseTimer;
@@ -52,6 +55,12 @@
         selected === 0 ? expand.dataset.booking : expand.dataset.calculator;
     }
     expand.addEventListener('click', () => {
+      if (!ownTitle.hidden) {
+        show(selected, true);
+        controls[selected].focus({preventScroll: true});
+        cards[selected].scrollIntoView({block:'start', behavior: reduced.matches ? 'instant' : 'smooth'});
+        return;
+      }
       if (!panel.hidden) return openTools(false);
       setup();
       openTools(true);
@@ -130,9 +139,38 @@
       });
     }
     calculator.addEventListener('input', calculate);
-    calculator.querySelector('.demo-reset').addEventListener('click', () => setup());
+    reset.addEventListener('click', () => setup());
+
+    function setAmounts(amounts) {
+      fields.forEach((field, i) => { field.value = amounts[i]; });
+      calculate();
+    }
+
+    // The visitor's numbers stay in this document, separate from shareable presets.
+    demo.addEventListener('guide:estimate', event => {
+      const {price, hours} = event.detail;
+      const amounts = [price, 0, 0, hours];
+      if (!fields.every((field, i) => Number.isFinite(amounts[i]) &&
+          amounts[i] >= Number(field.min) && amounts[i] <= Number(field.max))) return;
+      event.preventDefault();
+      started = true;
+      show(2, false);
+      setup = () => setAmounts(amounts);
+      setup();
+      copy.hidden = true;
+      ownTitle.hidden = false;
+      reset.textContent = reset.dataset.own;
+      demo.classList.add('is-estimate');
+      openTools(true);
+      fields[0].focus({preventScroll: true});
+      demo.scrollIntoView({block:'start', behavior: reduced.matches ? 'instant' : 'smooth'});
+    });
 
     return (flow, number) => {
+      demo.classList.remove('is-estimate');
+      ownTitle.hidden = true;
+      reset.textContent = presetReset;
+      copy.hidden = false;
       demo.dataset.topic = flow.dataset.scene;
       demo.dataset.example = number + 1;
       fallback.hidden = true;
@@ -151,10 +189,7 @@
         flow.style.setProperty('--balance', Math.max(0, price - materials - travel));
         flow.style.setProperty('--materials', materials);
         flow.style.setProperty('--travel', travel);
-        setup = () => {
-          fields.forEach((field, i) => { field.value = amounts[i]; });
-          calculate();
-        };
+        setup = () => setAmounts(amounts);
       }
     };
   }
@@ -206,8 +241,8 @@
     const instant = reduced.matches;
     for (const step of steps) step.dataset.state = instant ? 'done' : 'waiting';
     status.textContent = instant ? demo.dataset.ready : '';
+    if (animate) started = true;
     if (!animate || instant) return;
-    started = true;
     const startTime = performance.now();
     const totalSeconds = durations.reduce((sum, duration) => sum + duration, 0) / 1000;
     ticker = setInterval(() => {
@@ -250,11 +285,20 @@
   });
   show(0, false);
   function followExampleLink() {
-    const match = /^#demo-([1-4])-([1-4])$/.exec(location.hash);
+    const match = /^#demo-([1-4])-([1-4])(-try)?$/.exec(location.hash);
     if (!match || !demo.isConnected || document.querySelector('.privacy-notice[open]')) return;
     const index = Number(match[1]) - 1;
     currentExample[index] = Number(match[2]) - 1;
     show(index, true);
+    const expand = demo.querySelector('.demo-try');
+    if (match[3] && !expand.hidden) {
+      expand.focus({ preventScroll: true });
+      expand.click();
+      expand.parentElement.scrollIntoView({
+        block: 'start', behavior: reduced.matches ? 'instant' : 'smooth'
+      });
+      return;
+    }
     controls[index].focus({ preventScroll: true });
     demo.parentElement.querySelector('.about-strengths').scrollIntoView({
       block: 'start', behavior: reduced.matches ? 'instant' : 'smooth'

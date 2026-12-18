@@ -48,7 +48,7 @@
 // The preview occupies the illustration's place and grows to fit larger type.
 .home-page .hero { padding-block: clamp(28px, 3vw, 44px); }
 .home-page .desk-toggle {
-  width: auto; margin-top: 24px; padding-inline: 22px; font-family: inherit;
+  width: auto; font-family: inherit;
   cursor: pointer; background: var(--sage); color: var(--on-accent); position: relative; overflow: hidden;
   svg { width: 16px; height: 16px; }
   &[aria-expanded=true] svg { transform: rotate(180deg); }
@@ -80,7 +80,6 @@
   display: flex; align-items: center; gap: 9px; color: var(--muted);
   font-size: .8125rem; line-height: 1.35; font-weight: 600; margin-top: 13px;
   svg { width: 18px; height: 18px; stroke: var(--sage); fill: none; stroke-width: 1.6; }
-  &::after { content:''; height: 1px; flex:1; background:linear-gradient(90deg,var(--line),transparent); }
 }
 .workstation [hidden] { display:none; }
 #desk-preview:not([hidden]) {
@@ -145,7 +144,6 @@
 }
 @media(max-width:760px) {
   .home-page .hero { padding:0; gap:20px; }
-  .home-page .desk-toggle { margin-top:16px; }
   .desk-hint { margin-top:10px; }
   .desk-pin span { width:13px; height:13px; }
 }

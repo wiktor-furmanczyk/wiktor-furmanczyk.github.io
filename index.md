@@ -9,7 +9,25 @@ image_alt: VeltoWeb - rozwiązuję problemy techniczne i usprawniam procesy
 ---
 
 {% assign studio = site.data.studio.pl %}
-{% include workstation.html language="pl" %}
+{% include guide.html language="pl" %}
+
+<section id="demo" class="about-section section-shell" aria-labelledby="about-title">
+  {% assign guide = site.data.guide.pl %}
+  <div class="about-intro">
+    <div>
+      <p class="section-kicker">Jak pracuję</p>
+      <h2 id="about-title">{{ guide.demoTitle }}</h2>
+    </div>
+    <p>{{ guide.demoIntro }}</p>
+  </div>
+  <div class="about-strengths" aria-label="Moje obszary doświadczenia">
+    <div class="about-strength">{% include portfolio-icon.html name='process' %}<h3>Rozmowy i rezerwacje</h3><p>Asystent rezerwacji prowadzi rozmowę z klientem i ustala z nim termin usługi.</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='analysis' %}<h3>Wyszukiwanie filmów</h3><p>W YouTube Hunter określam temat i filtry. Aplikacja wyszukuje filmy przez API i pomaga mi wybrać te warte obejrzenia.</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='layers' %}<h3>Dane i finanse</h3><p>W Finance Managerze łączę dane o zleceniach, kosztach i płatnościach. Widzę, ile zarabiam na zleceniu i które dokumenty czekają na przekazanie księgowej.</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='mobile' %}<h3>Aplikacje mobilne</h3><p>Na Androidzie używam własnej klawiatury, żeby podyktować lub poprawić wiadomość. Osobną aplikację tworzę do rozmów z osobami mówiącymi w innym języku.</p></div>
+  </div>
+  {% include work-demo.html language="pl" %}
+</section>
 
 {% include gallery.html language="pl" section_id="projekty" %}
 
@@ -20,23 +38,6 @@ image_alt: VeltoWeb - rozwiązuję problemy techniczne i usprawniam procesy
   <div>{% include portfolio-icon.html name='web' %}Narzędzia webowe</div>
   <div>{% include portfolio-icon.html name='automation' %}Automatyzacje</div>
   <div>{% include portfolio-icon.html name='ai' %}AI i integracje</div>
-</section>
-
-<section id="demo" class="about-section section-shell" aria-labelledby="about-title">
-  <div class="about-intro">
-    <div>
-      <p class="section-kicker">Jak pracuję</p>
-      <h2 id="about-title">Co warto oddać <span class="text-gradient">aplikacji?</span></h2>
-    </div>
-    <p>Zaczynam od zadania, które zabiera czas. Rozpisuję, co narzędzie może zrobić samodzielnie, jakie informacje powinno zapamiętać i w którym momencie chcę sam podjąć decyzję. Poniżej pokazuję kilka przykładów z mojej pracy.</p>
-  </div>
-  <div class="about-strengths" aria-label="Moje obszary doświadczenia">
-    <div class="about-strength">{% include portfolio-icon.html name='process' %}<h3>Rozmowy i rezerwacje</h3><p>Asystent rezerwacji prowadzi rozmowę z klientem i ustala z nim termin usługi.</p></div>
-    <div class="about-strength">{% include portfolio-icon.html name='analysis' %}<h3>Wyszukiwanie filmów</h3><p>W YouTube Hunter określam temat i filtry. Aplikacja wyszukuje filmy przez API i pomaga mi wybrać te warte obejrzenia.</p></div>
-    <div class="about-strength">{% include portfolio-icon.html name='layers' %}<h3>Dane i finanse</h3><p>W Finance Managerze łączę dane o zleceniach, kosztach i płatnościach. Widzę, ile zarabiam na zleceniu i które dokumenty czekają na przekazanie księgowej.</p></div>
-    <div class="about-strength">{% include portfolio-icon.html name='mobile' %}<h3>Aplikacje mobilne</h3><p>Na Androidzie używam własnej klawiatury, żeby podyktować lub poprawić wiadomość. Osobną aplikację tworzę do rozmów z osobami mówiącymi w innym języku.</p></div>
-  </div>
-  {% include work-demo.html language="pl" %}
 </section>
 
 {% include profile.html %}

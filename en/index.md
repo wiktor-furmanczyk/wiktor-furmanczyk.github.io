@@ -10,7 +10,25 @@ image_alt: VeltoWeb - solving technical problems and improving processes
 ---
 
 {% assign studio = site.data.studio.en %}
-{% include workstation.html language="en" %}
+{% include guide.html language="en" %}
+
+<section id="demo" class="about-section section-shell" aria-labelledby="about-title">
+  {% assign guide = site.data.guide.en %}
+  <div class="about-intro">
+    <div>
+      <p class="section-kicker">How I work</p>
+      <h2 id="about-title">{{ guide.demoTitle }}</h2>
+    </div>
+    <p>{{ guide.demoIntro }}</p>
+  </div>
+  <div class="about-strengths" aria-label="My areas of experience">
+    <div class="about-strength">{% include portfolio-icon.html name='process' %}<h3>Customer conversations and bookings</h3><p>My booking assistant talks with customers and arranges a time for their appointment.</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='analysis' %}<h3>Finding videos</h3><p>In YouTube Hunter, I set a topic and filters. The app searches for videos through the API and helps me choose which ones to watch.</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='layers' %}<h3>Data and finances</h3><p>Finance Manager brings my jobs, costs and payments together. I can see what I earn on a job and which documents I still need to send to my accountant.</p></div>
+    <div class="about-strength">{% include portfolio-icon.html name='mobile' %}<h3>Mobile apps</h3><p>On Android, I use my own keyboard to dictate or edit a message. I’m building a separate app for conversations with people who speak another language.</p></div>
+  </div>
+  {% include work-demo.html language="en" %}
+</section>
 
 {% include gallery.html language="en" section_id="projects" %}
 
@@ -21,23 +39,6 @@ image_alt: VeltoWeb - solving technical problems and improving processes
   <div>{% include portfolio-icon.html name='web' %}Web tools</div>
   <div>{% include portfolio-icon.html name='automation' %}Automation</div>
   <div>{% include portfolio-icon.html name='ai' %}AI integrations</div>
-</section>
-
-<section id="demo" class="about-section section-shell" aria-labelledby="about-title">
-  <div class="about-intro">
-    <div>
-      <p class="section-kicker">How I work</p>
-      <h2 id="about-title">Which tasks can <span class="text-gradient">an app take on?</span></h2>
-    </div>
-    <p>I start with a task that takes up time. I work out which steps a tool can handle on its own, what it needs to remember and where I want to make the decision myself. Here are a few examples from my work.</p>
-  </div>
-  <div class="about-strengths" aria-label="My areas of experience">
-    <div class="about-strength">{% include portfolio-icon.html name='process' %}<h3>Customer conversations and bookings</h3><p>My booking assistant talks with customers and arranges a time for their appointment.</p></div>
-    <div class="about-strength">{% include portfolio-icon.html name='analysis' %}<h3>Finding videos</h3><p>In YouTube Hunter, I set a topic and filters. The app searches for videos through the API and helps me choose which ones to watch.</p></div>
-    <div class="about-strength">{% include portfolio-icon.html name='layers' %}<h3>Data and finances</h3><p>Finance Manager brings my jobs, costs and payments together. I can see what I earn on a job and which documents I still need to send to my accountant.</p></div>
-    <div class="about-strength">{% include portfolio-icon.html name='mobile' %}<h3>Mobile apps</h3><p>On Android, I use my own keyboard to dictate or edit a message. I’m building a separate app for conversations with people who speak another language.</p></div>
-  </div>
-  {% include work-demo.html language="en" %}
 </section>
 
 {% include profile.html %}

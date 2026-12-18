@@ -4,6 +4,7 @@
     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
   </button>
   <div id="sections-links">
-    {% for item in nav.links %}<a href="#{{ nav.anchors[forloop.index0] }}">{{ item }}</a>{% endfor %}
+    {% assign order = "1|0|2|3" | split: "|" %}
+    {% for key in order %}{% assign i = key | plus: 0 %}<a href="#{{ nav.anchors[i] }}">{{ nav.links[i] }}</a>{% endfor %}
   </div>
 </nav>
