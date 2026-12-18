@@ -321,67 +321,7 @@
   const track = document.querySelector('#experience-track');
   const jobs = [...track.children];
   const main = demo.closest('main');
-  const beam = main.querySelector('.reading-beam');
-  main.prepend(beam);
-  const tail = beam.querySelector('.beam-tail');
-  const tip = beam.querySelector('.beam-tip');
   const viewport = window.visualViewport;
-  const mobileBeam = matchMedia('(max-width: 760px), (pointer: coarse)');
-  const footer = document.querySelector('.site-footer');
-  let beamViewport = innerHeight;
-  let beamWidth;
-  function sizeBeam() {
-    // On phones the top toolbar changes the viewport height while scrolling.
-    // Keep the same bottom anchor, track length and scroll scale until rotation.
-    if (!mobileBeam.matches || beamWidth !== innerWidth) beamViewport = innerHeight;
-    beamWidth = innerWidth;
-    if (!mobileBeam.matches) {
-      beam.style.removeProperty('--beam-bottom');
-      beam.style.removeProperty('--beam-height');
-      return;
-    }
-    const bottom = Math.max(beamViewport * .18, footer.offsetHeight + 20);
-    const height = Math.min(beamViewport * .66, beamViewport - bottom - 80);
-    beam.style.setProperty('--beam-bottom', bottom + 'px');
-    beam.style.setProperty('--beam-height', Math.max(0, height) + 'px');
-  }
-  sizeBeam();
-  window.addEventListener('resize', sizeBeam);
-  mobileBeam.addEventListener('change', sizeBeam);
-  if ('ResizeObserver' in window) new ResizeObserver(sizeBeam).observe(footer);
-  let previousPosition;
-  function updateBeam() {
-    if (reduced.matches || !beam.isConnected) return;
-    const extent = Math.max(1, document.documentElement.scrollHeight - beamViewport);
-    const progress = Math.max(0, Math.min(1, window.scrollY / extent));
-    const position = Math.round(progress * 994);
-    if (position === previousPosition) return;
-    const delta = position - (previousPosition ?? 0);
-    previousPosition = position;
-    const length = Math.min(110, 30 + Math.abs(delta) * 3);
-    const start = delta > 0 ? Math.max(0, position - length) : position;
-    const end = delta > 0 ? position : Math.min(1000, position + length);
-    tail.setAttribute('stroke-dasharray', (end - start) + ' 2000');
-    tail.setAttribute('stroke-dashoffset', -start);
-    tip.setAttribute('stroke-dashoffset', -position);
-    beam.classList.toggle('beam-visible', position > 0);
-  }
-  // Accent each key heading once, with a quiet interval during fast scrolling.
-  let nextGlintAt = 0;
-  const sectionEntry = new IntersectionObserver((entries, observer) => {
-    for (const entry of entries) {
-      if (reduced.matches || entry.intersectionRatio < .75 || entry.time < nextGlintAt) continue;
-      observer.unobserve(entry.target);
-      nextGlintAt = entry.time + 4000;
-      entry.target.classList.add('section-glint');
-    }
-  }, { rootMargin: '-70px 0px -64px 0px', threshold: .75 });
-  main.querySelectorAll('#gallery-title, #experience-title').forEach(heading => {
-    sectionEntry.observe(heading);
-    heading.addEventListener('animationend', event => {
-      if (event.animationName === 'section-glint') heading.classList.remove('section-glint');
-    });
-  });
   let frame = 0;
   let boundaries;
   let centers;
@@ -402,7 +342,6 @@
       active = 0;
       while (active < boundaries.length && localY >= boundaries[active]) active++;
     }
-    updateBeam();
     if (active === lastActive) return;
     lastActive = active;
     if (jobs[active]) track.style.setProperty('--job-center', centers[active] + 'px');

@@ -7,6 +7,28 @@ let startupScrollPending = true;
 let startupRequiresUserScroll = Boolean(window.location.hash);
 let startupScrollTimer = 0;
 const backToTop = document.querySelector('.back-to-top');
+const homeGuide = document.querySelector('.home-page .guide');
+backToTop.tabIndex = -1;
+function setReturnVisibility(visible) {
+  if (visible === backToTopVisible) return;
+  backToTopVisible = visible;
+  backToTop.classList.toggle('is-visible', visible);
+  backToTop.tabIndex = visible ? 0 : -1;
+}
+function refreshHomeReturn() {
+  // Keep the route back to the conversation available on deep links and reverse scrolling.
+  const visible = homeGuide.isConnected && homeGuide.getBoundingClientRect().bottom < 60;
+  setReturnVisibility(visible);
+  if (!visible) return;
+  const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+  const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+  backToTop.style.setProperty('--reading-angle', Math.round(progress * 360) + 'deg');
+}
+if (homeGuide) {
+  new ResizeObserver(refreshHomeReturn).observe(homeGuide.closest('main'));
+  window.addEventListener('resize', refreshHomeReturn);
+  window.addEventListener('pageshow', refreshHomeReturn);
+}
 function showHeaderAtCurrentScroll() {
   lastScrollY = Math.max(0, window.scrollY);
   directionStartY = lastScrollY;
@@ -136,6 +158,7 @@ function updateRoadmapTabs() {
   });
 }
 function updateHeaderVisibility() {
+  if (homeGuide) refreshHomeReturn();
   if (startupScrollPending) {
     showHeaderAtCurrentScroll();
     if (startupRequiresUserScroll) scheduleStartupFallback();
@@ -144,11 +167,10 @@ function updateHeaderVisibility() {
   }
   const scrollY = Math.max(0, window.scrollY);
   const scrollDelta = scrollY - lastScrollY;
-  const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-  if (scrollDelta < 0 || scrollY <= maxScroll * .4) {
-    backToTopVisible = false;
-  } else if (scrollDelta > 0 && scrollY > maxScroll * .4) {
-    backToTopVisible = true;
+  if (!homeGuide) {
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    if (scrollDelta < 0 || scrollY <= maxScroll * .4) setReturnVisibility(false);
+    else if (scrollDelta > 0) setReturnVisibility(true);
   }
   if (scrollY <= 12) {
     if (headerHidden) {
@@ -170,7 +192,6 @@ function updateHeaderVisibility() {
     }
   }
   if (scrollY <= 12 || Math.abs(scrollY - lastScrollY) >= 1) lastScrollY = scrollY;
-  backToTop.classList.toggle('is-visible', backToTopVisible);
 }
 let scrollFrame = 0;
 window.addEventListener('scroll', () => {
@@ -253,8 +274,7 @@ document.querySelector('.site-header').addEventListener('focusin', () => {
 });
 backToTop.addEventListener('click', (event) => {
   event.preventDefault();
-  backToTopVisible = false;
-  backToTop.classList.remove('is-visible');
+  if (!homeGuide) setReturnVisibility(false);
   backToTop.blur();
   window.scrollTo({
     top: 0,

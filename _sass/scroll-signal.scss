@@ -1,0 +1,121 @@
+// The return button and the light trail share a gutter, clear of text and form controls.
+.home-page {
+  --rail-gutter: 48px;
+  --rail-size: calc(var(--rail-gutter) - 4px);
+  .page-content > .section-shell, .footer-minimal {
+    width: min(calc(100% - 2 * var(--rail-gutter)), var(--content-width));
+  }
+}
+@media (max-width: 949px) {
+  .home-page { --rail-gutter: 36px; }
+}
+@media (max-width: 760px) {
+  .home-page .page-content > .section-shell, .home-page .footer-minimal {
+    width: calc(100% - var(--rail-gutter) - 16px); margin-inline: var(--rail-gutter) 16px;
+  }
+  :root .home-page .hero.guide::before { left: calc(-1 * var(--rail-gutter)); right: -16px; }
+}
+@media (max-width: 374px) {
+  .home-page { --rail-gutter: 28px; --rail-size: 26px; }
+}
+.home-page .page-content { position: relative; }
+.scroll-signal {
+  position: absolute; z-index: 1; inset: 0; overflow: clip; pointer-events: none;
+  canvas { position: absolute; pointer-events: none; contain: strict; }
+  .signal-spine { position: fixed; top: 0; }
+}
+.home-page .page-content.has-signal {
+  .guide::after { display: none; }
+  .profile-section { border-block-color: transparent; }
+}
+.home-page .back-to-top {
+  left: max(calc((var(--rail-gutter) - var(--rail-size)) / 2), calc((100% - var(--content-width)) / 2 - 51px));
+  right: auto; bottom: max(8vh, env(safe-area-inset-bottom));
+  width: var(--rail-size); height: var(--rail-size); border: 0; background: var(--surface);
+  color: var(--sage);
+  &::after {
+    content: ''; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+    background: conic-gradient(var(--sage) 0deg, var(--net) var(--reading-angle,0deg), var(--line) 0);
+    -webkit-mask: radial-gradient(farthest-side, transparent calc(100% - 3px), black calc(100% - 2px));
+    mask: radial-gradient(farthest-side, transparent calc(100% - 3px), black calc(100% - 2px));
+  }
+  svg { width: min(72%, 23px); height: auto; stroke-width: 2.25; }
+  &.is-visible { opacity: .94; box-shadow: 0 3px 22px rgba(var(--halo),.24); }
+  &:focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; }
+}
+@media (hover: hover) and (pointer: fine) and (min-width: 950px) {
+  .home-page .back-to-top.is-visible:is(:hover, :focus-visible) {
+    opacity: 1; box-shadow: 0 0 22px rgba(var(--signal-ink),.4);
+    &::before {
+      content: attr(aria-label); position: absolute; left: calc(100% + 10px); white-space: nowrap;
+      pointer-events: none;
+      color: var(--text); border-radius: 9px; font-size: .85rem; font-weight: 600;
+      padding: 8px 13px; border: 1px solid var(--line); background: var(--surface);
+    }
+  }
+}
+@media (max-width: 949px) {
+  .home-page .back-to-top {
+    &::before { content: ''; position: absolute; inset: -12px -1px; }
+    &:focus-visible { outline-offset: -4px; }
+  }
+}
+// Each timeline follows its own element in both directions.
+@media (prefers-reduced-motion: no-preference) {
+  .home-page .has-signal {
+    .profile-photo {
+      view-timeline-name: --portrait;
+      &::before, &::after {
+        pointer-events: none;
+        animation: portrait-orbit linear both;
+        animation-timeline: --portrait;
+      }
+      &::after {
+        inset: -8px; width: auto; height: auto; border: 0; border-radius: 0;
+        background: radial-gradient(circle at 85.35% 85.35%, var(--sage) 0 6px, var(--bg-deep) 6.5px 9px, transparent 9.5px);
+      }
+    }
+    .gallery-preview {
+      view-timeline-name: --preview;
+      &::after {
+        content: ''; position: absolute; inset: 0; pointer-events: none; z-index: -1;
+        background: linear-gradient(90deg, transparent 22%, var(--glint), transparent 78%) top / 100% 2px no-repeat,
+                    radial-gradient(ellipse 52% 80% at 50% 0, rgba(var(--mist), .28), transparent);
+        animation: preview-light linear both;
+        animation-timeline: --preview;
+        animation-range: cover 4% cover 76%;
+      }
+      &:nth-child(3n+2)::after { animation-range: cover 12% cover 84%; }
+      &:nth-child(3n)::after { animation-range: cover 20% cover 92%; }
+    }
+    .blog-art {
+      view-timeline-name: --monitor;
+      img {
+        animation: monitor-drift linear both;
+        animation-timeline: --monitor;
+        animation-range: cover 0% cover 75%;
+      }
+    }
+    // Sample the same keyframes with the wave renderer when view timelines are absent.
+    @supports not (animation-timeline: view()) {
+      .profile-photo::before, .profile-photo::after, .gallery-preview::after, .blog-art img {
+        animation-duration: 1s;
+        animation-play-state: paused;
+        animation-delay: var(--view-delay, 0s);
+      }
+      .gallery-preview::after { animation-duration: .72s; animation-delay: calc(.04s + var(--view-delay, 0s)); }
+      .gallery-preview:nth-child(3n+2)::after { animation-delay: calc(.12s + var(--view-delay, 0s)); }
+      .gallery-preview:nth-child(3n)::after { animation-delay: calc(.20s + var(--view-delay, 0s)); }
+      .blog-art img { animation-duration: .75s; }
+    }
+  }
+  @keyframes portrait-orbit { from { transform: rotate(-178deg); } to { transform: rotate(115deg); } }
+  @keyframes preview-light { from { transform: translateX(-99%); } to { transform: translateX(99%); } }
+  @keyframes monitor-drift { from { translate: 0 -2%; } to { translate: 0 2%; } }
+}
+@media (prefers-reduced-motion: reduce), (forced-colors: active) {
+  .scroll-signal { display: none; }
+}
+@media (forced-colors: active) {
+  .home-page .back-to-top { border: 1px solid ButtonText; }
+}

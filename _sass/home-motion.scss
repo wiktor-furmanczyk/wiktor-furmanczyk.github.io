@@ -310,7 +310,6 @@
   -webkit-backdrop-filter: none;
   backdrop-filter: none;
 }
-.reading-beam { display: none; }
 @media (prefers-reduced-motion: no-preference) {
   [data-scene="1"] li[data-state="done"]:first-child > span:first-of-type { animation: demo-message-in .4s ease-out; }
   [data-scene="1"] li[data-state="done"] .demo-slot { animation: demo-arrive .42s ease-out both; }
@@ -318,33 +317,6 @@
   [data-scene="3"] li[data-state="done"] .demo-result i { transform-origin: left; animation: demo-charge .36s ease-out both; }
   [data-scene="3"] li[data-state="done"] .demo-result i:last-child { animation-delay: .32s; }
   @keyframes demo-message-in { from { opacity: 0; transform: translateX(-8px); } to { opacity: 1; transform: none; } }
-  main:not(.privacy-preview) > .reading-beam {
-    display: block; position: fixed; z-index: 2; pointer-events: none; width: 16px;
-    left: max(0px, calc((100% - var(--content-width)) / 2 - 25px));
-    bottom: var(--beam-bottom, 18vh); height: var(--beam-height, 66vh);
-    fill: none; stroke: var(--sage); stroke-linecap: round; stroke-linejoin: round; opacity: 0; transition: opacity .3s;
-    contain: paint;
-  }
-  main:not(.privacy-preview) > .reading-beam.beam-visible { opacity: 1; }
-  @media (max-width: 760px) {
-    main:not(.privacy-preview) > .reading-beam { left: 6px; }
-    .home-page .page-content > .section-shell { width: calc(100% - 44px); margin-inline: 28px 16px; }
-  }
-  .beam-track { opacity: .28; stroke-width: 1.25; }
-  .beam-tail { opacity: .7; stroke-width: 2; }
-  .beam-tip { stroke-width: 4; stroke-dasharray: 6 2000; filter: drop-shadow(0 0 2px var(--sage)); }
-  .section-glint { position: relative; }
-  .section-glint::after {
-    content: ''; pointer-events: none; position: absolute; left: 0; bottom: -3px;
-    width: min(94px,45%); height: 2px; opacity: 0; transform-origin: left center;
-    background: linear-gradient(90deg, transparent, var(--sage) 75%, var(--text));
-    animation: section-glint 1.05s ease-out;
-  }
-  @keyframes section-glint {
-    0% { opacity: 0; transform: scaleX(.04); }
-    42% { opacity: .55; transform: scaleX(.64); }
-    100% { opacity: 0; transform: translateX(25%) scaleX(1); }
-  }
 }
 // A single ring travels between the stationary timeline dots.
 .experience-list:has(.job-lit)::after {

@@ -264,9 +264,6 @@
   }
   .guide-view { margin-top: 0; gap: 0; button { font-size: .79rem; gap: 6px; padding-inline: 10px; } }
 }
-@media (max-width: 760px) and (prefers-reduced-motion: no-preference) {
-  :root .home-page .hero.guide::before { left: -28px; right: -16px; }
-}
 @media (max-width: 440px) {
   .guide-prompts { column-gap: 5px; button { font-size: .77rem; padding-inline: 9px; gap: 4px; } }
   .neural-node { font-size: .755rem; padding-inline: 8px; border-radius: 11px; }

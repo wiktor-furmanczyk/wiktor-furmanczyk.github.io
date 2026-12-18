@@ -127,6 +127,11 @@
     &[aria-pressed="true"] .theme-check { visibility: visible; }
   }
   small { display: block; margin-top: 2px; color: var(--muted); font-weight: 400; }
+  .theme-default {
+    display: inline-block; vertical-align: 1px; border-radius: 6px; padding: 2px 6px;
+    color: var(--sage); font-size: .68rem; font-weight: 650; line-height: 1.27;
+    background: var(--bg-deep);
+  }
   svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
   .theme-check { visibility: hidden; width: 18px; stroke-width: 2.5; }
   .theme-swatch { width: 21px; height: 21px; border-radius: 50%; border: 1px solid var(--line); }

@@ -22,6 +22,7 @@
   const about = get('.guide-name').hash;
   const contact = document.querySelector('.header-contact').href;
   const flows = [...document.querySelectorAll('.demo-flow')];
+  const demo = document.querySelector('.work-demo');
   const demoTopics = ['booking', 'video', 'finance', 'keyboard'];
   const links = {
     booking: '#demo-1-1-try', video: '#demo-2-1', finance: '#demo-3-1-try',
@@ -370,6 +371,58 @@
   });
   updatePrompts();
 
+  // Keep just the last reading stop in this tab. Skimming past other sections on the
+  // way back should not replace it. A draft or an open conversation always wins.
+  const returnLink = document.querySelector('.back-to-top');
+  returnLink.removeAttribute('title');
+  returnLink.setAttribute('aria-label', copy.resume);
+  const sections = [
+    [document.querySelector('.blog-section'), ['blog', 'ai', 'work']],
+    [document.querySelector('.experience-section'), ['experience', 'ecommerce', 'contact']],
+    [document.querySelector('.profile-section'), ['about', 'experience', 'work']],
+    [document.querySelector('.invited-gallery'), ['access', 'work', 'demo']]
+  ];
+  function demoQuestions() {
+    const topic = demoTopics[Number(demo.dataset.topic) - 1] || demoTopics[0];
+    return [topic, 'demo', 'automation'];
+  }
+  function nearbyQuestions() {
+    const match = sections.find(([section]) => section.getBoundingClientRect().top < innerHeight * .58);
+    return match ? match[1] : demoQuestions();
+  }
+  let readingTimer, readingStop;
+  function offerQuestions(options) {
+    readingStop = null;
+    if (!options || current() || query.value || prompts.includes(document.activeElement)) return;
+    suggestions = options;
+    updatePrompts();
+    light(suggestions[0]);
+    query.placeholder = copy.prompt;
+  }
+  function recordStop() {
+    if (!document.hidden && guide.isConnected && guide.getBoundingClientRect().bottom < 60) {
+      readingStop = nearbyQuestions();
+    }
+  }
+  window.addEventListener('scroll', () => {
+    clearTimeout(readingTimer);
+    if (current() || query.value) {
+      readingStop = null;
+      return;
+    }
+    if (scrollY > 240) readingTimer = setTimeout(recordStop, 850);
+  }, {passive: true});
+  new IntersectionObserver(([entry]) => {
+    if (entry.isIntersecting && readingStop) offerQuestions(readingStop);
+  }).observe(get('.guide-compose'));
+  returnLink.addEventListener('click', () => {
+    if (location.hash) history.replaceState(history.state, '', '#guide');
+    clearTimeout(readingTimer);
+    offerQuestions(nearbyQuestions());
+    // Do not open the on-screen keyboard as the page scrolls back up.
+    (current() ? get('.guide-message') : intro).focus({preventScroll: true});
+  });
+
   const areas = ['keyboard', 'finance', 'web', 'web', 'automation', 'ai'];
   document.querySelectorAll('.expertise-strip > div').forEach((item, index) => {
     const button = document.createElement('button');
@@ -382,7 +435,6 @@
 
   // Let the outcome of an exercise determine the next useful step.
   const next = document.querySelector('.guide-next');
-  const demo = document.querySelector('.work-demo');
   const panel = demo.querySelector('.demo-live');
   const booking = panel.querySelector('.demo-booking');
   const calculator = panel.querySelector('.demo-calculator');
@@ -408,6 +460,7 @@
     if (!e.metaKey && !e.ctrlKey && !e.shiftKey && !e.altKey) {
       e.preventDefault();
       if (location.hash) history.replaceState(history.state, '', '#guide');
+      offerQuestions(demoQuestions());
       query.focus({preventScroll:true});
       query.scrollIntoView({block:'center', behavior: reduced.matches ? 'instant' : 'smooth'});
     }
