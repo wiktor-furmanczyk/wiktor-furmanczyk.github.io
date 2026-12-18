@@ -257,13 +257,15 @@ body:has(.privacy-notice[data-pending]) > :not(.privacy-notice) { visibility: hi
 .about-strength { padding-top: 16px; border-top: 1px solid var(--line); }
 .about-strength .portfolio-icon { margin-bottom: 12px; }
 .about-intro > p, .about-strength p, .experience-summary, .blog-details > p { color: var(--muted); }
-.experience-card, .experience-card-secondary { background: linear-gradient(90deg, var(--surface-soft), transparent); border-radius: 8px; box-shadow: inset 0 -1px var(--border-soft); }
+.experience-card, .experience-card-secondary {
+  border-radius: 16px;
+  background: linear-gradient(110deg, var(--surface-soft), transparent);
+  background: linear-gradient(110deg, color-mix(in srgb, var(--surface) 66%, transparent), color-mix(in srgb, var(--surface-soft) 26%, transparent));
+}
 .experience-period { color: var(--sage); background: var(--surface-strong); border-color: var(--line); }
 .experience-role .experience-company, .experience-company a:hover, .experience-company a:focus-visible { color: var(--sage); }
 .experience-company a { text-decoration-color: #5e86b9; }
 .experience-summary { border-color: var(--line); }
-.experience-list::before, .experience-list.vertical-track .experience-card::after { background: #485e8f; }
-.experience-card::before { background: var(--sage); box-shadow: none; }
 .home-page .blog-art { display: grid; align-items: center; filter: none; transform: none; }
 .blog-topics > span { color: var(--muted); }
 .blog-topics .portfolio-icon { filter: none; width: 48px; height: 48px; padding: 10px; }
@@ -356,7 +358,6 @@ body:has(.privacy-notice[data-pending]) > :not(.privacy-notice) { visibility: hi
   }
   .sms-dialog::backdrop { background: rgba(10,32,55,.52); }
   .experience-company a { text-decoration-color: #7197bd; }
-  .experience-list::before, .experience-list.vertical-track .experience-card::after { background: #82a6cd; }
   .gallery-track, .experience-list.vertical-track { scrollbar-color: #809fbd transparent; }
 }
 
@@ -401,7 +402,6 @@ body:has(.privacy-notice[data-pending]) > :not(.privacy-notice) { visibility: hi
   .footer-social { color: var(--text); border-color: var(--line); }
   .footer-social:hover { color: var(--sage); border-color: var(--sage); }
   .experience-company a { text-decoration-color: var(--field-line); }
-  .experience-list::before, .experience-list.vertical-track .experience-card::after { background: #ca9277; }
   .gallery-track, .experience-list.vertical-track { scrollbar-color: var(--field-line) transparent; }
   .demo-calculator { --parts: #c98b20; --travel: #387c80; }
   .demo-calculator.is-loss .demo-totals strong { color: #a51e39; }

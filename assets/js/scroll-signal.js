@@ -1,327 +1,228 @@
-// Connect the neural map to each chapter without intercepting scrolling or moving the text.
+// One translucent field below the content. The page itself always scrolls normally.
 (() => {
   const page = document.querySelector('.home-page main');
   const stage = page?.querySelector('.neural-stage');
-  if (!stage || !document.createElement('canvas').getContext('2d')) return;
-  const reduced = matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
-  const gate = document.querySelector('.privacy-notice');
-  const returnLink = document.querySelector('.back-to-top');
-  const pause = page.querySelector('.guide-pause');
-  const root = document.documentElement;
-  const { min, max, abs, sin, cos, exp, PI } = Math;
-  const clamp = n => min(1, max(0, n));
-  const palettes = {
-    dark:    ['#72faff', '#217aff', '#b48cff', '#e4ffff'],
-    light:   ['#004ae4', '#00acff', '#6437da', '#ffffff'],
-    morning: ['#9f3322', '#ff9123', '#d03c73', '#fff9e8'],
-    dusk:    ['#ffe2a0', '#ff8569', '#d999ff', '#fffdf5']
-  };
-  const host = document.createElement('div');
-  host.className = 'scroll-signal';
-  host.setAttribute('aria-hidden', 'true');
-  function layer(className) {
-    const canvas = document.createElement('canvas');
-    canvas.className = className;
-    host.append(canvas);
-    return canvas.getContext('2d');
-  }
-  const spine = layer('signal-spine');
-  const manualTimelines = CSS.supports('animation-timeline: view()') ? [] :
-    [...page.querySelectorAll('.profile-photo, .gallery-preview, .blog-art')].map(element => ({element}));
-  const segments = [
-    ['.guide', '#demo'],
-    ['#demo', '.invited-gallery'],
-    ['.expertise-strip', '.profile-section'],
-    ['.profile-section', '.experience-section'],
-    ['.experience-section', '.blog-section']
-  ].map(([before, after], i) => ({
-    before: page.querySelector(before), after: page.querySelector(after),
-    ctx: layer('signal-wave'), first: i === 0, index: i
-  }));
-  page.prepend(host);
-  let frame = 0, previousTime = 0, previousScroll = scrollY;
-  let left, width, end, viewportHeight, ink, night, enabled;
-  let dirty = true, velocity = 0, pointer, lastSweep;
+  if (!stage) return;
+  const canvas = document.createElement('canvas');
+  const ctx = canvas.getContext('2d');
+  if (!ctx) return;
+  canvas.id = canvas.className = 'scroll-signal';
+  canvas.setAttribute('aria-hidden', 'true');
+  page.querySelector('.guide-pause').setAttribute('aria-controls',stage.id + ' ' + canvas.id);
+  page.prepend(canvas);
 
-  function place(ctx, x, y, w, h) {
-    const scale = min(2, devicePixelRatio || 1);
-    const canvas = ctx.canvas;
-    const px = Math.ceil(w * scale), py = Math.ceil(h * scale);
-    if (canvas.width !== px) canvas.width = px;
-    if (canvas.height !== py) canvas.height = py;
-    canvas.style.cssText = 'left:' + x + 'px;top:' + y + 'px;width:' + w + 'px;height:' + h + 'px';
-    ctx.setTransform(scale, 0, 0, scale, 0, 0);
+  const root = document.documentElement;
+  const guide = stage.closest('.guide');
+  const gate = document.querySelector('.privacy-notice');
+  const reduced = matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
+  const { max, min, sin, cos, abs, exp, PI } = Math;
+  const clamp = n => min(1, max(0, n));
+  const mix = (a,b,t) => a + (b-a)*t;
+  const ease = t => t*t*(3-2*t);
+  const palettes = {
+    dark:    ['#214dff', '#28dfff', '#9261ff'],
+    light:   ['#034cff', '#00c7f5', '#615cff'],
+    morning: ['#ff7842', '#ffbc45', '#d75787'],
+    dusk:    ['#fe816d', '#ffd093', '#b48cff']
+  };
+  const tracks = CSS.supports('animation-timeline: view()') ? [] :
+    [...page.querySelectorAll('.profile-photo, .gallery-preview, .blog-art')].map(element => ({element}));
+
+  // Bake two feathered folds once per palette. Only their transforms change during motion.
+  function silk(a, b, phase) {
+    const sheet = document.createElement('canvas');
+    const w = sheet.width = 1024, h = sheet.height = 256;
+    const c = sheet.getContext('2d');
+    const pixels = c.createImageData(w,h);
+    const rgb = color => [1,3,5].map(i => parseInt(color.slice(i,i+2),16));
+    const from = rgb(a), to = rgb(b);
+    const falloff = d => max(0, 1-d*d) ** 3;
+    for (let x=0; x<w; x++) {
+      const t = x / w;
+      const curve = t * 2 * PI + phase;
+      const center = .5 + .13 * sin(curve*1.35) + .052 * sin(curve*2.7 + .6);
+      const spread = .086 + .066 * cos(curve*1.8);
+      const tint = .5 + .5 * sin(curve - .85);
+      const color = from.map((value,i) => mix(value,to[i],tint));
+      const weight = .73 + .24 * cos(curve*1.65 + 1);
+      for (let y=0; y<h; y++) {
+        const d = y/h - center;
+        const alpha = .5*falloff(d/.32) + .32*falloff(d/spread) +
+          .18*falloff((d + spread*.5)/(.018+spread*.15));
+        const i = (y*w+x)*4;
+        pixels.data[i] = color[0];
+        pixels.data[i+1] = color[1];
+        pixels.data[i+2] = color[2];
+        pixels.data[i+3] = 255 * alpha * weight;
+      }
+    }
+    c.putImageData(pixels,0,0);
+    return sheet;
   }
+
+  let width, height, heroBottom, sourceX, sourceY, ink, folds;
+  let frame = 0, lastTime = 0, timer, start, enabled, dirty = true, moving = false;
+  let lastScroll = scrollY, level, drift, originX, originY, wind = 0, pointer = 0, breath = 0;
+  const duration = 4700;
 
   function measure() {
-    // All coordinates belong to the document. An expanded gallery changes the route below it.
-    const hostRect = page.getBoundingClientRect();
-    const boxes = segments.map(s => [s.before.getBoundingClientRect(), s.after.getBoundingClientRect()]);
-    const hero = boxes[0][0];
-    // Measure the artwork's frame, not the map's animated scale on entry.
+    const hero = guide.getBoundingClientRect();
     const art = stage.parentElement.getBoundingClientRect();
-    const source = stage.hidden ? null : {
-      x: art.left + art.width * .55,
-      y: art.top + stage.offsetTop + stage.offsetHeight * .90,
-      edge: max(art.right - 6, pause.getBoundingClientRect().right + 4)
-    };
-    const y = window.scrollY;
-    const button = returnLink.getBoundingClientRect();
-    for (const track of manualTimelines) {
-      const bounds = track.element.getBoundingClientRect();
-      track.top = bounds.top + y;
-      track.height = bounds.height;
+    width = max(1, canvas.clientWidth);
+    height = max(1, canvas.clientHeight);
+    heroBottom = hero.bottom + scrollY;
+    sourceX = (art.left + art.width*.5) / width;
+    sourceY = art.top + art.width*.31 + scrollY;
+    for (const track of tracks) {
+      const rect = track.element.getBoundingClientRect();
+      track.top = rect.top + scrollY;
+      track.height = rect.height;
     }
-    left = button.left + button.width / 2;
-    width = hero.right - left;
-    end = boxes.at(-1)[1].bottom + y;
-    viewportHeight = innerHeight;
-    place(spine, left - 21, 0, 42, viewportHeight);
-    segments.forEach((s, i) => {
-      const [a, b] = boxes[i];
-      const gap = max(0, b.top - a.bottom);
-      s.y = a.bottom + y + gap * (s.first ? .12 : .50);
-      s.amplitude = min(36, gap * (s.first ? .66 : .39));
-      s.source = s.first && source ? {
-        x: source.x - left, y: source.y + y - s.y, edge: source.edge - left
-      } : null;
-      // Leave space for the halo even when the bright point reaches the end of the line.
-      s.headroom = Math.ceil(max(s.amplitude + 28, s.source ? 28 - s.source.y : 0));
-      s.height = s.headroom + s.amplitude + 28;
-      place(s.ctx, left - hostRect.left - 28, s.y - y - hostRect.top - s.headroom, width + 56, s.height);
-    });
+    // Soft light needs no device-pixel supersampling, even on a high-density phone.
+    const scale = min(1, 1080 / max(width,height));
+    const w = Math.ceil(width*scale), h = Math.ceil(height*scale);
+    if (canvas.width !== w) canvas.width = w;
+    if (canvas.height !== h) canvas.height = h;
+    ctx.setTransform(w/width,0,0,h/height,0,0);
     dirty = false;
   }
 
-  function glow(ctx, x, y, size, color, strength) {
-    const tint = ctx.createRadialGradient(x, y, 0, x, y, size);
-    tint.addColorStop(0, color);
-    tint.addColorStop(.38, color + '64');
-    tint.addColorStop(1, color + '00');
-    ctx.fillStyle = tint;
-    ctx.globalAlpha = strength;
-    ctx.fillRect(x-size, y-size, size*2, size*2);
-  }
-
-  function star(ctx, x, y, radius, brightness) {
-    glow(ctx, x, y, radius*5.5, ink[1], brightness * .76);
-    glow(ctx, x, y, radius*2.7, ink[0], brightness * .82);
-    ctx.globalAlpha = brightness;
-    ctx.fillStyle = ink[3];
-    ctx.beginPath();
-    ctx.arc(x, y, radius, 0, PI*2);
-    ctx.fill();
-  }
-
-  // The paths bow around the view controls, originating at the end of the brain stem.
-  function drawSource(ctx, point, progress, activity) {
-    const {x, y, edge} = point;
-    const reach = edge - x;
-    const focus = edge - reach * .41;
-    const power = .58 + activity * .38;
-    for (let i = -3; i <= 3; i++) {
-      const bend = i * 2.4;
-      ctx.beginPath();
-      ctx.moveTo(x, y);
-      ctx.bezierCurveTo(x + reach * .18, y + 18 + bend, edge + bend, y + 6 + bend, edge - 4 + bend, y * .50);
-      ctx.bezierCurveTo(edge - 5 + bend, y * .12, edge - 18, bend, focus, 0);
-      ctx.lineWidth = i ? .8 : 1.45;
-      ctx.strokeStyle = i < 0 ? ink[2] : i > 0 ? ink[1] : ink[0];
-      ctx.globalAlpha = power * (i ? .35 : .86);
-      ctx.stroke();
-    }
-    const route = clamp((progress - .24) / .24);
-    const t = route < .5 ? route*2 : route*2-1;
-    const u = 1-t;
-    const cubic = (a,b,c,d) => u*u*u*a + 3*u*u*t*b + 3*u*t*t*c + t*t*t*d;
-    const px = route < .5 ? cubic(x, x+reach*.18, edge, edge-4) : cubic(edge-4,edge-5,edge-18,focus);
-    const py = route < .5 ? cubic(y,y+18,y+6,y*.50) : cubic(y*.50,y*.12,0,0);
-    if (route < 1) star(ctx,px,py,2.8,power);
-    return focus;
-  }
-
-  function drawWave(s, screenY, activity) {
-    const ctx = s.ctx;
-    const step = clamp((viewportHeight*.94 - screenY) / (viewportHeight*.83));
-    const progress = s.first ? clamp((s.y - screenY) / max(200, s.y - viewportHeight*.2)) : step;
+  function ripple(x,y,t) {
+    // Broad, slightly elliptical light front. Both boundaries fade to transparency.
+    const range = Math.hypot(max(x, width-x),max(y,height-y)*1.3);
+    const radius = range * (.02 + 1.2*t + .08*sin(PI*t));
+    const spread = range * (.14 + t*.21);
     ctx.save();
-    ctx.translate(28, s.headroom);
-    ctx.clearRect(-28, -s.headroom, width+56, s.height);
-    if (night) ctx.globalCompositeOperation = 'lighter';
-    const origin = s.source ? drawSource(ctx, s.source, progress, activity) : width * .88;
-    let center = s.first ? origin * (1-clamp((progress-.48)/.52)) : width * step;
-    center = max(5, min(width-5, center));
-    if (pointer) {
-      const dy = abs(pointer.y - screenY);
-      const attraction = clamp(1 - dy / (s.amplitude*2 + 22));
-      center += (pointer.x - left - center) * attraction;
-      activity = max(activity, attraction);
-    }
-    const w = min(width * .32, 262);
-    const amp = s.amplitude * (.84 + .19 * activity);
-    const phase = progress * PI*2 + s.index * 1.48;
-    const strength = (.70 + .29 * activity) * (s.first ? 1 : .88);
-    const strands = width < 550 ? 9 : 13;
-    const samples = Math.ceil(width / (width < 550 ? 4 : 6));
-    const points = [];
-    // Sample the envelope once. Opposing offsets form the two sides of the twisting ribbon.
-    for (let j = 0; j <= samples; j++) {
-      const x = width * j / samples;
-      const d = (x - center) / w;
-      const envelope = exp(-d*d*.70);
-      const edge = clamp(min(x,width-x) / 46);
-      const a = amp * (.17 + .83 * envelope) * edge;
-      points.push([x, a, d*4.6 + phase, envelope]);
-    }
-    const waveY = ([, a, angle], k) => a * (.43 * sin(angle + k*1.35) + .53 * k * cos(angle*.82 - phase*.45));
-    for (let i = 0; i < strands; i++) {
-      const k = i/(strands-1)*2 - 1;
-      ctx.strokeStyle = i === 0 || i === strands-1 ? ink[0] : k < 0 ? ink[2] : ink[1];
-      ctx.lineWidth = i === 0 ? 1.2 : .8;
-      ctx.globalAlpha = strength * (abs(k) === 1 ? .80 : .41);
-      ctx.beginPath();
-      for (const point of points) ctx.lineTo(point[0], waveY(point,k));
-      ctx.stroke();
-    }
-    for (let j=0; j<points.length; j+=2) {
-      const point = points[j];
-      const y = waveY(point, sin(j*3.1)) + cos(j * 13.7) * point[1] * .46;
-      ctx.fillStyle = j%6 === 0 ? ink[2] : ink[0];
-      ctx.globalAlpha = strength * (.18+.82 * point[3]);
-      ctx.fillRect(point[0],y,1.8,1.8);
-    }
-    const peak = waveY(points[Math.round(center/width*samples)], 0);
-    ctx.save();
-    ctx.translate(center,peak);
-    ctx.scale(1,.32);
-    glow(ctx,0,0,min(w*.28,center+27,width-center+27),ink[1],strength*.31);
+    ctx.translate(x,y);
+    ctx.scale(1,.77);
+    const light = ctx.createRadialGradient(0,0,max(0,radius-spread),0,0,radius+spread);
+    light.addColorStop(0,ink[2]+'00');
+    light.addColorStop(.24,ink[2]+'5a');
+    light.addColorStop(.49,ink[0]+'c9');
+    light.addColorStop(.65,ink[1]+'85');
+    light.addColorStop(1,ink[1]+'00');
+    ctx.fillStyle = light;
+    ctx.globalAlpha = .17 * sin(PI*t)**2;
+    ctx.fillRect(-x,-y/.77,width,height/.77);
     ctx.restore();
-    star(ctx, center, peak, 3.1+activity*1.5, strength);
-    ctx.restore();
-  }
-
-  function drawSpine(scroll, activity) {
-    const start = segments[0].y - scroll;
-    const finish = end - scroll;
-    spine.clearRect(0, 0, 42, viewportHeight);
-    if (start > viewportHeight || finish < 0) return;
-    const marker = max(start, min(finish, viewportHeight * .46));
-    const x = 21;
-    const y1 = max(-20, start), y2 = min(viewportHeight+20, finish);
-    const ramp = spine.createLinearGradient(0,y1,0,y2);
-    const split = clamp((marker - y1) / max(1, y2 - y1));
-    ramp.addColorStop(0, ink[1] + '55');
-    ramp.addColorStop(split, ink[0] + 'cc');
-    ramp.addColorStop(min(1,split+.07), ink[0] + '38');
-    ramp.addColorStop(1, ink[0] + '23');
-    spine.globalAlpha = 1;
-    spine.fillStyle = ramp;
-    spine.fillRect(x-.65, y1, 1.3, y2-y1);
-    // A faster gesture leaves a longer wake. Reversing immediately reverses its direction.
-    if (activity > .01) {
-      const wake = max(y1, min(y2, marker - Math.sign(velocity) * (22 + activity*120)));
-      if (abs(wake-marker) > 2) {
-        const trail = spine.createLinearGradient(0,marker,0,wake);
-        trail.addColorStop(0,ink[0]);
-        trail.addColorStop(1,ink[1]+'00');
-        spine.fillStyle = trail;
-        spine.globalAlpha = activity;
-        spine.fillRect(x-1.6, marker, 3.2, wake-marker);
-      }
-    }
-    for (const s of segments) {
-      const y = s.y - scroll;
-      if (y < -20 || y > viewportHeight+20) continue;
-      const lit = clamp(1 - abs(y-marker)/105);
-      spine.globalAlpha = .52 + lit*.48;
-      spine.strokeStyle = ink[0];
-      spine.lineWidth = 1.25;
-      spine.beginPath();
-      spine.arc(x,y,4.6+lit*3,0,PI*2);
-      spine.stroke();
-      star(spine,x,y,1.9+lit*1.3,.75);
-    }
-    if (marker > start + 7) star(spine,x,marker,2.7+activity*1.2,.98);
   }
 
   function draw(now) {
     frame = 0;
-    if (!enabled || document.hidden || !host.isConnected || gate?.open) return;
-    const scroll = max(0, scrollY);
-    const dt = min(90, max(8, now-previousTime));
-    const delta = scroll - previousScroll;
-    previousScroll = scroll;
-    previousTime = now;
+    if (!enabled || document.hidden || !canvas.isConnected || gate?.open) return;
+    const scroll = max(0,scrollY);
+    // The slow idle pulse needs only 30 fps. Keep the display rate for live gestures.
+    if (!dirty && !moving && scroll === lastScroll && start != null && now-lastTime < 31) {
+      return schedule();
+    }
     if (dirty) measure();
-    // A long anchor jump settles as quickly as a fast swipe. Always finish on the
-    // same still frame for a given scroll position, independent of the refresh rate.
-    velocity = delta ? max(-2, min(2, delta/dt)) : velocity * exp(-dt/105);
-    if (abs(velocity) < .013) velocity = 0;
-    const activity = clamp(abs(velocity)*.66);
-    for (const track of manualTimelines) {
-      const progress = clamp((scroll + viewportHeight - track.top) / (viewportHeight + track.height));
+    const dt = min(54,max(1,now-lastTime));
+    lastTime = now;
+    const distance = scroll-lastScroll;
+    lastScroll = scroll;
+    const phase = scroll/height;
+    const intro = 1-ease(clamp(scroll/max(height*.65,heroBottom-height*.3)));
+    const goalY = mix(.51 + .115*sin(phase*1.8), min(.91,(heroBottom-scroll)/height),intro);
+    const goalX = .5 + .26*sin(phase*1.72) + pointer*.13;
+    // Time-based damping makes a change of direction continuous on touch and wheel.
+    moving = false;
+    function follow(value, target, time = 205) {
+      if (value == null || abs(target-value) < .0005) return target;
+      moving = true;
+      return mix(value,target,1-exp(-dt/time));
+    }
+    level = follow(level,goalY);
+    drift = follow(drift,goalX);
+    wind = follow(wind,max(-1,min(1,distance*620/(height*dt))),170);
+    // Let the pulse catch up with the field even after an instant anchor jump.
+    originX = follow(originX,mix(goalX,sourceX,intro));
+    originY = follow(originY,mix(goalY,clamp((sourceY-scroll)/height),intro));
+
+    const t = start == null ? 0 : clamp((now-start)/duration);
+    const pulse = t < 1 ? sin(PI*t)**2 : 0;
+    const energy = abs(wind);
+    const center = height*(level + .087*wind);
+    const size = min(height*.65, width*.38+124);
+    const flow = drift-.5 + wind*.09;
+    const offset = sin(2*PI*t)*pulse;
+    const gain = (ink === palettes.dark ? .22 : .16) * (1 + energy*.36 + pulse*.41);
+    ctx.clearRect(0,0,width,height);
+    ctx.globalAlpha = gain;
+    ctx.drawImage(folds[0], width*(-.26 + flow*.38 + offset*.052),
+      center-size*(.49 + flow*.26), width*1.52,size);
+    ctx.globalAlpha = gain*.78;
+    ctx.drawImage(folds[1], width*(-.25 - flow*.36 - offset*.07),
+      center-size*(.49 - flow*.22 + offset*.085), width*1.5,size);
+
+    if (pulse > 0) ripple(originX*width,originY*height,t);
+    const glow = intro * ((t < .5 ? sin(2*PI*t)**2 : 0) + energy*.43);
+    if (glow !== breath && !stage.hidden) {
+      breath = glow;
+      stage.dispatchEvent(new CustomEvent('map:breath',{detail:breath}));
+    }
+    for (const track of tracks) {
+      const progress = clamp((scroll + height - track.top) / (height + track.height));
       if (progress === track.progress) continue;
       track.progress = progress;
-      track.element.style.setProperty('--view-delay', -progress + 's');
+      track.element.style.setProperty('--view-delay',-progress+'s');
     }
-    drawSpine(scroll,activity);
-    if (!stage.hidden) {
-      const progress = clamp(scroll / max(200, segments[0].y - viewportHeight*.2) / .26);
-      if (progress !== lastSweep) {
-        lastSweep = progress;
-        stage.dispatchEvent(new CustomEvent('map:sweep', { detail: progress }));
-      }
+    if (t === 1) {
+      start = null;
+      timer = setTimeout(beginPulse,7300);
     }
-    for (const s of segments) {
-      const screenY = s.y - scroll;
-      if (screenY < -s.amplitude-32 || screenY > viewportHeight+s.headroom+16) continue;
-      drawWave(s,screenY,activity);
-    }
-    if (activity) schedule();
+    if (moving || start != null) schedule();
   }
   function schedule() {
     if (enabled && !frame && !document.hidden) frame = requestAnimationFrame(draw);
   }
+  function beginPulse() {
+    start = performance.now();
+    schedule();
+  }
   function invalidate() {
     dirty = true;
-    pointer = null;
-    schedule();
-  }
-  function onPointer(e) {
-    if (!enabled || e.pointerType !== 'mouse') return;
-    const near = segments.some(s => abs(s.y - scrollY - e.clientY) < s.amplitude*2 + 22);
-    if (!near && !pointer) return;
-    pointer = near ? { x: max(left+4,min(left+width-4,e.clientX)), y: e.clientY } : null;
-    schedule();
-  }
-  function release() {
-    if (!pointer) return;
-    pointer = null;
     schedule();
   }
   function sync() {
-    ink = palettes[root.dataset.theme] || palettes.dark;
-    night = root.dataset.theme === 'dark' || root.dataset.theme === 'dusk';
-    enabled = !reduced.matches && stage.dataset.paused !== 'true';
-    host.hidden = !enabled;
-    page.classList.toggle('has-signal',enabled);
-    previousScroll = scrollY;
-    velocity = 0;
+    const active = !reduced.matches && stage.dataset.paused !== 'true' &&
+      !document.hidden && !gate?.open && canvas.isConnected;
+    if (enabled !== active) {
+      enabled = active;
+      canvas.hidden = !active;
+      page.classList.toggle('has-signal',active);
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+      start = null;
+      frame = wind = pointer = 0;
+      level = drift = originX = originY = undefined;
+      lastScroll = scrollY;
+      if (active) timer = setTimeout(beginPulse,1200);
+    }
+    if (!enabled) return;
+    const colors = palettes[root.dataset.theme] || palettes.dark;
+    if (colors !== ink) {
+      ink = colors;
+      folds = [silk(ink[0],ink[1],.45),silk(ink[2],ink[0],3.05)];
+    }
     invalidate();
   }
   const sizes = new ResizeObserver(invalidate);
   sizes.observe(page);
-  sizes.observe(stage);
-  for (const section of page.querySelectorAll(':scope > section')) sizes.observe(section);
+  sizes.observe(guide);
+  sizes.observe(canvas);
   new MutationObserver(sync).observe(root,{attributeFilter:['data-theme']});
   new MutationObserver(sync).observe(stage,{attributeFilter:['data-paused','hidden']});
-  window.addEventListener('scroll', () => { pointer = null; schedule(); }, {passive:true});
-  window.addEventListener('resize', invalidate);
-  window.addEventListener('pageshow', sync);
-  document.addEventListener('pointermove',onPointer,{passive:true});
-  document.addEventListener('pointerleave',release);
+  if (gate) new MutationObserver(sync).observe(gate,{attributeFilter:['open']});
+  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('resize',invalidate);
+  window.addEventListener('pageshow',sync);
+  document.addEventListener('pointermove',e => {
+    if (!enabled || e.pointerType !== 'mouse') return;
+    pointer = e.clientX / innerWidth * 2 - 1;
+    schedule();
+  },{passive:true});
+  document.addEventListener('pointerleave',() => { pointer=0; schedule(); });
   document.addEventListener('visibilitychange',sync);
-  gate?.addEventListener('close',sync);
   reduced.addEventListener('change',sync);
   sync();
 })();

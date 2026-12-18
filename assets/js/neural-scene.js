@@ -100,16 +100,8 @@
   const links = [];
   const nodes = [];
   const sparks = [];
-  const sweepPoints = [];
-  let sweep = 0;
+  let breath = 0;
   function network() {
-    // Cache the distance of each sample from the brain stem once.
-    for (const {points} of anatomy) {
-      for (let i=0; i<points.length; i+=6) {
-        const {x,y,z} = points[i];
-        sweepPoints.push([x,y,z,Math.hypot((350-x)*.82,405-y)]);
-      }
-    }
     for (const [a, u, v, r, s, w, h, b] of channels) {
       const route = [sites[a], [u,v], [r,s], [w,h], sites[b]];
       links.push({route, a, b});
@@ -218,18 +210,9 @@
       const sx = p.x + x*p.z*9, sy = p.y + y*p.z*9;
       dot(ctx, sx, sy, .7 + p.z*1.35, colors[2], rise*.9);
     }
-    if (!still && sweep > 0 && sweep < 1) {
-      const radius = (1-sweep)*390;
-      const brightness = min(1,sweep*7,(1-sweep)*8);
-      for (const [px,py,depth,distance] of sweepPoints) {
-        const light = 1 - abs(distance-radius)/32;
-        if (light > 0) dot(ctx,px,py,.55 + light*(.95+depth*.75),colors[2], light*brightness);
-      }
-      for (const [nx,ny] of nodes) {
-        const heat = 1 - abs(Math.hypot((350-nx)*.82,405-ny)-radius)/24;
-        if (heat > 0) glow(ctx,nx,ny,20,colors[2],heat*brightness*.82);
-      }
-      glow(ctx,350,399,38,colors[2],sweep**5 * brightness);
+    if (!still && breath > 0) {
+      glow(ctx,306,206,254,colors[2],breath*.32);
+      glow(ctx,390,279,172,colors[4],breath*.22);
     }
     ctx.translate(x*3, y*3);
     for (let i=0; i<channels.length; i++) {
@@ -288,7 +271,7 @@
     aimX = (e.clientX-rect.left)/rect.width*2-1;
     aimY = (e.clientY-rect.top)/rect.height*2-1;
   }
-  stage.addEventListener('map:sweep', e => { sweep = e.detail; });
+  stage.addEventListener('map:breath', e => { breath = e.detail; });
   stage.addEventListener('pointermove',aim);
   stage.addEventListener('pointerdown',aim);
   stage.addEventListener('pointerleave',()=> {aimX=aimY=0;});

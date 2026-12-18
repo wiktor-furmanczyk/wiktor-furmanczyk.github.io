@@ -17,12 +17,7 @@ function setReturnVisibility(visible) {
 }
 function refreshHomeReturn() {
   // Keep the route back to the conversation available on deep links and reverse scrolling.
-  const visible = homeGuide.isConnected && homeGuide.getBoundingClientRect().bottom < 60;
-  setReturnVisibility(visible);
-  if (!visible) return;
-  const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-  const progress = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-  backToTop.style.setProperty('--reading-angle', Math.round(progress * 360) + 'deg');
+  setReturnVisibility(homeGuide.isConnected && homeGuide.getBoundingClientRect().bottom < 60);
 }
 if (homeGuide) {
   new ResizeObserver(refreshHomeReturn).observe(homeGuide.closest('main'));

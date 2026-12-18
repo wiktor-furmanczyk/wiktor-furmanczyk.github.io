@@ -52,7 +52,6 @@
   .experience-list .experience-card[tabindex="-1"]:focus-visible {
     outline: 2px solid var(--sage); outline-offset: 2px;
   }
-  .experience-list.vertical-track:has([hidden]) .experience-card:nth-child(2)::after { bottom: 50%; }
   .experience-more:not([hidden]) { width: 100%; margin-top: 14px; }
 }
 

@@ -9,8 +9,8 @@ pl:
   map: Mapa pomysłów
   desk: Moje biurko
   switch: Wybierz widok
-  pause: Wstrzymaj animację mapy
-  play: Wznów animację mapy
+  pause: Wstrzymaj animacje mapy i tła
+  play: Wznów animacje mapy i tła
   resume: Wróć do rozmowy
   nodes: [Rezerwacje, Filmy, Wiadomości, Finanse]
   hints:
@@ -153,8 +153,8 @@ en:
   map: Idea map
   desk: My desk
   switch: Choose a view
-  pause: Pause map animation
-  play: Resume map animation
+  pause: Pause map and background animations
+  play: Resume map and background animations
   resume: Back to the conversation
   nodes: [Bookings, Videos, Messages, Finances]
   hints:
@@ -297,8 +297,8 @@ zh:
   map: 灵感地图
   desk: 我的工作台
   switch: 切换视图
-  pause: 暂停地图动画
-  play: 继续播放地图动画
+  pause: 暂停地图和背景动画
+  play: 继续播放地图和背景动画
   resume: 返回对话
   nodes: [预约, 视频, 消息, 财务]
   hints:

@@ -245,7 +245,6 @@
   function setView(showMap) {
     stage.hidden = !showMap;
     desk.hidden = showMap;
-    pause.hidden = !showMap;
     views[0].setAttribute('aria-pressed', String(showMap));
     views[1].setAttribute('aria-pressed', String(!showMap));
   }

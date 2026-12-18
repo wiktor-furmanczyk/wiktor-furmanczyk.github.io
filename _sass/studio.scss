@@ -123,9 +123,11 @@
 .profile-photo {
   isolation:isolate; position:relative; border-radius:50%; aspect-ratio:1; margin:8px;
   img { display:block; object-fit:cover; width:100%; height:100%; border-radius:inherit; }
-  &::before, &::after { position:absolute; content:''; border-radius:50%; }
-  &::before { inset:-8px; border:1px solid var(--line); border-right-color:var(--sage); border-bottom-color:var(--sage); }
-  &::after { inset:auto 8% 8% auto; width:12px; height:12px; border:4px solid var(--bg-deep); background:var(--sage); }
+  &::before {
+    content:''; position:absolute; inset:-7px; border-radius:50%; pointer-events:none; z-index:-1;
+    background:conic-gradient(from 25deg, transparent, rgba(var(--mist),.55), rgba(var(--halo),.14), transparent 78%);
+    filter:blur(8px);
+  }
 }
 .profile-now h3 { font-size:clamp(1.25rem,2vw,1.6rem); letter-spacing:-.035em; }
 .profile-entry {
@@ -187,12 +189,14 @@
   main:not(.privacy-preview) .hero-copy > :nth-child(2) { animation-delay:.08s; }
   main:not(.privacy-preview) .hero-copy > :nth-child(3) { animation-delay:.16s; }
   main:not(.privacy-preview) .hero-copy > :nth-child(4) { animation-delay:.24s; }
-  .studio-in.profile-section > *, .studio-in.expertise-strip > div, .studio-in.blog-section > * { animation:desk-arrive .55s ease-out backwards; }
-  @for $i from 2 through 6 {
-    .studio-in.expertise-strip > div:nth-child(#{$i}), .studio-in.blog-section > :nth-child(#{$i}) { animation-delay:($i - 1)*65ms; }
+  // Keep the text readable even when the visitor scrolls past several sections at once.
+  .studio-in.profile-section > *, .studio-in.expertise-strip > div, .studio-in.blog-section > * {
+    animation: section-arrive .66s cubic-bezier(.22,.62,.28,1) backwards;
   }
-  .studio-in .profile-photo::before { animation:studio-ring 1.15s ease-out; }
-  @keyframes studio-ring { from { transform:rotate(-145deg); opacity:0; } }
+  @for $i from 2 through 6 {
+    .studio-in.expertise-strip > div:nth-child(#{$i}), .studio-in.blog-section > :nth-child(#{$i}) { animation-delay:($i - 1)*35ms; }
+  }
+  @keyframes section-arrive { from { opacity:.76; transform:translateY(5px); } }
   @keyframes desk-arrive { from { opacity:0; transform:translateY(12px); } to { opacity:1; transform:none; } }
   @keyframes desk-reflect { to { transform:translateX(110%); } }
   @keyframes desk-pulse { 0% { opacity:0; transform:scale(.7); } 9% { opacity:.9; } 32%,100% { opacity:0; transform:scale(1.6); } }
