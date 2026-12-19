@@ -35,31 +35,25 @@
     }
   });
 
-  // Keep the active marker tied to the section crossing the reading line.
-  let highlighted = -1;
-  let pending = false;
-  function highlight() {
-    pending = false;
-    const current = sections.findIndex(el => {
-      const rect = el.getBoundingClientRect();
-      return rect.top <= innerHeight * .42 && rect.bottom >= innerHeight * .42;
-    });
-    if (current === highlighted) return;
-    highlighted = current;
-    links.forEach((link, i) => {
-      if (i === current) link.setAttribute('aria-current', 'location');
-      else link.removeAttribute('aria-current');
-    });
-  }
-  function scheduleHighlight() {
-    if (pending) return;
-    pending = true;
-    requestAnimationFrame(highlight);
-  }
-  window.addEventListener('scroll', scheduleHighlight, {passive:true});
-  window.addEventListener('resize', scheduleHighlight);
-  highlight();
   if ('IntersectionObserver' in window) {
+    // Observe a one-pixel reading line instead of measuring every section on scroll.
+    let marker;
+    function observeSections() {
+      marker?.disconnect();
+      const top = Math.floor(innerHeight * .42);
+      const bottom = Math.max(0, innerHeight - top - 1);
+      marker = new IntersectionObserver(entries => {
+        for (const entry of entries) {
+          const link = links[sections.indexOf(entry.target)];
+          if (entry.isIntersecting) link.setAttribute('aria-current', 'location');
+          else link.removeAttribute('aria-current');
+        }
+      }, {rootMargin: '-' + top + 'px 0px -' + bottom + 'px'});
+      for (const el of sections) marker.observe(el);
+    }
+    observeSections();
+    window.addEventListener('resize', observeSections);
+
     const reveal = new IntersectionObserver(entries => {
       for (const {target, isIntersecting} of entries) {
         if (!isIntersecting) continue;

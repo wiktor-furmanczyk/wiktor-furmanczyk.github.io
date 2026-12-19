@@ -15,14 +15,12 @@ function setReturnVisibility(visible) {
   backToTop.classList.toggle('is-visible', visible);
   backToTop.tabIndex = visible ? 0 : -1;
 }
-function refreshHomeReturn() {
-  // Keep the route back to the conversation available on deep links and reverse scrolling.
-  setReturnVisibility(homeGuide.isConnected && homeGuide.getBoundingClientRect().bottom < 60);
-}
+// The return button only changes when the hero passes the header.
 if (homeGuide) {
-  new ResizeObserver(refreshHomeReturn).observe(homeGuide.closest('main'));
-  window.addEventListener('resize', refreshHomeReturn);
-  window.addEventListener('pageshow', refreshHomeReturn);
+  const heroEdge = new IntersectionObserver(([entry]) => {
+    setReturnVisibility(homeGuide.isConnected && entry.boundingClientRect.bottom < 60);
+  }, { rootMargin: '-60px 0px 0px' });
+  heroEdge.observe(homeGuide);
 }
 function showHeaderAtCurrentScroll() {
   lastScrollY = Math.max(0, window.scrollY);
@@ -153,7 +151,6 @@ function updateRoadmapTabs() {
   });
 }
 function updateHeaderVisibility() {
-  if (homeGuide) refreshHomeReturn();
   if (startupScrollPending) {
     showHeaderAtCurrentScroll();
     if (startupRequiresUserScroll) scheduleStartupFallback();

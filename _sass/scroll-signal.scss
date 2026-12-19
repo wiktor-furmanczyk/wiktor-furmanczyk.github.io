@@ -15,24 +15,24 @@
 }
 @media (max-width: 410px) {
   .home-page { --return-space: 27px; --return-size: 26px; }
-  // Leave the curve a little space between the last topic and the pause control.
+  // Keep the last topic clear of the pause control.
   .home-page .neural-stage:not([hidden]) ~ .guide-view { margin-top: 9px; }
 }
 @media (max-width: 374px) {
   .home-page { --return-space: 25px; --return-size: 24px; }
 }
 @media (any-pointer: coarse) {
-  // Keep the beam still while a dialog or its backdrop receives a swipe.
+  // Keep the page in place while a dialog receives a swipe.
   html:has(.home-page .page-content dialog[open]) { overflow-y: hidden; }
 }
 .home-page .page-content {
-  isolation: isolate;
+  position: relative; isolation: isolate;
   .guide::after { display: none; }
   .guide::before { mask-image: linear-gradient(black 58%, transparent 100%); }
   .profile-section { border-block-color: transparent; }
-  // Reserve the space in the document so the last turn follows the blog.
+  // Keep the eye on its own surface at the end of the document.
   .signal-finale {
-    flex: none; height: clamp(162px, 26vw, 326px);
+    position: relative; flex: none; overflow: hidden; height: clamp(162px, 26vw, 326px);
     margin-block: calc(var(--home-section-gap) * -.5);
     pointer-events: none;
   }
@@ -43,10 +43,50 @@
 @media (max-height: 500px) {
   .home-page .page-content .signal-finale { height: clamp(104px, 36svh, 172px); }
 }
-.scroll-signal {
-  // Keep the line stable while mobile toolbars retract.
-  position: fixed; z-index: -1; inset: 0; width: 100%; height: 100%; height: 100lvh;
-  pointer-events: none; contain: strict;
+.scroll-signal { position: absolute; inset: 0; width: 100%; height: 100%; }
+.signal-layer {
+  display: none; position: absolute; inset: 0; z-index: -1;
+  pointer-events: none;
+  .has-signal & { display: block; }
+  > svg {
+    position: absolute; inset: 0; width: 100%; height: 100%; fill: none;
+    stroke-linejoin: round; stroke-linecap: round; stroke-width: 1.1; stroke-opacity: .20;
+  }
+  > canvas { position: absolute; contain: strict; }
+  .signal-current { will-change: transform; }
+}
+.home-page .page-content:not(.has-edge-light) .signal-layer { overflow: hidden; contain: strict; }
+.has-edge-light .signal-layer {
+  > span {
+    position: absolute; left: 0; width: min(27vw, 128px);
+    &::before {
+      content: ''; display: block; position: sticky;
+      --glow-size: clamp(150px, 42vh, 360px);
+      top: calc(49vh - var(--glow-size) / 2);
+      @supports (height: 1svh) {
+        --glow-size: clamp(150px, 42svh, 360px);
+        top: calc(49svh - var(--glow-size) / 2);
+      }
+      height: var(--glow-size); max-height: 100%;
+      background: radial-gradient(ellipse 4px 38% at 0 50%, rgba(var(--mist), .94), transparent),
+                  radial-gradient(ellipse 25px 48% at 0 50%, rgba(var(--halo), .27), transparent),
+                  radial-gradient(ellipse 100% 50% at 0 50%, rgba(var(--mist), .14), transparent);
+    }
+    &:nth-child(even) {
+      left: auto; right: 0;
+      &::before { transform: scaleX(-1); }
+    }
+  }
+}
+@supports (animation-timeline: view()) {
+  .has-edge-light .signal-layer > span {
+    animation: edge-light linear both;
+    animation-timeline: view();
+  }
+  @keyframes edge-light {
+    0%, 100% { opacity: 0; }
+    30%, 70% { opacity: 1; }
+  }
 }
 .home-page .back-to-top {
   right: clamp(calc((var(--return-space) - var(--return-size)) / 2), calc((100% - var(--content-width)) / 2 - 52px), 24px);
@@ -132,7 +172,7 @@
   @keyframes monitor-drift { from { translate: 0 -2%; } to { translate: 0 2%; } }
 }
 @media (prefers-reduced-motion: reduce), (forced-colors: active) {
-  .scroll-signal, .signal-finale { display: none; }
+  .scroll-signal, .signal-finale, .home-page .signal-layer { display: none; }
 }
 @media (forced-colors: active) {
   .home-page .back-to-top { border: 1px solid ButtonText; }
