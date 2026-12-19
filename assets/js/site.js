@@ -215,34 +215,51 @@ window.addEventListener('wheel', releaseStartupScroll, { passive: true });
 
   function move(now) {
     if (Math.abs(window.scrollY - position) > 1) return stop();
+    const signal = steps[0].signal;
+    if (signal && (signal.hidden || !signal.isConnected)) return stop();
+    let advance = 0;
     for (const step of steps) {
-      const t = Math.min(1, Math.max(0, (now - step.start) / (step.guided ? 340 : 240)));
-      const progress = step.guided ? t * t * (3 - 2 * t) : 1 - (1 - t) ** 2;
-      position += step.distance * (progress - step.progress);
+      const t = Math.min(1, Math.max(0, (now - step.start) / step.duration));
+      const progress = signal ? t * t * (3 - 2 * t) : 1 - (1 - t) ** 2;
+      advance += step.distance * (progress - step.progress);
       step.progress = progress;
     }
     while (steps[0]?.progress === 1) steps.shift();
-    window.scrollTo({ top: position, behavior: 'instant' });
+    if (signal) {
+      // The guide accepts distance along the curve and positions the page.
+      signal.dispatchEvent(new CustomEvent('signal:advance', { detail: advance }));
+      position = window.scrollY;
+    } else {
+      position += advance;
+      window.scrollTo({ top: position, behavior: 'instant' });
+    }
     frame = steps.length ? requestAnimationFrame(move) : 0;
   }
 
   function wheel(event) {
     const mode = event.deltaMode;
     const delta = event.deltaY;
+    const signal = homeGuide?.closest('.has-signal')?.querySelector('.scroll-signal');
     // Choose once per burst. Trackpad deltas grow and shrink during a single swipe.
     if (event.timeStamp - lastWheelTime > 180) {
       nativeGesture = mode === 0 && (Math.abs(delta) < 50 || !Number.isInteger(delta));
     }
     lastWheelTime = event.timeStamp;
     if (!event.cancelable || event.defaultPrevented || event.ctrlKey || event.metaKey ||
-        event.shiftKey || event.altKey || event.deltaX || !delta || mode === 2 || nativeGesture ||
-        event.target.closest?.('dialog, input, textarea, select, [contenteditable]') ||
+        event.shiftKey || event.altKey || !delta || mode === 2 ||
+        (signal ? Math.abs(event.deltaX) >= Math.abs(delta) : event.deltaX || nativeGesture) ||
+        event.target.closest?.('dialog, textarea, select, [contenteditable]') ||
+        event.target.matches?.(signal ? 'input:focus:not([type=text], [type=password])' : 'input') ||
         document.querySelector('dialog[open]')) return stop();
     event.preventDefault();
-    if (steps.length && steps[0].distance * delta < 0) stop();
-    const guided = !!homeGuide?.closest('.has-signal');
-    const distance = delta * (mode === 1 ? 16 : 1) * (guided ? .84 : 1);
-    steps.push({ start: performance.now(), distance, guided, progress: 0 });
+    if (steps.length && (steps[0].distance * delta < 0 || signal !== steps[0].signal)) stop();
+    // One ordinary notch advances at most 24 CSS pixels of the signal, even
+    // with an accelerated mouse. Preserve fractional input on precision wheels.
+    const distance = signal ? Math.sign(delta) * Math.min(24, Math.abs(delta) * (mode === 1 ? 8 : .3))
+      : delta * (mode === 1 ? 16 : 1);
+    // Fine trackpad deltas follow the fingers closely. A notch eases over 306 ms.
+    const duration = signal ? 90 + 9 * Math.abs(distance) : 240;
+    steps.push({ start: performance.now(), distance, duration, signal, progress: 0 });
     if (!frame) {
       position = window.scrollY;
       frame = requestAnimationFrame(move);

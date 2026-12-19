@@ -48,6 +48,7 @@
   let route, fibers, length, left, right, height, width, limit, ink, eye, stops;
   let frame = 0, lastTime = 0, timer, start, enabled, dirty = true, moving = false;
   let reading, cursor, speed = 0, breath = 0, pointer, angle, offset = 0;
+  let wheelDistance, wheelScroll;
   let touching = false, landed;
   const duration = 4700;
 
@@ -85,7 +86,9 @@
     // Harmonic mean slopes keep the interpolant monotone through every bend.
     const slope = (a,b) => (b.distance-a.distance)/(b.scroll-a.scroll);
     stops.forEach((b,i) => {
-      if (!i || !stops[i+1]) b.slope = 0;
+      // A nonzero end slope keeps the first and last wheel steps short.
+      if (!i) b.slope = min(1,slope(b,stops[1]));
+      else if (!stops[i+1]) b.slope = min(1,slope(stops[i-1],b));
       else {
         const a = slope(stops[i-1],b), c = slope(b,stops[i+1]);
         b.slope = 2*a*c/(a+c);
@@ -105,7 +108,39 @@
     return length;
   }
 
+  // Invert the same monotone curve used by touch, anchors and keyboard input.
+  // The negative part lets a short viewport reach the brain before the trip.
+  function scrollAt(distance) {
+    if (distance<=0) return stops[0].scroll+distance;
+    if (distance>=length) return limit;
+    let low = stops[0].scroll, high = limit;
+    while (high-low>.001) {
+      const mid = (low+high)/2;
+      if (distanceAt(mid)<distance) low = mid;
+      else high = mid;
+    }
+    // Avoid losing a pixel on the return trip in browsers that floor scrollTo.
+    const y = (low+high)/2;
+    return abs(y-Math.round(y))<.001 ? Math.round(y) : y;
+  }
+
+  canvas.addEventListener('signal:advance', ({detail}) => {
+    if (!enabled || !detail || gate?.open) return;
+    if (dirty) measure();
+    const scroll = min(limit,max(0,scrollY));
+    if (wheelScroll!==scroll) {
+      wheelDistance = scroll<stops[0].scroll ? scroll-stops[0].scroll : distanceAt(scroll);
+    }
+    // Keep subpixel travel even when a long horizontal sweep only moves
+    // the browser by a few whole pixels. Reversing uses this exact position.
+    wheelDistance = min(length,max(-stops[0].scroll,wheelDistance+detail));
+    window.scrollTo({top:scrollAt(wheelDistance),behavior:'instant'});
+    wheelScroll = scrollY;
+    schedule();
+  });
+
   function measure() {
+    wheelScroll = undefined;
     const scroll = scrollY - offset;
     const art = stage.parentElement.getBoundingClientRect();
     const button = back.getBoundingClientRect();
@@ -500,7 +535,8 @@
     const previous = reading ?? scroll;
     const lag = scroll-previous;
     const jumped = abs(lag) > height*.48;
-    const smooth = !jumped && (touching || offset!==0) && abs(lag)>=.25;
+    if (wheelScroll!==scroll) wheelScroll = undefined;
+    const smooth = wheelScroll==null && !jumped && (touching || offset!==0) && abs(lag)>=.25;
     const residual = smooth ? lag*exp(-dt/35) : 0;
     const maxShift = min(height*.095,64);
     // Blend back into the unshifted footer and the very top of the document.
@@ -509,10 +545,12 @@
     if (offset) moving = true;
     reading = scroll-offset;
     const last = cursor;
-    cursor = distanceAt(reading);
+    cursor = wheelScroll==null ? distanceAt(reading) : max(0,wheelDistance);
     const delta = last==null ? 0 : cursor-last;
     if (speed*delta<0 || jumped) speed = 0;
-    if (!jumped) speed = follow(speed,Math.tanh(delta/dt*1.25),43,.003);
+    // Keep the wake legible at the lower wheel speed without moving the tip.
+    const gain = wheelScroll==null ? 1.25 : 4;
+    if (!jumped) speed = follow(speed,Math.tanh(delta/dt*gain),43,.003);
     const energy = abs(speed);
     const head = path.getPointAtLength(cursor);
     const intro = clamp(cursor/waves[0].exit);
