@@ -201,7 +201,7 @@ window.addEventListener('wheel', releaseStartupScroll, { passive: true });
 // Overlap short wheel steps so consecutive clicks build speed without restarting the easing.
 (() => {
   const enabled = matchMedia('(any-pointer: fine) and (prefers-reduced-motion: no-preference)');
-  const signalStep = 32; // CSS pixels along the path per full wheel notch.
+  const signalStep = 40; // Base step on vertical segments. The guide scales each crossing.
   const steps = [];
   let frame = 0;
   let position = 0;

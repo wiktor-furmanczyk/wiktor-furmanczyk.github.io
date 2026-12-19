@@ -1,8 +1,7 @@
-// Keep both controls in the beam's margins, clear of the text column.
+// Reserve a margin for the beam on each side of the text.
 .home-page {
   --return-space: 48px;
   --return-size: calc(var(--return-space) - 4px);
-  --control-inset: max(calc((var(--return-space) - var(--return-size)) / 2), calc((100% - var(--content-width)) / 2 - 51px));
   .page-content > .section-shell, .footer-minimal {
     width: min(calc(100% - 2 * var(--return-space)), var(--content-width));
   }
@@ -50,8 +49,8 @@
   pointer-events: none; contain: strict;
 }
 .home-page .back-to-top {
-  left: var(--control-inset);
-  right: auto; bottom: max(8vh, env(safe-area-inset-bottom));
+  right: clamp(calc((var(--return-space) - var(--return-size)) / 2), calc((100% - var(--content-width)) / 2 - 52px), 24px);
+  bottom: max(20px, calc(env(safe-area-inset-bottom) + 12px));
   width: var(--return-size); height: var(--return-size); border: 0; border-radius: 50%;
   background: var(--surface); color: var(--sage);
   &::after {
@@ -64,41 +63,11 @@
   &.is-visible { opacity: .97; box-shadow: 0 3px 16px rgba(var(--halo),.16); }
   &:focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; }
 }
-.signal-controls:not([hidden]) {
-  position: fixed; z-index: 20; right: var(--control-inset);
-  bottom: max(2vh, calc(env(safe-area-inset-bottom) + 10px));
-  display: grid; width: var(--return-size); border-radius: 999px;
-  background: var(--surface); color: var(--sage);
-  box-shadow: inset 0 0 0 1px var(--line), 0 3px 16px rgba(var(--halo),.16);
-  -webkit-touch-callout: none; -webkit-user-select: none; user-select: none;
-  &::after {
-    content: ''; position: absolute; top: 50%; left: 22%; right: 22%; height: 1px;
-    background: var(--line); pointer-events: none;
-  }
-  button {
-    display: grid; place-items: center; padding: 0; height: 48px; color: inherit;
-    appearance: none; background: transparent; border: 0; border-radius: 999px 999px 0 0;
-    cursor: pointer; touch-action: none; -webkit-tap-highlight-color: transparent;
-    transition: color .16s, background-color .16s, opacity .16s, box-shadow .16s;
-    &:last-child { border-radius: 0 0 999px 999px; }
-    &[aria-disabled=true] { opacity: .35; cursor: default; }
-    &:focus-visible { outline: 2px solid currentColor; outline-offset: -3px; }
-    @media (hover: hover) {
-      &:hover:not([aria-disabled=true]) { background-color: rgba(var(--signal-ink),.12); }
-    }
-    &[data-holding]:not([aria-disabled=true]) {
-      background-color: var(--sage); color: var(--on-accent);
-      box-shadow: 0 0 16px rgba(var(--signal-ink),.42);
-    }
-  }
-  svg { width: min(76%, 22px); fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; }
-  @media (max-height: 500px) { bottom: max(6px, env(safe-area-inset-bottom)); button { height: 34px; } }
-}
 @media (hover: hover) and (pointer: fine) and (min-width: 950px) {
   .home-page .back-to-top.is-visible:is(:hover, :focus-visible) {
     opacity: 1; background: var(--surface-strong); box-shadow: 0 0 20px rgba(var(--signal-ink),.32);
     &::before {
-      content: attr(aria-label); position: absolute; left: calc(100% + 10px); white-space: nowrap;
+      content: attr(aria-label); position: absolute; right: calc(100% + 10px); white-space: nowrap;
       pointer-events: none;
       color: var(--text); border-radius: 9px; font-size: .85rem; font-weight: 600;
       padding: 8px 13px; border: 1px solid var(--line); background: var(--surface);

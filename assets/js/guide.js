@@ -374,7 +374,6 @@
   // way back should not replace it. A draft or an open conversation always wins.
   const returnLink = document.querySelector('.back-to-top');
   returnLink.removeAttribute('title');
-  returnLink.setAttribute('aria-label', copy.resume);
   const sections = [
     [document.querySelector('.blog-section'), ['blog', 'ai', 'work']],
     [document.querySelector('.experience-section'), ['experience', 'ecommerce', 'contact']],
