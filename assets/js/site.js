@@ -216,8 +216,8 @@ window.addEventListener('wheel', releaseStartupScroll, { passive: true });
   function move(now) {
     if (Math.abs(window.scrollY - position) > 1) return stop();
     for (const step of steps) {
-      const t = Math.min(1, Math.max(0, (now - step.start) / 240));
-      const progress = 1 - (1 - t) ** 2;
+      const t = Math.min(1, Math.max(0, (now - step.start) / (step.guided ? 340 : 240)));
+      const progress = step.guided ? t * t * (3 - 2 * t) : 1 - (1 - t) ** 2;
       position += step.distance * (progress - step.progress);
       step.progress = progress;
     }
@@ -240,7 +240,9 @@ window.addEventListener('wheel', releaseStartupScroll, { passive: true });
         document.querySelector('dialog[open]')) return stop();
     event.preventDefault();
     if (steps.length && steps[0].distance * delta < 0) stop();
-    steps.push({ start: performance.now(), distance: delta * (mode === 1 ? 16 : 1), progress: 0 });
+    const guided = !!homeGuide?.closest('.has-signal');
+    const distance = delta * (mode === 1 ? 16 : 1) * (guided ? .84 : 1);
+    steps.push({ start: performance.now(), distance, guided, progress: 0 });
     if (!frame) {
       position = window.scrollY;
       frame = requestAnimationFrame(move);

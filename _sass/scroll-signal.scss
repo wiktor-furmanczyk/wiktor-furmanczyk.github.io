@@ -10,23 +10,37 @@
   .home-page { --return-space: 36px; }
 }
 @media (max-width: 760px) {
+  .home-page { --return-space: 32px; --far-space: 20px; }
   .home-page .page-content > .section-shell, .home-page .footer-minimal {
-    width: calc(100% - var(--return-space) - 16px); margin-inline: var(--return-space) 16px;
+    width: calc(100% - var(--return-space) - var(--far-space));
+    margin-inline: var(--return-space) var(--far-space);
   }
-  :root .home-page .hero.guide::before { left: calc(-1 * var(--return-space)); right: -16px; }
+  :root .home-page .hero.guide::before { left: calc(-1 * var(--return-space)); right: calc(-1 * var(--far-space)); }
 }
 @media (max-width: 410px) {
   // Leave the curve a little space between the last topic and the pause control.
   .home-page .neural-stage:not([hidden]) ~ .guide-view { margin-top: 9px; }
 }
 @media (max-width: 374px) {
-  .home-page { --return-space: 28px; --return-size: 26px; }
+  .home-page { --return-space: 26px; --return-size: 26px; --far-space: 18px; }
 }
 .home-page .page-content {
   isolation: isolate;
   .guide::after { display: none; }
   .guide::before { mask-image: linear-gradient(black 58%, transparent 100%); }
   .profile-section { border-block-color: transparent; }
+  // Reserve the space in the document so the last turn follows the blog.
+  .signal-finale {
+    flex: none; height: clamp(162px, 26vw, 326px);
+    margin-block: calc(var(--home-section-gap) * -.5);
+    pointer-events: none;
+  }
+}
+@media (min-width: 600px) and (min-height: 760px) {
+  .home-page .page-content .signal-finale { min-height: min(32svh, 344px); }
+}
+@media (max-height: 500px) {
+  .home-page .page-content .signal-finale { height: clamp(104px, 36svh, 172px); }
 }
 .scroll-signal {
   // Keep the line stable while mobile toolbars retract.
@@ -117,7 +131,7 @@
   @keyframes monitor-drift { from { translate: 0 -2%; } to { translate: 0 2%; } }
 }
 @media (prefers-reduced-motion: reduce), (forced-colors: active) {
-  .scroll-signal { display: none; }
+  .scroll-signal, .signal-finale { display: none; }
 }
 @media (forced-colors: active) {
   .home-page .back-to-top { border: 1px solid ButtonText; }
