@@ -201,6 +201,7 @@ window.addEventListener('wheel', releaseStartupScroll, { passive: true });
 // Overlap short wheel steps so consecutive clicks build speed without restarting the easing.
 (() => {
   const enabled = matchMedia('(any-pointer: fine) and (prefers-reduced-motion: no-preference)');
+  const signalStep = 32; // CSS pixels along the path per full wheel notch.
   const steps = [];
   let frame = 0;
   let position = 0;
@@ -253,12 +254,12 @@ window.addEventListener('wheel', releaseStartupScroll, { passive: true });
         document.querySelector('dialog[open]')) return stop();
     event.preventDefault();
     if (steps.length && (steps[0].distance * delta < 0 || signal !== steps[0].signal)) stop();
-    // One ordinary notch advances at most 24 CSS pixels of the signal, even
-    // with an accelerated mouse. Preserve fractional input on precision wheels.
-    const distance = signal ? Math.sign(delta) * Math.min(24, Math.abs(delta) * (mode === 1 ? 8 : .3))
+    // Keep fine input proportional and cap accelerated events at one notch.
+    const fraction = Math.min(1, Math.abs(delta) / (mode === 1 ? 3 : 80));
+    const distance = signal ? Math.sign(delta) * fraction * signalStep
       : delta * (mode === 1 ? 16 : 1);
-    // Fine trackpad deltas follow the fingers closely. A notch eases over 306 ms.
-    const duration = signal ? 90 + 9 * Math.abs(distance) : 240;
+    // Keep the 90–306 ms easing independent of the chosen travel distance.
+    const duration = signal ? 90 + 216 * fraction : 240;
     steps.push({ start: performance.now(), distance, duration, signal, progress: 0 });
     if (!frame) {
       position = window.scrollY;

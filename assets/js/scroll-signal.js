@@ -16,6 +16,8 @@
   const guide = stage.closest('.guide');
   const gate = document.querySelector('.privacy-notice');
   const back = document.querySelector('.back-to-top');
+  const controls = document.querySelector('.signal-controls');
+  const buttons = controls.querySelectorAll('button');
   const reduced = matchMedia('(prefers-reduced-motion: reduce), (forced-colors: active)');
   const { max, min, sin, cos, abs, exp, PI } = Math;
   const clamp = n => min(1, max(0, n));
@@ -47,9 +49,10 @@
   page.append(finale);
   let route, fibers, length, left, right, height, width, limit, ink, eye, stops;
   let frame = 0, lastTime = 0, timer, start, enabled, dirty = true, moving = false;
-  let reading, cursor, speed = 0, breath = 0, pointer, angle, offset = 0;
-  let wheelDistance, wheelScroll;
-  let touching = false, landed;
+  let reading, cursor, speed = 0, breath = 0, pointer, angle, landed;
+  let travelDistance, travelScroll, swipe, hold, pending = 0;
+  const tapStep = 32;
+  const swipeScale = .35;
   const duration = 4700;
 
   // Allow a deliberate sweep across each gap, with the whole turn in view.
@@ -108,7 +111,7 @@
     return length;
   }
 
-  // Invert the same monotone curve used by touch, anchors and keyboard input.
+  // Invert the same monotone curve used by anchors and keyboard input.
   // The negative part lets a short viewport reach the brain before the trip.
   function scrollAt(distance) {
     if (distance<=0) return stops[0].scroll+distance;
@@ -124,24 +127,119 @@
     return abs(y-Math.round(y))<.001 ? Math.round(y) : y;
   }
 
+  // All three inputs advance the same distance along the curve. Keep fractions
+  // even where a long horizontal sweep only scrolls the page a few pixels.
+  function advance(amount) {
+    const scroll = min(limit,max(0,scrollY));
+    if (travelScroll!==scroll) {
+      travelDistance = scroll<stops[0].scroll ? scroll-stops[0].scroll : distanceAt(scroll);
+    }
+    travelDistance = min(length,max(-stops[0].scroll,travelDistance+amount));
+    window.scrollTo({top:scrollAt(travelDistance),behavior:'instant'});
+    travelScroll = scrollY;
+    if (travelDistance===length || travelDistance===-stops[0].scroll) stopMotion();
+  }
+
   canvas.addEventListener('signal:advance', ({detail}) => {
     if (!enabled || !detail || gate?.open) return;
     if (dirty) measure();
-    const scroll = min(limit,max(0,scrollY));
-    if (wheelScroll!==scroll) {
-      wheelDistance = scroll<stops[0].scroll ? scroll-stops[0].scroll : distanceAt(scroll);
-    }
-    // Keep subpixel travel even when a long horizontal sweep only moves
-    // the browser by a few whole pixels. Reversing uses this exact position.
-    wheelDistance = min(length,max(-stops[0].scroll,wheelDistance+detail));
-    window.scrollTo({top:scrollAt(wheelDistance),behavior:'instant'});
-    wheelScroll = scrollY;
+    stopMotion();
+    advance(detail);
     schedule();
   });
 
+  function stopMotion() {
+    hold?.button.removeAttribute('data-holding');
+    hold = undefined;
+    pending = 0;
+  }
+  function cancelInput() {
+    swipe = undefined;
+    stopMotion();
+  }
+
+  function beginSwipe(event) {
+    if (event.touches.length!==1) return cancelInput();
+    if (!enabled || controls.contains(event.target)) return;
+    cancelInput();
+    if (event.defaultPrevented || window.visualViewport?.scale>1.01 ||
+        document.querySelector('dialog[open]') || window.getSelection()?.isCollapsed===false ||
+        event.target.closest('input:focus, input[type=range], textarea, select, [contenteditable], .grid-handle, .theme-options')) return;
+    const finger = event.touches[0];
+    swipe = {x:finger.clientX, y:finger.clientY, vertical:false};
+  }
+  function moveSwipe(event) {
+    if (!swipe) return;
+    if (!event.cancelable || event.defaultPrevented || event.touches.length!==1 ||
+        window.visualViewport?.scale>1.01) return cancelInput();
+    const finger = event.touches[0];
+    const dy = swipe.y-finger.clientY;
+    if (!swipe.vertical) {
+      const dx = abs(swipe.x-finger.clientX);
+      if (max(dx,abs(dy))<4) return;
+      if (dx>=abs(dy)) return cancelInput();
+      swipe.vertical = true;
+    }
+    event.preventDefault();
+    swipe.y = finger.clientY;
+    if (pending*dy<0) pending = 0;
+    pending += dy*swipeScale;
+    schedule();
+  }
+
+  // Taps and holds start at the same pace. A short press completes one
+  // step even if released between animation frames.
+  function steer(button,id) {
+    const direction = Number(button.dataset.shift);
+    if (swipe || pending*direction<0 || (hold && hold.button!==button)) cancelInput();
+    if (!enabled || button.ariaDisabled==='true') return;
+    const remaining = (hold?.remaining || 0) + tapStep;
+    hold = {button, id, remaining, direction, since:performance.now()};
+    button.setAttribute('data-holding','');
+    schedule();
+  }
+  for (const button of buttons) {
+    button.addEventListener('pointerdown', event => {
+      if (!event.isPrimary || event.button!==0) return;
+      button.setPointerCapture(event.pointerId);
+      steer(button,event.pointerId);
+    });
+    button.addEventListener('pointerup', event => {
+      if (event.pointerId===hold?.id) hold.id = null;
+    });
+    for (const type of ['pointercancel','lostpointercapture']) {
+      button.addEventListener(type, event => {
+        if (event.pointerId===hold?.id) stopMotion();
+      });
+    }
+    button.addEventListener('click', event => {
+      // Pointer activation was handled above. Keep native keyboard and AT clicks.
+      if (!event.detail) steer(button);
+    });
+  }
+  function moveInput(now,dt) {
+    if (hold) {
+      const pixelsPerSecond = min(300,max(180,width*.24));
+      const step = min(dt,max(0,now-hold.since))*pixelsPerSecond/1000;
+      const released = hold.id==null;
+      pending += hold.direction*(released ? min(step,hold.remaining) : step);
+      hold.remaining = max(0,hold.remaining-step);
+      if (released && !hold.remaining) {
+        hold.button.removeAttribute('data-holding');
+        hold = undefined;
+      }
+    }
+    if (!pending) return !!hold;
+    const step = abs(pending)<.08 ? pending :
+      Math.sign(pending)*min(abs(pending)*(1-exp(-dt/48)),dt*.60);
+    pending -= step;
+    advance(step);
+    return !!hold || !!pending;
+  }
+
   function measure() {
-    wheelScroll = undefined;
-    const scroll = scrollY - offset;
+    travelScroll = undefined;
+    const scroll = scrollY;
     const art = stage.parentElement.getBoundingClientRect();
     const button = back.getBoundingClientRect();
     const box = guide.getBoundingClientRect();
@@ -502,23 +600,22 @@
     ctx.restore();
   }
 
-  // Keep the content and the beam on the same eased touch position.
-  // Wheel steps are already eased in site.js and must reverse without lag.
-  function shift(amount) {
-    if (offset===amount) return;
-    offset = amount;
-    for (const section of sections) section.style.translate = offset ? '0 '+offset+'px' : '';
-  }
-
   function draw(now) {
     frame = 0;
     if (!enabled || document.hidden || !canvas.isConnected || gate?.open) return;
     // Cap the idle breath at 30 fps. A gesture uses the display's refresh rate.
-    if (!dirty && !moving && scrollY===reading && start!=null && now-lastTime<31) return schedule();
+    if (!dirty && !moving && !hold && !pending && scrollY===reading && start!=null && now-lastTime<31) return schedule();
     if (dirty) measure();
     const dt = min(moving ? 50 : 17,max(1,now-lastTime));
     lastTime = now;
+    moving = moveInput(now,dt);
     const scroll = min(limit,max(0,scrollY));
+    const controlled = travelScroll===scroll;
+    if (!controlled) travelScroll = undefined;
+    const atStart = controlled ? travelDistance<=-stops[0].scroll : scroll===0;
+    const atEnd = controlled ? travelDistance>=length : scroll===limit;
+    if (buttons[0].ariaDisabled!==String(atStart)) buttons[0].ariaDisabled = String(atStart);
+    if (buttons[1].ariaDisabled!==String(atEnd)) buttons[1].ariaDisabled = String(atEnd);
     const progressAngle = Math.round(scroll/limit*360);
     if (angle!==progressAngle) {
       angle = progressAngle;
@@ -526,30 +623,20 @@
     }
     const t = start == null ? 0 : clamp((now-start)/duration);
     const pulse = t < 1 ? sin(PI*t)**2 : 0;
-    moving = false;
     function follow(value,target,ms,threshold) {
       if (value==null || abs(value-target)<threshold) return target;
       moving = true;
       return mix(value,target,1-exp(-dt/ms));
     }
     const previous = reading ?? scroll;
-    const lag = scroll-previous;
-    const jumped = abs(lag) > height*.48;
-    if (wheelScroll!==scroll) wheelScroll = undefined;
-    const smooth = wheelScroll==null && !jumped && (touching || offset!==0) && abs(lag)>=.25;
-    const residual = smooth ? lag*exp(-dt/35) : 0;
-    const maxShift = min(height*.095,64);
-    // Blend back into the unshifted footer and the very top of the document.
-    const blend = ease(clamp(min(scroll,limit-scroll)/maxShift));
-    shift(max(-maxShift,min(maxShift,residual))*blend);
-    if (offset) moving = true;
-    reading = scroll-offset;
+    const jumped = abs(scroll-previous)>height*.48;
+    reading = scroll;
     const last = cursor;
-    cursor = wheelScroll==null ? distanceAt(reading) : max(0,wheelDistance);
+    cursor = controlled ? max(0,travelDistance) : distanceAt(reading);
     const delta = last==null ? 0 : cursor-last;
     if (speed*delta<0 || jumped) speed = 0;
-    // Keep the wake legible at the lower wheel speed without moving the tip.
-    const gain = wheelScroll==null ? 1.25 : 4;
+    // Keep the wake legible at low speed without moving the tip.
+    const gain = controlled ? 4 : 1.25;
     if (!jumped) speed = follow(speed,Math.tanh(delta/dt*gain),43,.003);
     const energy = abs(speed);
     const head = path.getPointAtLength(cursor);
@@ -614,14 +701,16 @@
     const active = !finale.hidden && !document.hidden && !gate?.open && canvas.isConnected;
     if (enabled !== active) {
       enabled = active;
-      canvas.hidden = !active;
+      canvas.hidden = controls.hidden = !active;
+      if (active) window.addEventListener('touchmove',moveSwipe,{passive:false});
+      else window.removeEventListener('touchmove',moveSwipe);
       page.classList.toggle('has-signal',active);
       cancelAnimationFrame(frame);
       clearTimeout(timer);
       start = null;
       frame = speed = 0;
       reading = cursor = pointer = landed = undefined;
-      shift(0);
+      cancelInput();
       angle = undefined;
       back.style.removeProperty('--reading-angle');
       if (active) timer = setTimeout(beginPulse,1200);
@@ -641,8 +730,14 @@
   if (gate) new MutationObserver(sync).observe(gate,{attributeFilter:['open']});
   window.addEventListener('scroll',schedule,{passive:true});
   window.addEventListener('resize',invalidate);
-  for (const type of ['touchstart','touchend','touchcancel']) {
-    window.addEventListener(type,e => { touching = e.touches.length>0; },{passive:true});
+  window.addEventListener('touchstart',beginSwipe,{passive:true});
+  window.addEventListener('touchend',() => { swipe = undefined; },{passive:true});
+  window.addEventListener('touchcancel',cancelInput,{passive:true});
+  window.addEventListener('pointerdown',event => {
+    if (!controls.contains(event.target) || !event.isPrimary) cancelInput();
+  },true);
+  for (const type of ['keydown','hashchange','blur','resize','pagehide']) {
+    window.addEventListener(type,cancelInput);
   }
   window.addEventListener('pageshow',sync);
   document.addEventListener('pointermove',e => {

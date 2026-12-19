@@ -19,6 +19,10 @@
       {% assign linkedin_aria = 'LinkedIn profile of Wiktor Furmańczyk, opens in a new tab' %}
       {% assign skip_label = 'Skip to content' %}
       {% assign back_to_top_label = 'Back to top' %}
+      {% assign beam_label = 'Scroll with the light' %}
+      {% assign beam_up = 'Move the light up' %}
+      {% assign beam_down = 'Move the light down' %}
+      {% assign beam_hold = 'Press and hold to keep moving' %}
       {% assign og_locale = 'en_US' %}
     {% elsif current_lang == 'zh-CN' %}
       {% assign home_url = '/zh/' %}
@@ -29,6 +33,10 @@
       {% assign linkedin_aria = 'Wiktor Furmańczyk 的 LinkedIn 个人资料，在新标签页中打开' %}
       {% assign skip_label = '跳转到正文' %}
       {% assign back_to_top_label = '返回顶部' %}
+      {% assign beam_label = '跟随光点滚动' %}
+      {% assign beam_up = '向上移动光点' %}
+      {% assign beam_down = '向下移动光点' %}
+      {% assign beam_hold = '按住即可持续滚动' %}
       {% assign og_locale = 'zh_CN' %}
     {% else %}
       {% assign home_url = '/' %}
@@ -39,6 +47,10 @@
       {% assign linkedin_aria = 'Profil Wiktora Furmańczyka na LinkedIn, otwiera się w nowej karcie' %}
       {% assign skip_label = 'Przejdź do treści' %}
       {% assign back_to_top_label = 'Wróć na górę strony' %}
+      {% assign beam_label = 'Przewijanie z promieniem' %}
+      {% assign beam_up = 'Przesuń promień w górę' %}
+      {% assign beam_down = 'Przesuń promień w dół' %}
+      {% assign beam_hold = 'Przytrzymaj, żeby przewijać płynnie' %}
       {% assign og_locale = 'pl_PL' %}
     {% endif %}
     {% assign ui_language = current_lang | slice: 0, 2 %}
@@ -81,9 +93,9 @@
     <link rel="apple-touch-icon" sizes="180x180" href="{{ '/assets/images/apple-touch-icon.png' | relative_url }}?v=3">
     <link rel="stylesheet" href="{{ '/assets/css/style.css' | relative_url }}?v={{ site.time | date: '%s' }}">
     {% if page.body_class contains 'privacy-page' %}
-      <script src="{{ '/assets/js/site.js' | relative_url }}?v=15" defer></script>
+      <script src="{{ '/assets/js/site.js' | relative_url }}?v=16" defer></script>
     {% else %}
-      <script src="{{ '/assets/js/privacy-gate.js' | relative_url }}?v=13" data-site-script="{{ '/assets/js/site.js' | relative_url }}?v=15" defer></script>
+      <script src="{{ '/assets/js/privacy-gate.js' | relative_url }}?v=13" data-site-script="{{ '/assets/js/site.js' | relative_url }}?v=16" defer></script>
       <script src="{{ '/assets/js/dialog-reminder.js' | relative_url }}?v=2" defer></script>
     {% endif %}
     <script type="module" src="{{ '/assets/js/analytics.js' | relative_url }}?v=12"></script>
@@ -151,6 +163,16 @@
         <small>© {{ site.time | date: '%Y' }} Wiktor Furmańczyk · VeltoWeb</small>
       </div>
     </footer>
+    {% if page.body_class == 'home-page' %}
+    <div class="signal-controls" role="group" aria-label="{{ beam_label }}" hidden>
+      <button type="button" data-shift="-1" aria-controls="content" aria-label="{{ beam_up }}" aria-description="{{ beam_hold }}" title="{{ beam_up }} · {{ beam_hold }}">
+        <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="m5 15 7-7 7 7"/></svg>
+      </button>
+      <button type="button" data-shift="1" aria-controls="content" aria-label="{{ beam_down }}" aria-description="{{ beam_hold }}" title="{{ beam_down }} · {{ beam_hold }}">
+        <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="m5 9 7 7 7-7"/></svg>
+      </button>
+    </div>
+    {% endif %}
     <a class="back-to-top" href="#content" aria-label="{{ back_to_top_label }}" title="{{ back_to_top_label }}">
       <svg aria-hidden="true" viewBox="0 0 24 24" focusable="false"><path d="m6 14 6-6 6 6"/></svg>
     </a>
