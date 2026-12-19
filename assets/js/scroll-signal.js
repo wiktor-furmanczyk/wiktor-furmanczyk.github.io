@@ -1,4 +1,4 @@
-// A single scroll-controlled impulse connects the brain, the sections and the iris.
+// The browser owns scrolling. The canvas only follows the visible page.
 (() => {
   const page = document.querySelector('.home-page main');
   const stage = page?.querySelector('.neural-stage');
@@ -48,9 +48,6 @@
   let route, fibers, length, left, right, height, width, limit, ink, eye, stops;
   let frame = 0, lastTime = 0, timer, start, enabled, dirty = true, moving = false;
   let reading, cursor, speed = 0, breath = 0, pointer, angle, landed;
-  let travelDistance, travelScroll, travelInput, inputLimit, swipe, pending = 0;
-  const crossings = [];
-  const swipeScale = .42;
   const duration = 4700;
 
   // Allow a deliberate sweep across each gap, with the whole turn in view.
@@ -87,7 +84,7 @@
     // Harmonic mean slopes keep the interpolant monotone through every bend.
     const slope = (a,b) => (b.distance-a.distance)/(b.scroll-a.scroll);
     stops.forEach((b,i) => {
-      // A nonzero end slope keeps the first and last wheel steps short.
+      // Ease into the first ribbon and the iris.
       if (!i) b.slope = min(1,slope(b,stops[1]));
       else if (!stops[i+1]) b.slope = min(1,slope(stops[i-1],b));
       else {
@@ -109,111 +106,7 @@
     return length;
   }
 
-  // Along the margins one input pixel moves the light one pixel. Wide
-  // crossings take fewer turns of the wheel, with a gentler boost on phones.
-  function crossing(start,end) {
-    const span = end-start;
-    if (span<=0) return;
-    const boost = min(3.6,max(1.6,span/280));
-    crossings.push({start,end,ramp:min(156,span*.25),saving:1-1/boost});
-  }
-
-  // Integrate the change of pace through both bends. Mapping an absolute
-  // position rather than scaling each wheel event makes every step reversible.
-  function rampArea(x,ramp) {
-    if (x<=0) return 0;
-    return x<ramp ? x*x/(2*ramp) : x-ramp/2;
-  }
-  function inputAt(distance) {
-    let input = distance;
-    for (const {start,end,ramp,saving} of crossings) {
-      if (distance<=start) break;
-      const d = min(distance,end);
-      input -= saving*(rampArea(d-start,ramp)-rampArea(d-end+ramp,ramp));
-    }
-    return input;
-  }
-
-  function invert(curve,value,low,high) {
-    if (value<=curve(low)) return low;
-    if (value>=curve(high)) return high;
-    while (high-low>.0001) {
-      const mid = (low+high)/2;
-      if (curve(mid)<value) low = mid;
-      else high = mid;
-    }
-    return (low+high)/2;
-  }
-
-  function advance(amount) {
-    const scroll = min(limit,max(0,scrollY));
-    const lead = stops[0].scroll;
-    if (travelScroll!==scroll) {
-      // A short viewport may have to scroll to the brain before the path starts.
-      travelInput = scroll<lead ? scroll-lead : inputAt(distanceAt(scroll));
-    }
-    travelInput = min(inputLimit,max(-lead,travelInput+amount));
-    travelDistance = travelInput<=0 ? 0 : invert(inputAt,travelInput,0,length);
-    const y = travelInput<=0 ? lead+travelInput : invert(distanceAt,travelDistance,lead,limit);
-    // Avoid losing a pixel on the return trip in browsers that floor scrollTo.
-    const top = abs(y-Math.round(y))<.001 ? Math.round(y) : y;
-    window.scrollTo({top,behavior:'instant'});
-    travelScroll = scrollY;
-    if (travelInput===inputLimit || travelInput===-lead) pending = 0;
-  }
-
-  canvas.addEventListener('signal:advance', ({detail}) => {
-    if (!enabled || !detail || gate?.open) return;
-    if (dirty) measure();
-    cancelInput();
-    advance(detail);
-    schedule();
-  });
-
-  function cancelInput() {
-    swipe = undefined;
-    pending = 0;
-  }
-  function beginSwipe(event) {
-    if (event.touches.length!==1) return cancelInput();
-    if (!enabled) return;
-    cancelInput();
-    if (event.defaultPrevented || window.visualViewport?.scale>1.01 ||
-        document.querySelector('dialog[open]') || window.getSelection()?.isCollapsed===false ||
-        event.target.closest('input:focus, input[type=range], textarea, select, [contenteditable], .grid-handle, .theme-options')) return;
-    const finger = event.touches[0];
-    swipe = {x:finger.clientX, y:finger.clientY, vertical:false};
-  }
-  function moveSwipe(event) {
-    if (!swipe) return;
-    if (!event.cancelable || event.defaultPrevented || event.touches.length!==1 ||
-        window.visualViewport?.scale>1.01) return cancelInput();
-    const finger = event.touches[0];
-    const dy = swipe.y-finger.clientY;
-    if (!swipe.vertical) {
-      const dx = abs(swipe.x-finger.clientX);
-      if (max(dx,abs(dy))<4) return;
-      if (dx>=abs(dy)) return cancelInput();
-      swipe.vertical = true;
-    }
-    event.preventDefault();
-    swipe.y = finger.clientY;
-    if (pending*dy<0) pending = 0;
-    pending += dy*swipeScale;
-    schedule();
-  }
-
-  function moveSwipeFrame(dt) {
-    if (!pending) return false;
-    const step = abs(pending)<.08 ? pending :
-      Math.sign(pending)*min(abs(pending)*(1-exp(-dt/52)),dt*.68);
-    pending -= step;
-    advance(step);
-    return !!pending;
-  }
-
   function measure() {
-    travelScroll = undefined;
     const scroll = scrollY;
     const art = stage.parentElement.getBoundingClientRect();
     const box = guide.getBoundingClientRect();
@@ -288,12 +181,6 @@
     length = distance();
     route = new Path2D(line);
     timeline(stage.hidden ? y : stem,finish);
-    crossings.length = 0;
-    if (!stage.hidden) crossing(0,span);
-    waves[0].entry = stage.hidden ? 0 : max(span,waves[0].start-span*.35);
-    for (const wave of waves) crossing(wave.entry,wave.exit);
-    crossing(finish,length);
-    inputLimit = inputAt(length);
     // Cap the backing store on high-density screens.
     const scale = min(2,devicePixelRatio || 1,Math.sqrt(2200000/(width*height)));
     const w = Math.ceil(width*scale), h = Math.ceil(height*scale);
@@ -325,8 +212,7 @@
     ctx.restore();
   }
 
-  // Each bundle opens around the actual tip. At rest an unoccupied
-  // bundle can also respond to a nearby mouse.
+  // Swell along the route in motion. At rest let the pointer part the threads.
   function ribbon(wave,i,head,scroll,energy,pulse) {
     const {y,amplitude,x0,edge} = wave;
     const screenY = y-scroll;
@@ -336,7 +222,7 @@
     const near = 1-ease(clamp(abs(y-head.y)/86));
     const front = mix(x0,edge,i%2 ? progress : 1-progress);
     const power = sin(PI*progress);
-    const strength = .30 + .24*near + .07*energy;
+    const strength = .30 + .12*near + .12*energy;
     const reach = min(span*.39,265);
     const rest = mix(x0,edge,i%2 ? .29 : .71);
     const focus = mix(rest,wave.aim ?? rest,wave.pull);
@@ -350,7 +236,7 @@
       // Crossfade the two crests without dragging the entire wave back
       // to its idle position when the light turns into the margin.
       const a = (x-focus)/reach, b = (x-front)/reach;
-      const envelope = mix(exp(-a*a*.78),exp(-b*b*.78),near);
+      const envelope = mix(exp(-a*a*.78),exp(-b*b*.78),near*(1-wave.pull));
       const taper = ease(clamp(min(x-x0,edge-x)/min(52,span*.21)));
       samples.push([x, heightScale*(.22+.78*envelope)*taper, (x-rest)/reach*4.6+phase]);
     }
@@ -375,60 +261,51 @@
         strength * (outer ? .74 : .42));
     }
     if (power > .001) {
-      glow(front,y,reach*.78,amplitude+6,ink[1],power*.14);
-      glow(front,y,reach*.36,4,ink[0],power*.28);
+      glow(front,y,reach*.78,amplitude+6,ink[1],power*(.035+.08*energy));
+      glow(front,y,reach*.36,4,ink[0],power*energy*.17);
     }
   }
 
-  // Split and reconnect the wake along each straight side. The filaments
-  // shrink before a turn and stay inside the page margins.
+  // A soft wave widens along each side and folds back into the corners.
   function sideFibers(x,y,energy) {
     const side = waves.findIndex((w,i) => cursor>=w.exit &&
       cursor<=(waves[i+1]?.entry ?? stops.at(-2).distance));
     if (side<0) return;
     const a = waves[side].exit, b = waves[side+1]?.entry ?? stops.at(-2).distance;
-    const reach = min(142, speed>0 ? cursor-a : b-cursor);
-    if (reach<2) return;
-    const extent = sin(PI*(cursor-a)/(b-a));
-    energy *= ease(clamp(min(cursor-a,b-cursor)/75));
-    const spread = min(12,x*.7,(width-x)*.7) * energy * (.3+.7*extent);
-    const dy = -Math.sign(speed)*reach;
-    glow(x,y+dy*.2,spread+4,reach*.66,ink[1],energy*.19);
+    const radius = min(115,cursor-a,b-cursor);
+    if (radius<4) return;
+    const spread = min(10,x*.53,(width-x)*.53) * energy * ease(clamp(radius/86));
+    glow(x,y,spread+4,radius,ink[1],energy*.13);
     for (const k of [-1,-.56,.56,1]) {
       const strand = new Path2D();
       const d = spread*k;
-      strand.moveTo(x,y);
-      strand.bezierCurveTo(x+d*2,y+dy*.18,x-d*.46,y+dy*.58,x,y+dy);
-      stroke(strand,ink[abs(k)===1 ? 2 : 0],.95,energy*.54);
+      strand.moveTo(x,y-radius);
+      strand.bezierCurveTo(x,y-radius*.5,x+d*2,y-radius*.35,x+d*.64,y);
+      strand.bezierCurveTo(x-d*.4,y+radius*.32,x,y+radius*.55,x,y+radius);
+      stroke(strand,ink[abs(k)===1 ? 2 : 0],.95,energy*.45);
     }
   }
 
-  function drawBeam(head, energy, pulse, arrival) {
-    // The wake shares the path with its tip, even on a reversal in the bend.
-    const tail = max(0,min(length,cursor - speed*(width<550 ? 82 : 140)));
-    const {x,y} = head;
-    if (abs(tail-cursor)>1) {
-      sideFibers(x,y,energy);
-      const from = path.getPointAtLength(tail);
-      const trail = ctx.createLinearGradient(from.x,from.y,x,y);
-      trail.addColorStop(0,ink[1]+'00');
-      trail.addColorStop(.68,ink[1]);
-      trail.addColorStop(1,ink[0]);
-      ctx.setLineDash([abs(tail-cursor),length+1]);
-      ctx.lineDashOffset = -min(cursor,tail);
-      stroke(route,trail,10,energy*.09);
-      stroke(route,trail,4.5,energy*.29);
-      stroke(route,trail,1.9,energy*.78);
-      ctx.setLineDash([]);
-      ctx.lineDashOffset = 0;
-    }
-    const cross = waves.reduce((v,w) => max(v,1-clamp(abs(w.y-y)/80)),0);
-    const flare = cross*energy;
-    const r = 3.15 + energy*.68 + pulse*.34 + flare*.35 + arrival*1.4;
-    glow(x,y,r*5.7,r*5.7,ink[1],.52);
-    glow(x,y,r*2.7,r*2.7,ink[0],.82);
-    if (flare) glow(x,y,r*(1+5*flare),r,ink[3],flare*.38);
-    glow(x,y,r*1.2,r*1.2,ink[3],.94);
+  // Fade both ends of a moving strip of light. No fixed dot at rest.
+  function drawCurrent(head,energy) {
+    if (energy<.015) return;
+    sideFibers(head.x,head.y,energy);
+    const reach = min(175,width*.21);
+    const from = max(0,cursor-reach), to = min(length,cursor+reach);
+    const a = path.getPointAtLength(from), b = path.getPointAtLength(to);
+    const tint = ctx.createLinearGradient(a.x,a.y,b.x,b.y);
+    tint.addColorStop(0,ink[1]+'00');
+    tint.addColorStop(.38,ink[1]);
+    tint.addColorStop(.5,ink[0]);
+    tint.addColorStop(.62,ink[1]);
+    tint.addColorStop(1,ink[1]+'00');
+    ctx.save();
+    ctx.setLineDash([to-from,length+1]);
+    ctx.lineDashOffset = -from;
+    stroke(route,tint,11,energy*.045);
+    stroke(route,tint,5,energy*.14);
+    stroke(route,tint,1.8,energy*.52);
+    ctx.restore();
   }
 
   // Paint the fine nerve mesh and iris once per palette. Only the eyelids,
@@ -587,14 +464,13 @@
     frame = 0;
     if (!enabled || document.hidden || !canvas.isConnected || gate?.open) return;
     // Cap the idle breath at 30 fps. A gesture uses the display's refresh rate.
-    if (!dirty && !moving && !pending && scrollY===reading && start!=null && now-lastTime<31) return schedule();
+    if (!dirty && !moving && scrollY===reading && start!=null && now-lastTime<31) return schedule();
+    const resized = dirty;
     if (dirty) measure();
     const dt = min(moving ? 50 : 17,max(1,now-lastTime));
     lastTime = now;
-    moving = moveSwipeFrame(dt);
+    moving = false;
     const scroll = min(limit,max(0,scrollY));
-    const controlled = travelScroll===scroll;
-    if (!controlled) travelScroll = undefined;
     const progressAngle = Math.round(scroll/limit*360);
     if (angle!==progressAngle) {
       angle = progressAngle;
@@ -607,17 +483,16 @@
       moving = true;
       return mix(value,target,1-exp(-dt/ms));
     }
-    const previous = reading ?? scroll;
-    const jumped = abs(scroll-previous)>height*.48;
-    reading = scroll;
+    // Ease only the artwork. Keep each row aligned with the real scroll offset
+    // and resync immediately after layout changes, anchor jumps or fast flings.
+    const jumped = resized || abs(scroll-reading)>height*.48;
+    const target = distanceAt(scroll);
     const last = cursor;
-    cursor = controlled ? max(0,travelDistance) : distanceAt(reading);
+    cursor = jumped ? target : follow(last,target,width<550 ? 60 : 78,.35);
+    reading = scroll;
     const delta = last==null ? 0 : cursor-last;
-    if (speed*delta<0 || jumped) speed = 0;
-    // Keep the wake legible at low speed without moving the tip.
-    const gain = controlled ? 1.85 : 1.05;
-    if (!jumped) speed = follow(speed,Math.tanh(delta/dt*gain),60,.003);
-    const energy = abs(speed);
+    speed = jumped ? 0 : follow(speed,Math.tanh(abs(delta)/dt),75,.005);
+    const energy = speed;
     const head = path.getPointAtLength(cursor);
     const intro = clamp(cursor/waves[0].exit);
     const arrival = clamp(1-(length-cursor)/(length-stops.at(-2).distance));
@@ -629,11 +504,6 @@
       fibers.forEach((fiber,i) => stroke(fiber,ink[i<2 ? 2 : 1],.85,.30+.12*(pulse+energy)));
     }
     stroke(route,ink[0],1.1,.20);
-    if (cursor>0) {
-      ctx.setLineDash([cursor,length+1]);
-      stroke(route,ink[1],1.35,.46);
-      ctx.setLineDash([]);
-    }
     waves.forEach((wave,i) => {
       const dy = pointer ? abs(wave.y-reading-pointer.y) : Infinity;
       const weight = ease(clamp(1-dy/(wave.amplitude*2+28)));
@@ -644,7 +514,7 @@
     if (arrival<.965) landed = undefined;
     else if (last!=null && last<length-1 && cursor>=length-1) landed = now;
     if (eye.y-reading < height+eye.scale*160) drawEye(arrival,pulse,now);
-    drawBeam(head,energy,pulse,arrival);
+    drawCurrent(head,energy*(1-arrival));
     ctx.restore();
 
     const mapLight = (1-intro) * (pulse*.76 + energy*.38);
@@ -681,15 +551,12 @@
     if (enabled !== active) {
       enabled = active;
       canvas.hidden = !active;
-      if (active) window.addEventListener('touchmove',moveSwipe,{passive:false});
-      else window.removeEventListener('touchmove',moveSwipe);
       page.classList.toggle('has-signal',active);
       cancelAnimationFrame(frame);
       clearTimeout(timer);
       start = null;
       frame = speed = 0;
       reading = cursor = pointer = landed = undefined;
-      cancelInput();
       angle = undefined;
       back.style.removeProperty('--reading-angle');
       if (active) timer = setTimeout(beginPulse,1200);
@@ -709,13 +576,6 @@
   if (gate) new MutationObserver(sync).observe(gate,{attributeFilter:['open']});
   window.addEventListener('scroll',schedule,{passive:true});
   window.addEventListener('resize',invalidate);
-  window.addEventListener('touchstart',beginSwipe,{passive:true});
-  window.addEventListener('touchend',() => { swipe = undefined; },{passive:true});
-  window.addEventListener('touchcancel',cancelInput,{passive:true});
-  window.addEventListener('pointerdown',cancelInput,true);
-  for (const type of ['keydown','hashchange','blur','resize','pagehide']) {
-    window.addEventListener(type,cancelInput);
-  }
   window.addEventListener('pageshow',sync);
   document.addEventListener('pointermove',e => {
     if (!enabled || e.pointerType !== 'mouse') return;

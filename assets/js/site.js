@@ -200,8 +200,9 @@ window.addEventListener('wheel', releaseStartupScroll, { passive: true });
 
 // Overlap short wheel steps so consecutive clicks build speed without restarting the easing.
 (() => {
+  // The home page leaves wheel and touch gestures entirely to the browser.
+  if (homeGuide) return;
   const enabled = matchMedia('(any-pointer: fine) and (prefers-reduced-motion: no-preference)');
-  const signalStep = 40; // Base step on vertical segments. The guide scales each crossing.
   const steps = [];
   let frame = 0;
   let position = 0;
@@ -216,51 +217,33 @@ window.addEventListener('wheel', releaseStartupScroll, { passive: true });
 
   function move(now) {
     if (Math.abs(window.scrollY - position) > 1) return stop();
-    const signal = steps[0].signal;
-    if (signal && (signal.hidden || !signal.isConnected)) return stop();
-    let advance = 0;
     for (const step of steps) {
-      const t = Math.min(1, Math.max(0, (now - step.start) / step.duration));
-      const progress = signal ? t * t * (3 - 2 * t) : 1 - (1 - t) ** 2;
-      advance += step.distance * (progress - step.progress);
+      const t = Math.min(1, Math.max(0, (now - step.start) / 240));
+      const progress = 1 - (1 - t) ** 2;
+      position += step.distance * (progress - step.progress);
       step.progress = progress;
     }
     while (steps[0]?.progress === 1) steps.shift();
-    if (signal) {
-      // The guide accepts distance along the curve and positions the page.
-      signal.dispatchEvent(new CustomEvent('signal:advance', { detail: advance }));
-      position = window.scrollY;
-    } else {
-      position += advance;
-      window.scrollTo({ top: position, behavior: 'instant' });
-    }
+    window.scrollTo({ top: position, behavior: 'instant' });
     frame = steps.length ? requestAnimationFrame(move) : 0;
   }
 
   function wheel(event) {
     const mode = event.deltaMode;
     const delta = event.deltaY;
-    const signal = homeGuide?.closest('.has-signal')?.querySelector('.scroll-signal');
     // Choose once per burst. Trackpad deltas grow and shrink during a single swipe.
     if (event.timeStamp - lastWheelTime > 180) {
       nativeGesture = mode === 0 && (Math.abs(delta) < 50 || !Number.isInteger(delta));
     }
     lastWheelTime = event.timeStamp;
     if (!event.cancelable || event.defaultPrevented || event.ctrlKey || event.metaKey ||
-        event.shiftKey || event.altKey || !delta || mode === 2 ||
-        (signal ? Math.abs(event.deltaX) >= Math.abs(delta) : event.deltaX || nativeGesture) ||
-        event.target.closest?.('dialog, textarea, select, [contenteditable]') ||
-        event.target.matches?.(signal ? 'input:focus:not([type=text], [type=password])' : 'input') ||
+        event.shiftKey || event.altKey || event.deltaX || !delta || mode === 2 || nativeGesture ||
+        event.target.closest?.('dialog, input, textarea, select, [contenteditable]') ||
         document.querySelector('dialog[open]')) return stop();
     event.preventDefault();
-    if (steps.length && (steps[0].distance * delta < 0 || signal !== steps[0].signal)) stop();
-    // Keep fine input proportional and cap accelerated events at one notch.
-    const fraction = Math.min(1, Math.abs(delta) / (mode === 1 ? 3 : 80));
-    const distance = signal ? Math.sign(delta) * fraction * signalStep
-      : delta * (mode === 1 ? 16 : 1);
-    // Keep the 90–306 ms easing independent of the chosen travel distance.
-    const duration = signal ? 90 + 216 * fraction : 240;
-    steps.push({ start: performance.now(), distance, duration, signal, progress: 0 });
+    if (steps.length && steps[0].distance * delta < 0) stop();
+    const distance = delta * (mode === 1 ? 16 : 1);
+    steps.push({ start: performance.now(), distance, progress: 0 });
     if (!frame) {
       position = window.scrollY;
       frame = requestAnimationFrame(move);
