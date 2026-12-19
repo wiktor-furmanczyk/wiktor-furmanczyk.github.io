@@ -1,4 +1,5 @@
-// The browser owns scrolling. The canvas only follows the visible page.
+// Native scroll drives the light along the page. Only the visible eye and
+// pointer interactions need drawing while the visitor reads.
 (() => {
   const { max, min, sin, cos, abs, exp, PI } = Math;
   // The same drawing routine works off the main thread and in older browsers.
@@ -107,10 +108,19 @@
     wave.band = document.createElement('canvas');
     wave.ctx = wave.band.getContext('2d');
   }
-  let compact, scale;
+  // Keep the progress ring on the compositor with the travelling light.
+  const ringHalves = ['start','end'].map(side => {
+    const half = document.createElement('span');
+    half.className = 'signal-progress signal-progress-' + side;
+    half.setAttribute('aria-hidden','true');
+    return half;
+  });
+  const scrollClock = window.ScrollTimeline && CSS.supports('animation-timeline: scroll()')
+    ? new ScrollTimeline({source:document.scrollingElement,axis:'block'}) : null;
+  let compact, scale, travel, settling, rebuild;
   let fibers, length, left, right, height, width, limit, ink, eye, stops;
   let frame = 0, lastTime = 0, timer, start, enabled, dirty = true, moving = false;
-  let reading, cursor, energy = 0, breath = 0, pointer, angle, landed;
+  let reading, cursor, breath = 0, pointer, angle, landed;
   const duration = 4700;
 
   // Allow a deliberate sweep across each gap, with the whole turn in view.
@@ -267,12 +277,23 @@
     const inset = max(0,Math.floor(left-12));
     waves.forEach((wave,i) => {
       const top = !i && !stage.hidden ? min(stem-8,wave.y-48) : wave.y-48;
-      wave.top = Math.floor(top);
-      wave.bottom = Math.ceil(wave.y+48);
-      sizeCanvas(wave.ctx,inset,wave.top,width-2*inset,wave.bottom-wave.top);
-      prepareRibbon(wave,i);
+      wave.top = top;
+      wave.bottom = wave.y+48;
+      const painted = wave.band.width > 0;
+      sizeCanvas(wave.ctx,inset,top,width-2*inset,i ? 96 : wave.bottom-top);
+      // Expanding a section only moves the bands below it. Reuse their pixels.
+      const key = [scale,width,ink[0],wave.x0,wave.edge,wave.amplitude].join('/');
+      if (!i || !painted || wave.key!==key) {
+        wave.key = key;
+        prepareRibbon(wave,i);
+        ribbon(wave,i,0);
+      }
     });
-    sizeCanvas(lightContext,0,0,384,384);
+    // Opening the gallery changes its height every frame. Keep the line
+    // aligned, but rebuild the travel animation just once at the end.
+    clearTimeout(rebuild);
+    if (!travel) prepareCurrent();
+    else rebuild = setTimeout(prepareCurrent,80);
     sizeCanvas(eyeContext,0,0,width,zone.height);
   }
 
@@ -340,25 +361,19 @@
     Object.assign(wave,{reach,rest,samples,strands});
   }
 
-  // Swell along the route in motion. At rest let the pointer part the threads.
-  function ribbon(wave,i,head,scroll,energy,pulse) {
-    const {ctx,y,amplitude,x0,edge,top,bottom,reach,rest,samples,strands} = wave;
-    if (bottom < scroll-64 || top > scroll+height+64) return;
+  // Paint each band on layout, then touch it only for idle and pointer motion.
+  function ribbon(wave,i,pulse) {
+    const {ctx,y,amplitude,top,bottom,reach,rest,samples,strands} = wave;
     ctx.clearRect(0,top,width,bottom-top);
-    if (!i) fibers.forEach((fiber,n) => stroke(ctx,fiber,ink[n<2 ? 2 : 1],.85,.30+.12*(pulse+energy)));
+    if (!i) fibers.forEach((fiber,n) => stroke(ctx,fiber,ink[n<2 ? 2 : 1],.85,.30+.12*pulse));
     if (amplitude<1) return;
-    const progress = clamp((cursor-wave.start)/(wave.finish-wave.start));
-    const near = 1-ease(clamp(abs(y-head.y)/86));
-    const front = mix(x0,edge,i%2 ? progress : 1-progress);
-    const power = sin(PI*progress);
-    const strength = .30 + .12*near + .12*energy;
-    const focus = mix(rest,wave.aim ?? rest,wave.pull);
-    const phase = progress*PI*.72 + i*1.48 + pulse*.36;
-    const heightScale = amplitude*(.41+.30*near+.08*energy+.13*wave.pull);
+    const focus = mix(rest,wave.aim ?? rest,wave.pull || 0);
+    const phase = i*1.48 + pulse*.36;
+    const heightScale = amplitude*(.48+.38*(wave.pull || 0)+.10*pulse);
     // Compute the shared sine and cosine just once per column of the bundle.
     for (const p of samples) {
-      const a = (p.x-focus)/reach, b = (p.x-front)/reach;
-      const envelope = mix(exp(-a*a*.78),exp(-b*b*.78),near*(1-wave.pull));
+      const a = (p.x-focus)/reach;
+      const envelope = exp(-a*a*.78);
       const amp = heightScale*(.22+.78*envelope)*p.taper;
       const angle = p.angle+phase;
       p.a = .43*amp*sin(angle);
@@ -372,66 +387,82 @@
       }
       ctx.strokeStyle = strand.color;
       ctx.lineWidth = strand.width;
-      ctx.globalAlpha = strength*strand.opacity;
+      ctx.globalAlpha = .35*strand.opacity;
       ctx.stroke();
     }
-    if (power > .001) {
-      glow(ctx,front,y,reach*.78,amplitude+6,ink[1],power*(.035+.08*energy));
-      glow(ctx,front,y,reach*.36,4,ink[0],power*energy*.17);
-    }
   }
 
-  // A soft wave widens along each side and folds back into the corners.
-  function sideFibers(ctx,x,y,energy) {
-    const side = waves.findIndex((w,i) => cursor>=w.exit &&
-      cursor<=(waves[i+1]?.entry ?? stops.at(-2).distance));
-    if (side<0) return;
-    const a = waves[side].exit, b = waves[side+1]?.entry ?? stops.at(-2).distance;
-    const radius = min(115,cursor-a,b-cursor);
-    if (radius<4) return;
-    const spread = min(10,x*.53,(width-x)*.53) * energy * ease(clamp(radius/86));
-    glow(ctx,x,y,spread+4,radius,ink[1],energy*.13);
-    for (const k of [-1,-.56,.56,1]) {
-      const strand = new Path2D();
-      const d = spread*k;
-      strand.moveTo(x,y-radius);
-      strand.bezierCurveTo(x,y-radius*.5,x+d*2,y-radius*.35,x+d*.64,y);
-      strand.bezierCurveTo(x-d*.4,y+radius*.32,x,y+radius*.55,x,y+radius);
-      stroke(ctx,strand,ink[abs(k)===1 ? 2 : 0],.95,energy*.45);
-    }
-  }
-
-  // Fade both ends of a moving strip of light. No fixed dot at rest.
-  function drawCurrent(head,energy) {
+  // One small transparent strip carries the pulse. It shortens at bends so
+  // neither end sweeps across the text, then unfurls on the straight runs.
+  function prepareCurrent() {
     const ctx = lightContext;
-    if (energy<.015) {
-      if (!light.hidden) light.hidden = true;
-      return;
-    }
-    const x = Math.round(head.x)-192, y = Math.round(head.y)-192;
-    if (light.hidden) light.hidden = false;
-    light.style.transform = 'translate3d('+x+'px,'+y+'px,0)';
-    ctx.clearRect(0,0,384,384);
-    ctx.save();
-    ctx.translate(-x,-y);
-    sideFibers(ctx,head.x,head.y,energy);
-    const reach = min(175,width*.21);
-    const from = max(0,cursor-reach), to = min(length,cursor+reach);
-    const a = pointAt(from), b = pointAt(to);
-    const tint = ctx.createLinearGradient(a.x,a.y,b.x,b.y);
+    sizeCanvas(ctx,0,0,360,56);
+    ctx.clearRect(0,0,360,56);
+    glow(ctx,180,28,176,26,ink[1],.095);
+    glow(ctx,180,28,142,5,ink[0],.18);
+    const tint = ctx.createLinearGradient(0,0,360,0);
     tint.addColorStop(0,ink[1]+'00');
     tint.addColorStop(.38,ink[1]);
-    tint.addColorStop(.5,ink[0]);
+    tint.addColorStop(.50,ink[0]);
     tint.addColorStop(.62,ink[1]);
     tint.addColorStop(1,ink[1]+'00');
     const strip = new Path2D();
-    strip.moveTo(a.x,a.y);
-    for (let i=a.next;i<b.next;i++) strip.lineTo(path[i].x,path[i].y);
-    strip.lineTo(b.x,b.y);
-    stroke(ctx,strip,tint,11,energy*.045);
-    stroke(ctx,strip,tint,5,energy*.14);
-    stroke(ctx,strip,tint,1.8,energy*.52);
-    ctx.restore();
+    strip.moveTo(0,28);
+    strip.lineTo(360,28);
+    stroke(ctx,strip,tint,10,.055);
+    stroke(ctx,strip,tint,4,.17);
+    stroke(ctx,strip,tint,1.65,.69);
+    for (const k of [-1,-.55,.55,1]) {
+      const curve = new Path2D();
+      curve.moveTo(0,28);
+      curve.bezierCurveTo(93,28,117,28+20*k,180,28+5*k);
+      curve.bezierCurveTo(245,28-13*k,274,28,360,28);
+      stroke(ctx,curve,tint,.95,.5);
+    }
+
+    // Sample the eased route once per layout. Unwrap the angle to avoid a
+    // full spin when the strip crosses the leftward direction.
+    const frames = [];
+    const count = min(1600,Math.ceil(limit/4));
+    let rotation = 0;
+    for (let i=0; ; ) {
+      const distance = distanceAt(limit*i/count);
+      const head = pointAt(distance);
+      const a = pointAt(max(0,distance-6)), b = pointAt(min(length,distance+6));
+      const change = Math.atan2(b.y-a.y,b.x-a.x)-rotation;
+      rotation += Math.atan2(sin(change),cos(change));
+      const room = min(distance-path[head.next-1].d,path[head.next].d-distance);
+      const span = .14+.86*ease(clamp(room/170));
+      const thickness = .42+.58*span;
+      const x = (head.x-180).toFixed(2), y = (head.y-28).toFixed(2);
+      const transform = `translate3d(${x}px,${y}px,0) rotate(${rotation.toFixed(4)}rad) scale(${span.toFixed(3)},${thickness.toFixed(3)})`;
+      frames.push({offset:i/count,transform});
+      if (i===count) break;
+      // Spend the samples on the bends. The browser interpolates long runs.
+      i = min(count,i+(room>190 ? 6 : room>72 ? 3 : 1));
+    }
+    travel?.cancel();
+    if (scrollClock) {
+      travel = light.animate(frames,{timeline:scrollClock,fill:'both'});
+    } else {
+      travel = light.animate(frames,{duration:1000,fill:'both'});
+      travel.pause();
+      travel.currentTime = 1000*clamp(scrollY/limit);
+    }
+  }
+
+  function onScroll() {
+    if (!enabled) return;
+    if (!compact) {
+      if (!settling) light.classList.add('is-moving');
+      clearTimeout(settling);
+      settling = setTimeout(() => {
+        settling = null;
+        light.classList.remove('is-moving');
+        schedule();
+      },110);
+    }
+    schedule();
   }
 
   // Paint the fine nerve mesh and iris once per palette. Only the eyelids,
@@ -637,12 +668,12 @@
     moving = false;
     const scroll = min(limit,max(0,scrollY));
     const progressAngle = Math.round(scroll/limit*360);
-    if (angle!==progressAngle) {
+    if ((compact || !scrollClock) && angle!==progressAngle) {
       angle = progressAngle;
       back.style.setProperty('--reading-angle',angle+'deg');
     }
     const t = start == null ? 0 : clamp((now-start)/duration);
-    const pulse = t < 1 ? sin(PI*t)**2 : 0;
+    const pulse = t < 1 && !settling ? sin(PI*t)**2 : 0;
     function follow(value,target,ms,threshold) {
       if (value==null || abs(value-target)<threshold) return target;
       moving = true;
@@ -665,30 +696,26 @@
         landed = undefined;
       }
     } else {
-      // Ease the glint and resync it after a resize or an anchor jump.
-      const jumped = resized || abs(scroll-reading)>height*.48;
-      const target = distanceAt(scroll);
-      const last = cursor;
-      cursor = jumped ? target : follow(last,target,78,.35);
       reading = scroll;
-      const delta = last==null ? 0 : cursor-last;
-      energy = jumped ? 0 : follow(energy,Math.tanh(abs(delta)/dt),75,.005);
-      const head = pointAt(cursor);
+      if (!scrollClock) travel.currentTime = 1000*scroll/limit;
+      const last = cursor;
+      cursor = distanceAt(scroll);
       const intro = clamp(cursor/waves[0].exit);
       const arrival = clamp(1-(length-cursor)/(length-stops.at(-2).distance));
-
-      waves.forEach((wave,i) => {
+      if (!settling) waves.forEach((wave,i) => {
+        if (wave.bottom < scroll || wave.top > scroll+height) return;
         const dy = pointer ? abs(wave.y-reading-pointer.y) : Infinity;
         const weight = ease(clamp(1-dy/(wave.amplitude*2+28)));
+        if (!weight && !wave.pull && !pulse && !wave.pulse) return;
         if (weight) wave.aim = follow(wave.aim,pointer.x,80,.12);
         wave.pull = follow(wave.pull,weight,115,.002);
-        ribbon(wave,i,head,reading,energy,pulse);
+        wave.pulse = pulse;
+        ribbon(wave,i,pulse);
       });
       if (arrival<.965) landed = undefined;
       else if (last!=null && last<length-1 && cursor>=length-1) landed = now;
       if (eye.y-reading < height+eye.scale*160) drawEye(arrival,pulse,now);
-      drawCurrent(head,energy*(1-arrival));
-      mapLight = (1-intro) * (pulse*.76 + energy*.38);
+      mapLight = (1-intro) * (pulse*.76 + (settling ? .26 : 0));
     }
     if (mapLight !== breath && !stage.hidden) {
       breath = mapLight;
@@ -739,7 +766,17 @@
       cancelAnimationFrame(frame);
       clearTimeout(timer);
       start = null;
-      frame = energy = 0;
+      frame = 0;
+      travel?.cancel();
+      travel = null;
+      clearTimeout(settling);
+      clearTimeout(rebuild);
+      settling = null;
+      light.classList.remove('is-moving');
+      const ring = active && !compact && !!scrollClock;
+      back.classList.toggle('has-progress',ring);
+      if (ring) back.append(...ringHalves);
+      else ringHalves.forEach(half => half.remove());
       reading = cursor = pointer = landed = undefined;
       angle = undefined;
       back.style.removeProperty('--reading-angle');
@@ -758,11 +795,11 @@
   new MutationObserver(sync).observe(root,{attributeFilter:['data-theme']});
   new MutationObserver(sync).observe(stage,{attributeFilter:['data-paused','hidden']});
   if (gate) new MutationObserver(sync).observe(gate,{attributeFilter:['open']});
-  window.addEventListener('scroll',schedule,{passive:true});
+  window.addEventListener('scroll',onScroll,{passive:true});
   window.addEventListener('resize',invalidate);
   window.addEventListener('pageshow',sync);
   document.addEventListener('pointermove',e => {
-    if (!enabled || compact || e.pointerType !== 'mouse') return;
+    if (!enabled || compact || settling || e.pointerType !== 'mouse') return;
     const near = waves.some(w => abs(w.y-scrollY-e.clientY)<w.amplitude*2+28);
     if (!near && !pointer) return;
     pointer = near ? {x:max(left,min(right,e.clientX)),y:e.clientY} : undefined;

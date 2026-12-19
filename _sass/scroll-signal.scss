@@ -53,7 +53,10 @@
     stroke-linejoin: round; stroke-linecap: round; stroke-width: 1.1; stroke-opacity: .20;
   }
   > canvas { position: absolute; contain: strict; }
-  .signal-current { will-change: transform; }
+  .signal-current {
+    will-change: transform; opacity: 0; transition: opacity .32s ease-out;
+    &.is-moving { opacity: 1; transition-duration: .12s; }
+  }
 }
 .home-page .page-content:not(.has-edge-light) .signal-layer { overflow: hidden; contain: strict; }
 .has-edge-light .signal-layer {
@@ -88,6 +91,33 @@
     30%, 70% { opacity: 1; }
   }
 }
+// Reveal the progress ring with two rotating semicircles. The border is
+// rasterised once instead of regenerating a gradient on every wheel tick.
+.signal-progress {
+  position: absolute; inset: 0; z-index: 1; pointer-events: none;
+  clip-path: inset(0 0 0 50%);
+  &::before {
+    content: ''; position: absolute; inset: 0; border-radius: 50%;
+    border: 2px solid; border-color: transparent transparent var(--sage) var(--sage);
+    animation: progress-start linear both;
+    animation-timeline: scroll(root block);
+  }
+  &.signal-progress-end {
+    clip-path: inset(0 50% 0 0);
+    &::before {
+      border-color: transparent transparent var(--net) var(--net);
+      animation-name: progress-end;
+    }
+  }
+}
+@keyframes progress-start {
+  0% { transform: rotate(45deg); }
+  50%, 100% { transform: rotate(225deg); }
+}
+@keyframes progress-end {
+  0%, 50% { transform: rotate(225deg); }
+  100% { transform: rotate(405deg); }
+}
 .home-page .back-to-top {
   right: clamp(calc((var(--return-space) - var(--return-size)) / 2), calc((100% - var(--content-width)) / 2 - 52px), 24px);
   bottom: max(20px, calc(env(safe-area-inset-bottom) + 12px));
@@ -100,6 +130,11 @@
     mask: radial-gradient(farthest-side, transparent calc(100% - 2.5px), black calc(100% - 1.5px));
   }
   svg { width: min(72%, 23px); height: auto; stroke-width: 2.25; }
+  &.has-progress {
+    will-change: transform, opacity;
+    box-shadow: 0 3px 16px rgba(var(--halo),.16);
+    &::after { background: none; -webkit-mask: none; mask: none; border: 2px solid var(--line); }
+  }
   &.is-visible { opacity: .97; box-shadow: 0 3px 16px rgba(var(--halo),.16); }
   &:focus-visible { outline: 2px solid var(--sage); outline-offset: 3px; }
 }
@@ -124,7 +159,7 @@
 @media (prefers-reduced-motion: no-preference) {
   .home-page .site-header { transition: transform .36s cubic-bezier(.22,.74,.24,1); }
   .home-page .back-to-top {
-    transition: opacity .38s ease, transform .42s cubic-bezier(.22,.74,.24,1), background-color .26s ease, box-shadow .26s ease;
+    transition: opacity .38s ease, transform .42s cubic-bezier(.22,.74,.24,1), background-color .26s ease;
   }
   .home-page .has-signal {
     .profile-photo {

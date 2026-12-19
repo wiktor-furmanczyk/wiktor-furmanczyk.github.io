@@ -144,7 +144,10 @@ a:focus-visible, button:focus-visible, summary:focus-visible, .sms-form textarea
 .sms-privacy, .footer-privacy { color: var(--muted); font-size: .85rem; }
 .sms-privacy { margin: 12px 0 0; line-height: 1.45; }
 html:has(.privacy-notice[open]) { overscroll-behavior-y: contain; }
-body:has(.privacy-notice[data-pending]) > :not(.privacy-notice) { visibility: hidden; }
+// Inherit the pending state once. An all-children selector here would
+// invalidate every section when an unrelated demo changes its text.
+body:has(> .privacy-notice[data-pending]) { visibility: hidden; }
+body > .privacy-notice[data-pending] { visibility: visible; }
 .privacy-preview { filter: blur(8px); pointer-events: none; user-select: none; }
 .analytics-choice:not([hidden]) {
   display: flex; align-items: center; gap: .75rem; cursor: pointer;
